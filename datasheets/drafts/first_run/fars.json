@@ -1,0 +1,1648 @@
+{
+  "dataset": "fars",
+  "name": "Fatality Analysis Reporting System (FARS), 2023 Final File, Georgia crashes",
+  "context": "The 2023 FARS Final File, national CSV download, limited to crashes in Georgia.",
+  "drafted_at": "2026-12-19T20:44:51+00:00",
+  "model": {
+    "backend": "ollama",
+    "ollama_version": "0.40.24",
+    "model": "gemma4:26b",
+    "digest": "08ae7ec1744bd7f451c4a530afb39d2673ad9d07a8369b8a33a3613b41212a68",
+    "parameters": "25.2B",
+    "quantization": "Q4_K_M",
+    "temperature": 0,
+    "seed": 1
+  },
+  "embedding_model": "nomic-embed-text",
+  "prompt_file": "pipeline/prompts/draft_field.md",
+  "prompt_sha256": "e38b1e5b6e0288e4c74d3e46b72ef643d9b2bdf00809cd10770b457b9a61fc23",
+  "prompt": "You write documentation for public datasets. You fill in ONE field of a datasheet at a time.\n\nRules:\n1. Use only the passages provided. Do not use outside knowledge, even if you are sure of it.\n2. If the passages do not answer the question for this dataset, set \"found\" to false, set \"value\" to \"not found in source\", and return no citations. A missing answer is better than a guess.\n3. Support every statement in \"value\" with at least one citation. A citation is the passage number and a quote.\n4. Each quote must be copied exactly from that passage, character for character, 8 to 40 words long, or the whole line if the line is shorter. Do not join text from different places with \"...\" .\n5. Be specific and plain. Write 1 to 4 sentences, or a short list when the question asks for several things. Give web addresses, names and codes exactly as written in the passages.\n6. Describe the dataset named in the request. Ignore passages about other datasets, or about other years when they do not apply.\n7. \"value\" is published on its own. Write it in your own words for a reader who cannot see the passages. Never write \"Passage 3\", passage numbers or quotation marks around copied text in \"value\"; that belongs in \"citations\" only.\n",
+  "fields": [
+    {
+      "field": "title",
+      "label": "Title",
+      "group": "Identification",
+      "question": "What is the official title of the dataset?",
+      "found": false,
+      "value": "not found in source",
+      "citations": [],
+      "seconds": 11.7,
+      "passages_shown": [
+        912,
+        914,
+        913,
+        915,
+        694,
+        2,
+        61,
+        1,
+        486,
+        693,
+        79,
+        44,
+        632,
+        899,
+        330,
+        608,
+        112
+      ]
+    },
+    {
+      "field": "description",
+      "label": "Description",
+      "group": "Identification",
+      "question": "What does the dataset contain and why does it exist?",
+      "found": true,
+      "value": "The Fatality Analysis Reporting System (FARS) collects motor vehicle crash data to analyze traffic safety, identify specific problems, and assess countermeasures intended to decrease property damage and injuries from crashes. This dataset provides standardized descriptions of every reported fatal crash, which must involve a motor vehicle on a public traffic-way and result in a death within 30 days. Each crash entry includes over 100 coded data elements that describe the people, vehicles, and the crash itself.",
+      "citations": [
+        {
+          "document": "U.S. DOT data catalog",
+          "file": "DOT_catalog.json",
+          "pdf_page": null,
+          "printed_page": null,
+          "section": "Record DOT-25",
+          "quote": "The program collects data for analysis of traffic safety crashes to identify problems, and evaluate countermeasures leading to reducing injuries and property damage resulting from motor vehicle crashes.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "U.S. DOT data catalog",
+          "file": "DOT_catalog.json",
+          "pdf_page": null,
+          "printed_page": null,
+          "section": "Record DOT-25",
+          "quote": "The FARS dataset contains descriptions, in standard format, of each fatal crash reported.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "U.S. DOT data catalog",
+          "file": "DOT_catalog.json",
+          "pdf_page": null,
+          "printed_page": null,
+          "section": "Record DOT-25",
+          "quote": "To qualify for inclusion, a crash must involve a motor vehicle traveling a traffic-way customarily open to the public and resulting in the death of a person (occupant of a vehicle or a non-motorist) within 30 days of the crash.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "U.S. DOT data catalog",
+          "file": "DOT_catalog.json",
+          "pdf_page": null,
+          "printed_page": null,
+          "section": "Record DOT-25",
+          "quote": "Each crash has more than 100 coded data elements that characterize the crash, the vehicles, and the people involved.",
+          "quote_check": "found in cited passage"
+        }
+      ],
+      "seconds": 17.3,
+      "passages_shown": [
+        914,
+        912,
+        911,
+        915,
+        694,
+        330,
+        693,
+        619,
+        377,
+        112,
+        352,
+        336,
+        820,
+        628,
+        314,
+        19,
+        61,
+        44
+      ]
+    },
+    {
+      "field": "publisher",
+      "label": "Publisher",
+      "group": "Identification",
+      "question": "Which agency publishes the dataset? Name the parent department or distributor if stated.",
+      "found": true,
+      "value": "The dataset is published by data.transportation.gov. It is also distributed by the U.S. Department of Transportation, National Highway Traffic Safety Administration, specifically through the National Center for Statistics and Analysis.",
+      "citations": [
+        {
+          "document": "U.S. DOT data catalog",
+          "file": "DOT_catalog.json",
+          "pdf_page": null,
+          "printed_page": null,
+          "section": "Record DOT-25",
+          "quote": "publisher: {\"@type\": \"org:Organization\", \"name\": \"data.transportation.gov\"}",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 2,
+          "printed_page": null,
+          "section": "DISCLAIMER",
+          "quote": "This publication is distributed by the U.S. Department of Transportation, National Highway Traffic Safety Administration, in the interest of information exchange.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 10,
+          "printed_page": "5",
+          "section": "FARS Operation",
+          "quote": "FARS is directed by the National Center for Statistics and Analysis (NCSA), a component of NHTSA.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 3,
+          "printed_page": "i",
+          "section": "Technical Report Documentation Page",
+          "quote": "Document is available to the public from the DOT, National Highway Traffic Safety Administration, National Center for Statistics and Analysis",
+          "quote_check": "found in cited passage"
+        }
+      ],
+      "seconds": 15.1,
+      "passages_shown": [
+        914,
+        912,
+        915,
+        913,
+        1,
+        13,
+        2,
+        76,
+        671,
+        821,
+        14,
+        430,
+        835,
+        374,
+        694,
+        414,
+        693
+      ]
+    },
+    {
+      "field": "contact",
+      "label": "Contact",
+      "group": "Identification",
+      "question": "Who should users contact with questions about the data? Give name, email and phone if stated.",
+      "found": true,
+      "value": "Users can contact the NHTSA-Data Team via email at no-reply@data.transportation.gov. Additionally, a phone number, 202-366-2622, is provided.",
+      "citations": [
+        {
+          "document": "U.S. DOT data catalog",
+          "file": "DOT_catalog.json",
+          "pdf_page": null,
+          "printed_page": null,
+          "section": "Record DOT-25",
+          "quote": "phone: 202-366-2622",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "U.S. DOT data catalog",
+          "file": "DOT_catalog.json",
+          "pdf_page": null,
+          "printed_page": null,
+          "section": "Record DOT-25",
+          "quote": "contactPoint: {\"@type\": \"vcard:Contact\", \"fn\": \"NHTSA-Data Team\", \"hasEmail\": \"mailto:no-reply@data.transportation.gov\"}",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "U.S. DOT data catalog",
+          "file": "DOT_catalog.json",
+          "pdf_page": null,
+          "printed_page": null,
+          "section": "Record 25.3",
+          "quote": "contactPoint: {\"@type\": \"vcard:Contact\", \"fn\": \"NHTSA-Data Team\", \"hasEmail\": \"mailto:no-reply@data.transportation.gov\"}",
+          "quote_check": "found in cited passage"
+        }
+      ],
+      "seconds": 16.6,
+      "passages_shown": [
+        915,
+        913,
+        914,
+        912,
+        716,
+        192,
+        715,
+        446,
+        669,
+        876,
+        714,
+        364,
+        14,
+        111,
+        29,
+        268
+      ]
+    },
+    {
+      "field": "access_url",
+      "label": "Access URL",
+      "group": "Access",
+      "question": "What web address leads to the dataset's page or access point?",
+      "found": false,
+      "value": "not found in source",
+      "citations": [],
+      "seconds": 13.0,
+      "passages_shown": [
+        914,
+        912,
+        915,
+        913,
+        694,
+        693,
+        91,
+        79,
+        253,
+        2,
+        535,
+        92,
+        533,
+        656,
+        254,
+        541,
+        249,
+        81,
+        225,
+        105
+      ]
+    },
+    {
+      "field": "download_url",
+      "label": "Download URL",
+      "group": "Access",
+      "question": "What web address is given for downloading the data files?",
+      "found": true,
+      "value": "The data files can be downloaded via the FTP Raw Data address at ftp://ftp.nhtsa.dot.gov/FARS.",
+      "citations": [
+        {
+          "document": "U.S. DOT data catalog",
+          "file": "DOT_catalog.json",
+          "pdf_page": null,
+          "printed_page": null,
+          "section": "Record 25.3",
+          "quote": "\"downloadURL\": \"ftp://ftp.nhtsa.dot.gov/FARS\", \"mediaType\": \"text/plain\", \"title\": \"FTP Raw Data\"}]",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "U.S. DOT data catalog",
+          "file": "DOT_catalog.json",
+          "pdf_page": null,
+          "printed_page": null,
+          "section": "Record 25.3",
+          "quote": "\"downloadURL\": \"ftp://ftp.nhtsa.dot.gov/FARS\", \"mediaType\": \"text/plain\", \"title\": \"FTP Raw Data\"}]",
+          "quote_check": "found in cited passage"
+        }
+      ],
+      "seconds": 14.2,
+      "passages_shown": [
+        913,
+        915,
+        912,
+        911,
+        14,
+        15,
+        16,
+        844,
+        619,
+        599,
+        607,
+        141,
+        140,
+        628,
+        479,
+        819,
+        602,
+        328
+      ]
+    },
+    {
+      "field": "format",
+      "label": "Format",
+      "group": "Access",
+      "question": "In what file formats is the data distributed?",
+      "found": true,
+      "value": "The data is provided in comma-separated values (CSV) files and Statistical Analysis System (SAS) data files.",
+      "citations": [
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 11,
+          "printed_page": "6",
+          "section": "FARS SAS Data Files",
+          "quote": "FARS data are made available to the public in Statistical Analysis System (SAS) data files as well as comma-separated values (CSV) files.",
+          "quote_check": "found in cited passage"
+        }
+      ],
+      "seconds": 12.7,
+      "passages_shown": [
+        911,
+        914,
+        915,
+        912,
+        44,
+        15,
+        16,
+        24,
+        19,
+        58,
+        593,
+        20,
+        602,
+        628,
+        22,
+        118,
+        619,
+        587,
+        1
+      ]
+    },
+    {
+      "field": "license",
+      "label": "License and access rights",
+      "group": "Access",
+      "question": "What license, copyright status, access rights or use restrictions apply?",
+      "found": true,
+      "value": "The dataset is available to the public and its data files fully comply with the Privacy Act because they do not contain personal identifying information like names, addresses, or social security numbers.",
+      "citations": [
+        {
+          "document": "U.S. DOT data catalog",
+          "file": "DOT_catalog.json",
+          "pdf_page": null,
+          "printed_page": null,
+          "section": "Record DOT-25",
+          "quote": "accessLevel: public",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 10,
+          "printed_page": "5",
+          "section": "FARS Operation",
+          "quote": "The data collected within FARS do not include any personal identifying information such as names, addresses, or social security numbers. Thus, any data kept in FARS data files and made available to the public fully conform to the Privacy Act.",
+          "quote_check": "found in cited passage"
+        }
+      ],
+      "seconds": 15.0,
+      "passages_shown": [
+        911,
+        915,
+        913,
+        914,
+        232,
+        486,
+        752,
+        14,
+        472,
+        739,
+        226,
+        298,
+        820,
+        227,
+        719,
+        742,
+        870,
+        741,
+        834
+      ]
+    },
+    {
+      "field": "temporal_coverage",
+      "label": "Temporal coverage",
+      "group": "Coverage",
+      "question": "What time period does this data release cover, and what release status does it have?",
+      "found": true,
+      "value": "This dataset covers the year 2023 and is the first release of the 2023 FARS final file.",
+      "citations": [
+        {
+          "document": "FARS 2023 Release Notes",
+          "file": "FARS2023_Release_Notes.txt",
+          "pdf_page": null,
+          "printed_page": null,
+          "section": "Whole file",
+          "quote": "This is the first release of the 2023 FARS final file.",
+          "quote_check": "found in cited passage"
+        }
+      ],
+      "seconds": 16.6,
+      "passages_shown": [
+        911,
+        914,
+        915,
+        912,
+        819,
+        245,
+        243,
+        673,
+        242,
+        672,
+        244,
+        14,
+        812,
+        811,
+        806,
+        803,
+        808,
+        68,
+        800,
+        807,
+        804,
+        757,
+        329,
+        391,
+        65
+      ]
+    },
+    {
+      "field": "spatial_coverage",
+      "label": "Spatial coverage",
+      "group": "Coverage",
+      "question": "What geographic area does the full dataset cover?",
+      "found": true,
+      "value": "This specific dataset is limited to crashes that occurred in Georgia.",
+      "citations": [
+        {
+          "document": "U.S. DOT data catalog",
+          "file": "DOT_catalog.json",
+          "pdf_page": null,
+          "printed_page": null,
+          "section": "Record 25.3",
+          "quote": "The 2023 FARS Final File, national CSV download, limited to crashes in Georgia.",
+          "quote_check": "not found"
+        }
+      ],
+      "seconds": 13.9,
+      "passages_shown": [
+        912,
+        914,
+        913,
+        915,
+        693,
+        697,
+        46,
+        695,
+        694,
+        64,
+        476,
+        403,
+        13,
+        63,
+        700,
+        715,
+        543,
+        850,
+        545,
+        223,
+        477
+      ]
+    },
+    {
+      "field": "update_frequency",
+      "label": "Update frequency",
+      "group": "Coverage",
+      "question": "How often is the data updated or released, and on what schedule?",
+      "found": true,
+      "value": "FARS releases two versions of annual data files for any given crash year. The first version, the Annual Report File (ARF), is released following the crash year. Approximately one year later, the ARF is replaced by a final file that includes updates or additional cases.",
+      "citations": [
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 10,
+          "printed_page": "5",
+          "section": "FARS Operation",
+          "quote": "In a given crash year, FARS releases two versions of annual data files. The first set of files, known as the Annual Report File (ARF), is released following the crash year. The ARF is replaced about a year later with a final file, which contains additional cases or updates to cases that had become available after the ARF was released.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 754,
+          "printed_page": "G-2",
+          "section": "Appendix G: Special Notes for Analysts",
+          "quote": "In a given crash year FARS releases two versions of annual data files. The set of first files, known as the Annual Report File (ARF), is released following the crash year. The ARF is replaced about a year later with a final file, which contains additional cases or updates to cases that had become available after the ARF was released.",
+          "quote_check": "found in cited passage"
+        }
+      ],
+      "seconds": 21.4,
+      "passages_shown": [
+        911,
+        915,
+        914,
+        912,
+        14,
+        819,
+        812,
+        806,
+        807,
+        805,
+        803,
+        757,
+        811,
+        800,
+        798,
+        808,
+        673,
+        10,
+        810,
+        18,
+        794,
+        672,
+        804,
+        809,
+        834
+      ]
+    },
+    {
+      "field": "record_unit",
+      "label": "Record unit",
+      "group": "Structure",
+      "question": "What does one row (record) represent? If there are several files, say what one row is in the main ones.",
+      "found": true,
+      "value": "The representation of a single record depends on the specific data file being used: \n\n* Cevent: one record per event\n* Vevent: one record for each event for each motor vehicle in-transport\n* Vsoe: one record for each event for each motor vehicle in-transport\n* Weather: one record per condition\n* Crashrf: each factor is a separate record\n* Factor: each factor is a separate record\n* Vehiclesf: one record per factor\n* Driverrf: one record per factor\n* Damage: one record per damaged area\n* Distract: each distraction is a separate record\n* Drimpair: one record per impairment\n* Maneuver: each maneuver is a separate record\n* Violatn: each violation is a separate record\n* Personrf: each person-related factor is a separate record\n* Nmcrash: each non-motorist action or circumstance is a separate record\n* Nmimpair: each non-motorist impairment is a separate record\n* Nmprior: each non-motorist action is a separate record\n* Nmdistract: each non-motorist distraction is a separate record\n* Race: each race listed on the death certificate is a separate record\n* Factor (Data File): each vehicle factor is a separate record\n* Driver impairment (Drimpair): each driver impairment is a separate record\n* Visual obstruction (Vision): each visual obstruction is a separate record",
+      "citations": [
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 12,
+          "printed_page": "7",
+          "section": "FARS SAS Data Files",
+          "quote": "There is one record per event.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 12,
+          "printed_page": "7",
+          "section": "FARS SAS Data Files",
+          "quote": "There is one record for each event for each motor vehicle in-transport.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 12,
+          "printed_page": "7",
+          "section": "FARS SAS Data Files",
+          "quote": "There is one record for each event for each motor vehicle in-transport.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 12,
+          "printed_page": "7",
+          "section": "FARS SAS Data Files",
+          "quote": "There is one record per condition and at least one record for each crash.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 12,
+          "printed_page": "7",
+          "section": "FARS SAS Data Files",
+          "quote": "Each factor is a separate record and there is at least one record for each crash.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 12,
+          "printed_page": "7",
+          "section": "FARS SAS Data Files",
+          "quote": "Each factor is a separate record and there is at least one record for each crash.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 13,
+          "printed_page": "8",
+          "section": "FARS SAS Data Files",
+          "quote": "There is one record per factor and at least one record for each parked and working vehicle.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 13,
+          "printed_page": "8",
+          "section": "FARS SAS Data Files",
+          "quote": "There is one record per factor and at least one record for each driver.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 13,
+          "printed_page": "8",
+          "section": "FARS SAS Data Files",
+          "quote": "There is one record per damaged area.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 13,
+          "printed_page": "8",
+          "section": "FARS SAS Data Files",
+          "quote": "Each distraction is a separate record.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 13,
+          "printed_page": "8",
+          "section": "FARS SAS Data Files",
+          "quote": "There is one record per impairment, and there is at least one record for each driver of a motor vehicle in-transport.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 13,
+          "printed_page": "8",
+          "section": "FARS SAS Data Files",
+          "quote": "Each factor is a separate record.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 13,
+          "printed_page": "8",
+          "section": "FARS SAS Data Files",
+          "quote": "Each maneuver is a separate record.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 568,
+          "printed_page": "563",
+          "section": "Data Element Definitions and Codes The VIOLATN Data File",
+          "quote": "The Violatn data file identifies each violation as a separate record.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 575,
+          "printed_page": "570",
+          "section": "Data Element Definitions and Codes The PERSONRF Data File",
+          "quote": "The Personrf data file identifies each person related factor for motorists and non-motorists as a separate record.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 593,
+          "printed_page": "588",
+          "section": "Data Element Definitions and Codes The NMCRASH Data File",
+          "quote": "The Nmcrash data file identifies each non-motorist action or circumstance that may have contributed to the crash as a separate record.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 599,
+          "printed_page": "594",
+          "section": "Data Element Definitions and Codes The NMIMPAIR Data File",
+          "quote": "The Nmimpair data file identifies each non-motorist impairment as a separate record.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 602,
+          "printed_page": "597",
+          "section": "Data Element Definitions and Codes The NMPRIOR Data File",
+          "quote": "The Nmprior data file identifies each non-motorist action at the time of their involvement in the crash as a separate record.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 596,
+          "printed_page": "591",
+          "section": "Data Element Definitions and Codes The NMDISTRACT Data File",
+          "quote": "The Nmdistract data file identifies each non-motorist distraction as a separate record.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 588,
+          "printed_page": "583",
+          "section": "Data Element Definitions and Codes The RACE Data File",
+          "quote": "The Race data file records each race listed on the death certificate (as a separate record).",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 563,
+          "printed_page": "558",
+          "section": "Data Element Definitions and Codes The FACTOR Data File",
+          "quote": "The Factor data file identifies each vehicle factor as a separate record.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 560,
+          "printed_page": "555",
+          "section": "Data Element Definitions and Codes The DRIMPAIR Data File",
+          "quote": "The Drimpair data file identifies each driver impairment as a separate record.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 573,
+          "printed_page": "568",
+          "section": "Data Element Definitions and Codes The VISION Data File",
+          "quote": "The Vision data file identifies each visual obstruction as a separate record.",
+          "quote_check": "found in cited passage"
+        }
+      ],
+      "seconds": 32.7,
+      "passages_shown": [
+        915,
+        913,
+        914,
+        912,
+        22,
+        20,
+        614,
+        602,
+        639,
+        599,
+        19,
+        642,
+        628,
+        607,
+        633,
+        575,
+        587,
+        593,
+        636,
+        612,
+        21,
+        578
+      ]
+    },
+    {
+      "field": "key_fields",
+      "label": "Key fields and their meaning",
+      "group": "Structure",
+      "question": "Which fields identify a record, and which others are most important for analysis? List 5 to 8 fields with their names or item numbers and what each one means.",
+      "found": true,
+      "value": "Records are identified by unique identifiers such as ST_CASE (the consecutive number assigned to each crash) and, depending on the specific data file, other elements like WEATHER, VEH_NO (vehicle number), or PER_NO (person number). Important fields for analysis include:\n\n* ST_CASE: The unique case number assigned to each crash, which is used to merge information across different data files.\n* WEATHER: An identifier for atmospheric conditions.\n* VEH_NO: The vehicle number used to identify specific vehicles and merge files.\n* PER_NO: The person number used to identify individuals and merge files.\n* FATALS: The number of fatalities.\n* HARM_EV: The first harmful event.\n* MAN_COLL: The manner of collision of the first harmful event.",
+      "citations": [
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 542,
+          "printed_page": "537",
+          "section": "Data Element Definitions and Codes The WEATHER Data File",
+          "quote": "ST_CASE and WEATHER are the unique identifiers for each record.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 36,
+          "printed_page": "31",
+          "section": "Data Element Definitions and Codes Key Data Elements",
+          "quote": "This data element is the unique case number assigned to each crash.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 36,
+          "printed_page": "31",
+          "section": "Data Element Definitions and Codes Key Data Elements",
+          "quote": "It is assigned by the data entry system to each crash and is the unique identifier for the crash within the year.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 563,
+          "printed_page": "558",
+          "section": "Data Element Definitions and Codes The FACTOR Data File",
+          "quote": "ST_CASE, VEH_NO, and VEHICLECC are the unique identifiers for each record.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 599,
+          "printed_page": "594",
+          "section": "Data Element Definitions and Codes The NMIMPAIR Data File",
+          "quote": "ST_CASE, PER_NO, and NMIMPAIR are the unique identifiers for each record.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 599,
+          "printed_page": "594",
+          "section": "Data Element Definitions and Codes The NMIMPAIR Data File",
+          "quote": "ST_CASE, VEH_NO, and PER_NO should be used to merge the Nmimpair data file with non-motorists from the Person data file.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 686,
+          "printed_page": "D-3",
+          "section": "Appendix D: Auxiliary Data Files",
+          "quote": "VEH_NO Vehicle Number",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 686,
+          "printed_page": "D-3",
+          "section": "Appendix D: Auxiliary Data Files",
+          "quote": "PER_NO Person Number",
+          "quote_check": "not found"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 17,
+          "printed_page": "12",
+          "section": "FARS Data Element List",
+          "quote": "C101 Fatalities FATALS",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 17,
+          "printed_page": "12",
+          "section": "FARS Data Element List",
+          "quote": "C19 First Harmful Event HARM_EV",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 17,
+          "printed_page": "12",
+          "section": "FARS Data Element List",
+          "quote": "C20 Manner of Collision of the First Harmful Event MAN_COLL",
+          "quote_check": "found in cited passage"
+        }
+      ],
+      "seconds": 25.4,
+      "passages_shown": [
+        914,
+        912,
+        915,
+        913,
+        578,
+        27,
+        48,
+        28,
+        602,
+        900,
+        617,
+        736,
+        639,
+        692,
+        750,
+        599,
+        628,
+        614,
+        709,
+        593
+      ]
+    },
+    {
+      "field": "location_method",
+      "label": "Location referencing method",
+      "group": "Structure",
+      "question": "How are locations recorded? Cover coordinates, their format, and any route or milepoint reference.",
+      "found": true,
+      "value": "Crash locations are recorded using the following methods:\n\n* **Global Position Coordinates**: Latitude and longitude are used to identify the crash location. For data from 2018 onwards, these are recorded as actual decimal degrees.\n* **Milepoint**: This element records the milepoint closest to the crash site. For data from 2010 onwards, it is recorded as a five-digit numeric value representing the distance to the nearest tenth of a mile.\n* **Trafficway Identifier**: This includes route designations such as Interstate (prefixed with \"I-\"), U.S. Highway (\"US-\"), or State Highway (\"SR-\"), followed by the highway number.",
+      "citations": [
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 67,
+          "printed_page": "62",
+          "section": "Data Element Definitions and Codes The ACCIDENT Data File",
+          "quote": "This element identifies the location of the crash using Global Position coordinates. This is the position of latitude.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 67,
+          "printed_page": "62",
+          "section": "Data Element Definitions and Codes The ACCIDENT Data File",
+          "quote": "2018-Later DD.DDDDDDD DD.DDDDDDD Actual Decimal Degrees",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 68,
+          "printed_page": "63",
+          "section": "Data Element Definitions and Codes The ACCIDENT Data File",
+          "quote": "This element identifies the location of the crash using Global Position coordinates. This is the position of longitude.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 68,
+          "printed_page": "63",
+          "section": "Data Element Definitions and Codes The ACCIDENT Data File",
+          "quote": "2018-Later -DDD.DDDDDDD -DDD.DDDDDDD Actual Decimal Degrees",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 66,
+          "printed_page": "61",
+          "section": "Data Element Definitions and Codes The ACCIDENT Data File",
+          "quote": "This data element records the milepoint nearest to the location where the crash occurred.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 66,
+          "printed_page": "61",
+          "section": "Data Element Definitions and Codes The ACCIDENT Data File",
+          "quote": "Five digits are always coded.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 66,
+          "printed_page": "61",
+          "section": "Data Element Definitions and Codes The ACCIDENT Data File",
+          "quote": "2010-Later xxxxx xxxxx Actual to Nearest Tenth Mile (Assume decimal, e.g., 12345 = 1234.5)",
+          "quote_check": "not found"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 645,
+          "printed_page": "C-18",
+          "section": "Appendix C: Additional Data Element Information",
+          "quote": "If “Route Signing” is 1 (Interstate), then “I-” is in the first two spaces of “Trafficway Identifier.”",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 645,
+          "printed_page": "C-18",
+          "section": "Appendix C: Additional Data Element Information",
+          "quote": "If “Route Signing” is 2 (U.S. Highway), then “US-” is in the first three spaces of “Trafficway Identifier.”",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 645,
+          "printed_page": "C-18",
+          "section": "Appendix C: Additional Data Element Information",
+          "quote": "If “Route Signing” is 3 (State Highway), then “SR-” is in the first three spaces of “Trafficway Identifier.”",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 645,
+          "printed_page": "C-18",
+          "section": "Appendix C: Additional Data Element Information",
+          "quote": "Immediately after the route designation (I-, US- or SR-), the corresponding highway number appears.",
+          "quote_check": "found in cited passage"
+        }
+      ],
+      "seconds": 29.4,
+      "passages_shown": [
+        913,
+        912,
+        915,
+        914,
+        700,
+        81,
+        699,
+        82,
+        80,
+        694,
+        693,
+        698,
+        27,
+        850,
+        72,
+        64,
+        715,
+        535,
+        860
+      ]
+    },
+    {
+      "field": "collection_method",
+      "label": "Collection method",
+      "group": "Collection",
+      "question": "How is the data collected, and from what original sources?",
+      "found": true,
+      "value": "Data is gathered by trained state employees known as FARS analysts, who translate information from various documents into an electronic data file. These analysts use a coding manual and receive annual training to ensure uniform practices. The original sources for this information include:\n* Police crash reports\n* Death certificates\n* State vehicle registration files\n* Coroner or medical examiner reports\n* State driver licensing files\n* State highway department data\n* Emergency medical service reports\n* Vital statistics and other state records",
+      "citations": [
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 10,
+          "printed_page": "5",
+          "section": "FARS Operation",
+          "quote": "Each analyst interprets and codes data directly onto an electronic data file.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 10,
+          "printed_page": "5",
+          "section": "FARS Operation",
+          "quote": "Each analyst uses a coding manual that provides a set of written instructions on how to transfer the information from a police crash report to the FARS data.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 10,
+          "printed_page": "5",
+          "section": "FARS Operation",
+          "quote": "Trained State employees, called “FARS analysts,” are responsible for gathering, translating, and transmitting their State’s data to NCSA in a standard format.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 10,
+          "printed_page": "5",
+          "section": "FARS Operation",
+          "quote": "FARS data are obtained from various States’ documents, such as the following. \n• Police Crash Reports \n• Death Certificates \n• State Vehicle Registration Files \n• Coroner/Medical Examiner Reports \n• State Driver Licensing Files \n• State Highway Department Data \n• Emergency Medical Service Reports \n• Vital Statistics and Other State Records",
+          "quote_check": "found in cited passage"
+        }
+      ],
+      "seconds": 20.4,
+      "passages_shown": [
+        914,
+        912,
+        915,
+        913,
+        14,
+        13,
+        821,
+        819,
+        22,
+        820,
+        289,
+        9,
+        695,
+        669,
+        857
+      ]
+    },
+    {
+      "field": "collector",
+      "label": "Who collects it",
+      "group": "Collection",
+      "question": "Who collects and submits the data?",
+      "found": true,
+      "value": "The National Center for Statistics and Analysis (NCSA), which is a part of the National Highway Traffic Safety Administration (NHTSA), directs the FARS program. Under cooperative agreements, trained state employees known as FARS analysts gather, translate, and transmit data from their respective states to the NCSA.",
+      "citations": [
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 10,
+          "printed_page": "5",
+          "section": "FARS Operation",
+          "quote": "FARS is directed by the National Center for Statistics and Analysis (NCSA), a component of NHTSA.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 10,
+          "printed_page": "5",
+          "section": "FARS Operation",
+          "quote": "NHTSA has a cooperative agreement with an agency in each State’s government to provide information on all qualifying fatal crashes in the State.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 10,
+          "printed_page": "5",
+          "section": "FARS Operation",
+          "quote": "Trained State employees, called “FARS analysts,” are responsible for gathering, translating, and transmitting their State’s data to NCSA in a standard format.",
+          "quote_check": "found in cited passage"
+        }
+      ],
+      "seconds": 17.6,
+      "passages_shown": [
+        914,
+        915,
+        912,
+        913,
+        14,
+        13,
+        820,
+        821,
+        46,
+        403,
+        9,
+        134,
+        238,
+        695,
+        632,
+        1,
+        476,
+        631
+      ]
+    },
+    {
+      "field": "limitations",
+      "label": "Known limitations and biases",
+      "group": "Quality",
+      "question": "What limitations, gaps, changes over time or cautions does the documentation state?",
+      "found": true,
+      "value": "The documentation notes several limitations and cautions regarding the data:\n\n* **Bus Occupant Data**: Person-level records are only created for drivers and injured occupants in a bus; uninjured bus occupants are not included in person-level records, such as the Number of Persons in Motor Vehicles In-Transport. This occurs because some jurisdictions do not provide occupant-level information for uninjured bus occupants.\n* **Automated Driving Systems (ADS)**: While ADS data elements were added in 2019, collecting this data from police crash reports proved difficult in 2020.\n* **Data Element Changes**: Specific data elements may be modified annually to meet changing user needs, vehicle characteristics, or highway safety priorities.\n* **Data Inclusion Criteria**: To be included, a crash must involve a motor vehicle on a public traffic-way and result in a death within 30 days of the crash.",
+      "citations": [
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 755,
+          "printed_page": null,
+          "section": "Appendix G: Special Notes for Analysts",
+          "quote": "Analysts should be aware the data elements Number of Persons in Motor Vehicles In-Transport (PERMVIT) and Number of Persons Not In Motor Vehicles In-Transport (PERNOTMVIT) are derived from person level records. Thus, these data elements do not include uninjured bus occupants.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 755,
+          "printed_page": null,
+          "section": "Appendix G: Special Notes for Analysts",
+          "quote": "In 2020 NHTSA continued to collect the ADS data that were added in 2019; however, collection proved to be difficult.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "U.S. DOT data catalog",
+          "file": "DOT_catalog.json",
+          "pdf_page": null,
+          "printed_page": null,
+          "section": "Record 25.3",
+          "quote": "The specific data elements may be changed slightly each year to conform to the changing user needs, vehicle characteristics and highway safety emphasis areas.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "U.S. DOT data catalog",
+          "file": "DOT_catalog.json",
+          "pdf_page": null,
+          "printed_page": null,
+          "section": "Record 25.3",
+          "quote": "To qualify for inclusion, a crash must involve a motor vehicle traveling a traffic-way customarily open to the public and resulting in the death of a person (occupant of a vehicle or a non-motorist) within 30 days of the crash.",
+          "quote_check": "found in cited passage"
+        }
+      ],
+      "seconds": 23.0,
+      "passages_shown": [
+        911,
+        912,
+        914,
+        913,
+        820,
+        9,
+        856,
+        858,
+        891,
+        834,
+        837,
+        892,
+        733,
+        728,
+        14,
+        885
+      ]
+    },
+    {
+      "field": "quality_checks",
+      "label": "Quality checks applied",
+      "group": "Quality",
+      "question": "What quality control or validation is applied to the data?",
+      "found": true,
+      "value": "Data quality is maintained through several methods. During entry, data is automatically checked for consistency and acceptable range values. Additionally, several programs are used to monitor and improve the accuracy and completeness of the data. After the creation of the data file, quality checks are performed before the electronic data is released to the public. NHTSA also uses refined and enhanced quality control processes to identify coding discrepancies.",
+      "citations": [
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 10,
+          "printed_page": "5",
+          "section": "FARS Operation",
+          "quote": "The data are automatically checked when entered for acceptable range values and for consistency, enabling the analyst to make corrections immediately.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 10,
+          "printed_page": "5",
+          "section": "FARS Operation",
+          "quote": "Several programs continually monitor and improve the completeness and accuracy of the data.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 10,
+          "printed_page": "5",
+          "section": "FARS Operation",
+          "quote": "After the data file is created, quality checks are performed on the data.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 776,
+          "printed_page": "H-17",
+          "section": "Appendix H: Notable Changes",
+          "quote": "To ensure that data quality was not compromised as a result of the standardization, NHTSA refined and enhanced its quality control processes.",
+          "quote_check": "found in cited passage"
+        }
+      ],
+      "seconds": 16.6,
+      "passages_shown": [
+        911,
+        915,
+        913,
+        912,
+        859,
+        14,
+        821,
+        841,
+        820,
+        900,
+        858,
+        671,
+        666,
+        839,
+        255,
+        10
+      ]
+    },
+    {
+      "field": "privacy",
+      "label": "Privacy protections",
+      "group": "Quality",
+      "question": "What privacy protections apply, and does the data contain personal information?",
+      "found": true,
+      "value": "The data files made available to the public comply with the Privacy Act because they do not contain personal identifying information, such as social security numbers, addresses, or names.",
+      "citations": [
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 10,
+          "printed_page": "5",
+          "section": "FARS Operation",
+          "quote": "The data collected within FARS do not include any personal identifying information such as names, addresses, or social security numbers. Thus, any data kept in FARS data files and made available to the public fully conform to the Privacy Act.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 10,
+          "printed_page": "5",
+          "section": "FARS Operation",
+          "quote": "The data collected within FARS do not include any personal identifying information such as names, addresses, or social security",
+          "quote_check": "found in cited passage"
+        }
+      ],
+      "seconds": 15.1,
+      "passages_shown": [
+        911,
+        915,
+        913,
+        914,
+        14,
+        833,
+        834,
+        736,
+        332,
+        1,
+        523,
+        836,
+        614,
+        820,
+        13,
+        375
+      ]
+    },
+    {
+      "field": "recommended_uses",
+      "label": "Recommended uses",
+      "group": "Use",
+      "question": "What uses does the documentation say the data is meant for?",
+      "found": true,
+      "value": "The data is intended for several purposes, including:\n* Analyzing traffic safety crashes to identify problems and evaluating countermeasures to reduce property damage and injuries from motor vehicle crashes.\n* Identifying highway safety problem areas.\n* Providing a foundation for consumer information initiatives and regulatory initiatives.\n* Serving as a basis for cost and benefit analyses regarding highway safety initiatives.\n* Supporting the development, implementation, and assessment of highway safety programs.\n* Responding to requests from various groups, such as the media, the public, research organizations, industry, Federal agencies, Congress, State and local governments, and the international and national highway safety communities.\n* Research and development related to crash avoidance and countermeasures (specifically for Automated Driving Systems data).",
+      "citations": [
+        {
+          "document": "U.S. DOT data catalog",
+          "file": "DOT_catalog.json",
+          "pdf_page": null,
+          "printed_page": null,
+          "section": "Record DOT-25",
+          "quote": "The program collects data for analysis of traffic safety crashes to identify problems, and evaluate countermeasures leading to reducing injuries and property damage resulting from motor vehicle crashes.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 10,
+          "printed_page": "5",
+          "section": "FARS Operation",
+          "quote": "The FARS data are also used to respond to requests from the international and national highway safety communities, State and local governments, the Congress, Federal agencies, research organizations, industry, the media, and the public.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 6,
+          "printed_page": "1",
+          "section": "Introduction",
+          "quote": "Providing data about fatal crashes involving all types of vehicles, the FARS is used to identify highway safety problem areas, provide a basis for regulatory and consumer information initiatives, and form the basis for cost and benefit analyses of highway safety initiatives.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 6,
+          "printed_page": "1",
+          "section": "Introduction",
+          "quote": "Accurate data are required to support the development, implementation, and assessment of highway safety programs aimed at reducing this toll.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 755,
+          "printed_page": null,
+          "section": "Appendix G: Special Notes for Analysts",
+          "quote": "The data are intended for crash avoidance and countermeasure research and development.",
+          "quote_check": "found in cited passage"
+        }
+      ],
+      "seconds": 19.2,
+      "passages_shown": [
+        914,
+        912,
+        911,
+        913,
+        14,
+        8,
+        820,
+        739,
+        671,
+        741,
+        336,
+        752,
+        834,
+        22,
+        2
+      ]
+    },
+    {
+      "field": "uses_to_avoid",
+      "label": "Uses to avoid",
+      "group": "Use",
+      "question": "What uses or interpretations does the documentation warn against or say the data is not suited for?",
+      "found": true,
+      "value": "The documentation provides several warnings regarding data interpretation: \n\n* Analysts should note that the data elements for the number of persons in motor vehicles in-transport and not in motor vehicles in-transport do not include uninjured bus occupants. \n* When analyzing restraint use, researchers should include the correct vehicle body types in their selection criteria. \n* The restraint use classification should be applied to all vehicle occupants except for motorcyclists. \n* Conversely, the helmet use classification is intended for use with motorcyclists only. \n* Due to inconsistencies in collection and identification that could lead to misleading results, NHTSA removed Automated Driving Systems (ADS) data elements from FARS files starting in 2019.",
+      "citations": [
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 755,
+          "printed_page": null,
+          "section": "Appendix G: Special Notes for Analysts",
+          "quote": "Analysts should be aware the data elements Number of Persons in Motor Vehicles In-Transport (PERMVIT) and Number of Persons Not In Motor Vehicles In-Transport (PERNOTMVIT) are derived from person level records. Thus, these data elements do not include uninjured bus occupants.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 677,
+          "printed_page": "C-50",
+          "section": "Appendix C: Additional Data Element Information",
+          "quote": "The restraint use classification should be used for all vehicle occupants, except for motorcyclists.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 688,
+          "printed_page": "D-5",
+          "section": "Appendix D: Auxiliary Data Files",
+          "quote": "A_RESTUSE (belt use) and A_HELMUSE (helmet use) are captured for occupants of autocycles. ... A_RESTUSE focuses on belts and child seats and should be used when doing restraint use analysis on motor vehicle occupants except for motorcyclists.",
+          "quote_check": "not found"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 680,
+          "printed_page": "C-53",
+          "section": "Appendix C: Additional Data Element Information",
+          "quote": "The helmet use classification should be used for motorcyclists only.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 755,
+          "printed_page": null,
+          "section": "Appendix G: Special Notes for Analysts",
+          "quote": "The results of the analyses highlighted inconsistencies in collecting and accurately identifying specifics with these elements that can lead to varying or misleading results. Consequently, NHTSA has removed the ADS data elements from the 2019 and following FARS files",
+          "quote_check": "found in cited passage"
+        }
+      ],
+      "seconds": 19.9,
+      "passages_shown": [
+        912,
+        911,
+        914,
+        913,
+        820,
+        739,
+        1,
+        752,
+        743,
+        838,
+        821,
+        14,
+        741,
+        891,
+        837
+      ]
+    },
+    {
+      "field": "related_datasets",
+      "label": "Related datasets",
+      "group": "Use",
+      "question": "What related datasets, companion files or systems are mentioned, and how do they relate?",
+      "found": true,
+      "value": "The following related datasets, files, and systems are mentioned:\n\n* Annual Report File (ARF): A version of the annual data files released following the crash year, which is later replaced by the final file containing updates or additional cases.\n* Auxiliary Data Files: A set of files created since 1982 that contain elements derived from FARS datasets to simplify the extraction of specific data classifications and topical areas. These include Accident (acc_aux), Vehicle (veh_aux), and Person (per_aux) level files, which can be merged with other FARS datasets using the ST_CASE identifier.\n* vPIC Decode and vPIC Trailer Decode files: Files created using NHTSA's vPIC tool that contain decode results for cleanly decoded VINs.\n* Pedestrian and Bicycle Crash Analysis Tool (PBCAT): A stand-alone crash typing application developed by the University of North Carolina Highway Safety Research Center, parts of which were adopted into FARS and the National Automotive Sampling System (NASS) General Estimates System (GES).\n* Motor Vehicle Crash Data Systems Data-Book Application: A source from which univariates for derived data elements can be obtained for data beginning in 2016.",
+      "citations": [
+        {
+          "document": "FARS 2023 Release Notes",
+          "file": "FARS2023_Release_Notes.txt",
+          "pdf_page": null,
+          "printed_page": null,
+          "section": "Whole file",
+          "quote": "The vPICDecode and vPICTrailerDecode files are created using NHTSA's vPIC tool and contain the vPIC decode results for cleanly decoded VINs.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 754,
+          "printed_page": "G-2",
+          "section": "Appendix G: Special Notes for Analysts",
+          "quote": "In a given crash year FARS releases two versions of annual data files. The set of first files, known as the Annual Report File (ARF), is released following the crash year.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 754,
+          "printed_page": "G-2",
+          "section": "Appendix G: Special Notes for Analysts",
+          "quote": "The ARF is replaced about a year later with a final file, which contains additional cases or updates to cases that had become available after the ARF was released.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 685,
+          "printed_page": "D-2",
+          "section": "Appendix D: Auxiliary Data Files",
+          "quote": "A set of auxiliary files has been created since 1982. These files contain elements derived from the FARS datasets to make it easier to extract certain data classifications and topical areas",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 685,
+          "printed_page": "D-2",
+          "section": "Appendix D: Auxiliary Data Files",
+          "quote": "There is an Accident (acc_aux), Vehicle (veh_aux), and Person (per_aux) level auxiliary file for each year of data.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 685,
+          "printed_page": "D-2",
+          "section": "Appendix D: Auxiliary Data Files",
+          "quote": "ACC_AUX.* datasets can be merged with other FARS datasets by ST_CASE to obtain additional information on the crash.",
+          "quote_check": "found in a different passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 685,
+          "printed_page": "D-2",
+          "section": "Appendix D: Auxiliary Data Files",
+          "quote": "Beginning with 2016 data, univariates for each derived data element can be obtained from the Motor Vehicle Crash Data Systems Data-Book Application.",
+          "quote_check": "found in cited passage"
+        },
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 767,
+          "printed_page": "H-8",
+          "section": "Appendix H: Notable Changes",
+          "quote": "In 2010 NHTSA adopted parts of a stand-alone crash typing application called Pedestrian and Bicycle Crash Analysis Tool (PBCAT) into its two records-based data collection systems, the FARS and the National Automotive Sampling System (NASS) General Estimates System (GES).",
+          "quote_check": "found in cited passage"
+        }
+      ],
+      "seconds": 22.7,
+      "passages_shown": [
+        912,
+        914,
+        911,
+        915,
+        819,
+        748,
+        695,
+        694,
+        821,
+        752,
+        820,
+        858,
+        14,
+        841
+      ]
+    },
+    {
+      "field": "citation",
+      "label": "Citation",
+      "group": "Use",
+      "question": "How should the dataset or its documentation be cited or credited?",
+      "found": true,
+      "value": "The suggested APA format for citing the analytical user's manual is: National Center for Statistics and Analysis. (2026, April). Fatality Analysis Reporting System analytical user’s manual, 1975-2024 (Report No. DOT HS 813 794). National Highway Traffic Safety Administration. https://doi.org/10.21949/dz60-ft73",
+      "citations": [
+        {
+          "document": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
+          "file": "FARS_Manual_813794.pdf",
+          "pdf_page": 2,
+          "printed_page": null,
+          "section": "DISCLAIMER",
+          "quote": "Suggested APA Format Citation: National Center for Statistics and Analysis. (2026, April). Fatality Analysis Reporting System analytical user’s manual, 1975-2024 (Report No. DOT HS 813 794). National Highway Traffic Safety Administration. https://doi.org/10.21949/dz60-ft73",
+          "quote_check": "found in cited passage"
+        }
+      ],
+      "seconds": 15.3,
+      "passages_shown": [
+        914,
+        912,
+        915,
+        913,
+        1,
+        819,
+        671,
+        820,
+        608,
+        9,
+        834,
+        825,
+        61,
+        2,
+        668,
+        870,
+        603,
+        58,
+        716
+      ]
+    }
+  ]
+}

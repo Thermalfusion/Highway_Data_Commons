@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | Highway Data Commons</title>
+<meta name="description" content="A working prototype that makes public highway datasets easier to find, trust and combine.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312305a'/%3E%3Cpath d='M4 22h24M6 22a10 10 0 0 1 20 0M11 22v-9M16 22V12M21 22v-9' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<p class="label">Prototype built by KANEA LLC, December 2026. Public data only. Not an official FHWA or NHTSA product.</p>
+<header class="site"><div class="wrap">
+  <p class="brand"><a href="index.html">Highway Data Commons</a></p>
+  <nav aria-label="Main"><ul>
+<li><a href="index.html" aria-current="page">Home</a></li>
+<li><a href="catalog.html">Catalog</a></li>
+<li><a href="linkage.html">Linkage map</a></li>
+<li><a href="method.html">Method</a></li>
+<li><a href="about.html">About</a></li>
+</ul></nav>
+</div></header>
+<main id="main" class="wrap">
+<h1>Making public highway data ready for research</h1>
+<p class="lead">Federal agencies publish rich data on roads, bridges and crashes. Before researchers can use them, they must learn what each field means, where values are missing, and how one dataset fits with another. This prototype tests three ways to do that work once and share it, using Georgia's bridge and fatal crash records.</p>
+
+<dl class="stats">
+<div><dt>Datasets documented</dt><dd>2</dd><dd class="sub">46 fields drafted by AI</dd></div>
+<div><dt>Human review</dt><dd>7 of 46</dd><dd class="sub">fields reviewed so far. We will publish the accuracy figure when all are done.</dd></div><div><dt>Crashes linked to a bridge</dt><dd>113</dd><dd class="sub">of 1,485 mapped fatal crashes, within 100 meters</dd></div>
+</dl>
+
+<h2>Three methods</h2>
+<div class="cards three">
+<section><h3>AI drafts, a person verifies</h3><p>An AI model reads the official documentation and drafts a datasheet, citing a source for each answer. A reviewer then checks it field by field, and the site shows what changed and what is still unchecked.</p>
+<p><a href="datasheet-nbi.html">Bridge datasheet</a><br><a href="datasheet-fars.html">Crash datasheet</a></p></section>
+<section><h3>Show where data are complete</h3><p>A fit-for-purpose profile shows how often each field is missing, in rural and urban areas and by other groups that matter.</p>
+<p><a href="profile-nbi.html">Bridge profile</a><br><a href="profile-fars.html">Crash profile</a></p></section>
+<section><h3>Link datasets by location</h3><p>We connect fatal crashes to nearby bridges with a simple, published rule, and report how well the rule finds known cases.</p>
+<p><a href="linkage.html">Linkage map</a></p></section>
+</div>
+
+<h2>What we found</h2>
+<ul>
+<li>64.2% of Georgia bridges over water, not counting culverts, have no scour evaluation (erosion at the foundations) on record. <a href="profile-nbi.html#scour-owner">Bridge profile</a></li>
+<li>Travel speed is not known for 94.4% of vehicles in Georgia&#39;s fatal crashes, against 60.2% in the rest of the country. <a href="profile-fars.html#nation">Crash profile</a></li>
+<li>Our 100-meter rule links only 6 of 12 crashes known to have struck a bridge, so simple location matching needs testing before anyone relies on it. <a href="linkage.html">Linkage map</a></li>
+</ul>
+<p>Every figure on this site is computed by code from official files, not written by AI. <a href="method.html">See the method and its limits</a>.</p>
+</main>
+<footer class="site"><div class="wrap">
+  <p>KANEA LLC, Georgia. <a href="mailto:info@kaneaconsults.com">info@kaneaconsults.com</a></p>
+  <p>Built at private expense. This site uses no tracking scripts.</p>
+</div></footer>
+</body>
+</html>

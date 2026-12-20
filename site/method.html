@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method | Highway Data Commons</title>
+<meta name="description" content="How the datasheets, profiles and linkage were made, and what their limits are.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312305a'/%3E%3Cpath d='M4 22h24M6 22a10 10 0 0 1 20 0M11 22v-9M16 22V12M21 22v-9' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<p class="label">Prototype built by KANEA LLC, December 2026. Public data only. Not an official FHWA or NHTSA product.</p>
+<header class="site"><div class="wrap">
+  <p class="brand"><a href="index.html">Highway Data Commons</a></p>
+  <nav aria-label="Main"><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="catalog.html">Catalog</a></li>
+<li><a href="linkage.html">Linkage map</a></li>
+<li><a href="method.html" aria-current="page">Method</a></li>
+<li><a href="about.html">About</a></li>
+</ul></nav>
+</div></header>
+<main id="main" class="wrap">
+<h1>How we did it</h1>
+<p class="lead">AI writes the first draft of the documentation. Code checks every quote. A person checks each answer against its source. Plain code, not AI, computes every number.</p>
+
+<h2>From documents to a verified datasheet</h2>
+<p class="notice"><strong>Review in progress.</strong> A person has checked 7 of 46 fields so far. The steps below describe the full process. Each field on the datasheets shows whether it has been checked.</p>
+<ol class="flow">
+<li><strong>Collect</strong><span>Download the official data and guides. Record the size and fingerprint of each file.</span></li>
+<li><strong>Find</strong><span>For each of 23 questions, search the guide for the passages most likely to answer it.</span></li>
+<li><strong>Draft</strong><span>The AI answers from those passages only, with exact quotes, or says “not found in source”.</span></li>
+<li><strong>Check quotes</strong><span>Code confirms that each quote appears in the passage it cites.</span></li>
+<li><strong>Verify</strong><span>A person reads the sources and accepts, corrects or completes each field.</span></li>
+<li><strong>Publish</strong><span>The site shows the verified text, its status and what the AI first wrote. Unchecked fields are marked as AI drafts.</span></li>
+</ol>
+
+<h2>The AI model</h2>
+<p>Both datasheets were drafted by <strong>gemma4:26b</strong> (25.2B parameters, Q4_K_M), running on our own computer with Ollama 0.40.24. We set it to give repeatable answers (temperature 0, fixed seed). A second small model, nomic-embed-text, helped search the guides.</p>
+<p>Of 186 quotes the AI gave, code found 180 in the cited passage. The rest are flagged on the datasheets. A quote that matches can still be misread, which is why each field also needs a person to check it.</p>
+<details><summary>Read the full prompt</summary><pre tabindex="0">You write documentation for public datasets. You fill in ONE field of a datasheet at a time.
+
+Rules:
+1. Use only the passages provided. Do not use outside knowledge, even if you are sure of it.
+2. If the passages do not answer the question for this dataset, set &#34;found&#34; to false, set &#34;value&#34; to &#34;not found in source&#34;, and return no citations. A missing answer is better than a guess.
+3. Support every statement in &#34;value&#34; with at least one citation. A citation is the passage number and a quote.
+4. Each quote must be copied exactly from that passage, character for character, 8 to 40 words long, or the whole line if the line is shorter. Do not join text from different places with &#34;...&#34; .
+5. Be specific and plain. Write 1 to 4 sentences, or a short list when the question asks for several things. Give web addresses, names and codes exactly as written in the passages.
+6. Describe the dataset named in the request. Ignore passages about other datasets, or about other years when they do not apply.
+7. &#34;value&#34; is published on its own. Write it in your own words for a reader who cannot see the passages. Never write &#34;Passage 3&#34;, passage numbers or quotation marks around copied text in &#34;value&#34;; that belongs in &#34;citations&#34; only.
+</pre></details>
+
+<h2>How we measure accuracy</h2>
+<p>A field counts as correct only if the reviewer accepted the AI's text and citations without any change. Fields where the AI said the guide has no answer count as correct if the reviewer agreed, and we report those separately. The reviewer's final decision on each field sets the score, and a log keeps every change with its time. We report counts with every percentage, and we will publish the accuracy figure only when all 46 fields are reviewed.</p>
+<p>We ran the drafting twice. The first run had two faults in our setup: the AI was shown too few of the short web records, and one question conflicted with its instructions. We fixed both and redrafted every field before any review began. We then left the drafts unchanged. We kept the first run for comparison.</p>
+
+<h2>Profiles and linkage</h2>
+<p>The <a href="profile-nbi.html">bridge</a> and <a href="profile-fars.html">crash</a> profiles count blanks and the codes that each official guide defines as unknown, not reported or not evaluated. The <a href="linkage.html">linkage map</a> ties each crash to the nearest bridge point within 100 meters. AI is not used for either one.</p>
+
+<h2>Limits</h2>
+<ul>
+<li><strong>Small test.</strong> Two datasets and 46 fields, for one State. Results may differ for other guides, models or States.</li>
+<li><strong>One reviewer.</strong> One person does all the checking, and that person works for the company that built the tool. A second independent reviewer would make the accuracy figure stronger.</li>
+<li><strong>The guide is older than the data.</strong> The bridge guide dates from 1995. Some codes in the 2025 file were added later.</li>
+<li><strong>A copy of the bridge file.</strong> FHWA's download site did not respond from our network, so we used the copy published by the Bureau of Transportation Statistics. Its counts match FHWA's published 2025 counts for every State and territory.</li>
+<li><strong>No time savings claimed.</strong> We did not measure how long this work takes without AI.</li>
+</ul>
+
+<h2>Check our work</h2>
+<p>The code, prompts, drafts, corrections log and results are in the <a href="https://github.com/Thermalfusion/Highway_Data_Commons">GitHub repository</a>, with steps to reproduce them.</p>
+</main>
+<footer class="site"><div class="wrap">
+  <p>KANEA LLC, Georgia. <a href="mailto:info@kaneaconsults.com">info@kaneaconsults.com</a></p>
+  <p>Built at private expense. This site uses no tracking scripts.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,185 @@
+{
+  "source": "NTAD_National_Bridge_Inventory_2025.csv",
+  "national_rows": 624193,
+  "national_rows_published_by_fhwa": 624193,
+  "states_and_territories_compared": 53,
+  "states_where_counts_differ": {},
+  "georgia_rows": 15090,
+  "georgia_rows_published_by_fhwa": 15090,
+  "georgia_record_types": {
+    "1": 15090
+  },
+  "georgia_meeting_nbis_bridge_length": 15090,
+  "georgia_culverts_included": 5675,
+  "duplicate_structure_numbers": 0,
+  "bridges_with_decimal_coordinates_inside_georgia_box": 15090,
+  "coordinates": {
+    "items_16_17_inside_georgia_box": 15090,
+    "median_gap_meters": 15.6,
+    "bridges_with_gap_over_meters": {
+      "50": 2973,
+      "100": 1910,
+      "250": 1234,
+      "1000": 568,
+      "5000": 108
+    },
+    "over_1000_m_outside_coded_county": {
+      "items_16_17": 36,
+      "decimal_columns": 68
+    },
+    "where_gap_over_1000_m": {
+      "bridges": 568,
+      "items_16_17_over_250_m_outside_county": 0,
+      "decimal_columns_over_250_m_outside_county": 41
+    }
+  },
+  "linkage_rule": {
+    "coordinates": "Items 16 and 17",
+    "bridges_flagged_by_county_test": 36,
+    "border_bridges_kept": 26,
+    "bridges_left_out": {
+      "000000009350530": 68430,
+      "000000011350830": 92190,
+      "000000013951200": 23412,
+      "000000014550760": 24878,
+      "000000016350640": 4354,
+      "000000026950550": 10199,
+      "DAPFORSTE000007": 3114,
+      "DAPFORSTE000048": 1369,
+      "DAPTRABEN0M6017": 2391,
+      "DAPTRABEN0M6020": 1510
+    },
+    "bridges_available_for_linkage": 15080
+  },
+  "bridges_by_area_item_26": {
+    "Rural": 10115,
+    "Urban": 4975
+  },
+  "columns": {
+    "naming": "Coding Guide item numbers (for example STATE_CODE_001), not SNBI codes",
+    "numbered_items_in_file": 118,
+    "format_items_missing_from_file": [],
+    "numbered_columns_not_in_format": [],
+    "format_extra_fields_missing_from_file": [],
+    "other_columns_not_in_format": [
+      "OBJECTID",
+      "STATUS",
+      "DATE",
+      "LATDD",
+      "LONGDD",
+      "x",
+      "y"
+    ]
+  },
+  "columns_blank_in_every_georgia_row": [
+    "CRITICAL_FACILITY_006B"
+  ],
+  "coding_guide_spot_check": [
+    {
+      "column": "RECORD_TYPE_005A",
+      "item": "5A Record type",
+      "guide_page": 2,
+      "pdf_page": 13,
+      "codes_used": 1,
+      "rows_with_codes_not_in_guide": 0,
+      "codes_not_in_guide": {}
+    },
+    {
+      "column": "OWNER_022",
+      "item": "22 Owner",
+      "guide_page": 12,
+      "pdf_page": 23,
+      "codes_used": 17,
+      "rows_with_codes_not_in_guide": 11,
+      "codes_not_in_guide": {
+        "40": 10,
+        "56": 1
+      }
+    },
+    {
+      "column": "FUNCTIONAL_CLASS_026",
+      "item": "26 Functional class",
+      "guide_page": 13,
+      "pdf_page": 24,
+      "codes_used": 12,
+      "rows_with_codes_not_in_guide": 0,
+      "codes_not_in_guide": {}
+    },
+    {
+      "column": "DESIGN_LOAD_031",
+      "item": "31 Design load",
+      "guide_page": 16,
+      "pdf_page": 27,
+      "codes_used": 11,
+      "rows_with_codes_not_in_guide": 520,
+      "codes_not_in_guide": {
+        "A": 508,
+        "B": 2,
+        "C": 10
+      }
+    },
+    {
+      "column": "OPEN_CLOSED_POSTED_041",
+      "item": "41 Open, posted or closed",
+      "guide_page": 23,
+      "pdf_page": 34,
+      "codes_used": 5,
+      "rows_with_codes_not_in_guide": 0,
+      "codes_not_in_guide": {}
+    },
+    {
+      "column": "SERVICE_ON_042A",
+      "item": "42A Service on bridge",
+      "guide_page": 23,
+      "pdf_page": 34,
+      "codes_used": 5,
+      "rows_with_codes_not_in_guide": 0,
+      "codes_not_in_guide": {}
+    },
+    {
+      "column": "STRUCTURE_TYPE_043B",
+      "item": "43B Type of design, main span",
+      "guide_page": 25,
+      "pdf_page": 36,
+      "codes_used": 14,
+      "rows_with_codes_not_in_guide": 5,
+      "codes_not_in_guide": {
+        "20": 5
+      }
+    },
+    {
+      "column": "DECK_COND_058",
+      "item": "58 Deck condition",
+      "guide_page": 38,
+      "pdf_page": 49,
+      "codes_used": 11,
+      "rows_with_codes_not_in_guide": 0,
+      "codes_not_in_guide": {}
+    },
+    {
+      "column": "OPR_RATING_METH_063",
+      "item": "63 Operating rating method",
+      "guide_page": 42,
+      "pdf_page": 53,
+      "codes_used": 11,
+      "rows_with_codes_not_in_guide": 4084,
+      "codes_not_in_guide": {
+        "0": 3927,
+        "6": 10,
+        "8": 139,
+        "A": 4,
+        "D": 1,
+        "F": 3
+      }
+    },
+    {
+      "column": "BRIDGE_LEN_IND_112",
+      "item": "112 NBIS bridge length",
+      "guide_page": 73,
+      "pdf_page": 84,
+      "codes_used": 1,
+      "rows_with_codes_not_in_guide": 0,
+      "codes_not_in_guide": {}
+    }
+  ]
+}

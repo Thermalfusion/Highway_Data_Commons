@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block description %}A working prototype that makes public highway datasets easier to find, trust and combine.{% endblock %}
+{% block main %}
+<h1>Making public highway data ready for research</h1>
+<p class="lead">Federal agencies publish rich data on roads, bridges and crashes. Before researchers can use them, they must learn what each field means, where values are missing, and how one dataset fits with another. This prototype tests three ways to do that work once and share it, using Georgia's bridge and fatal crash records.</p>
+
+<dl class="stats">
+<div><dt>Datasets documented</dt><dd>{{ sheets|length }}</dd><dd class="sub">{{ total.fields }} fields drafted by AI{{ " and checked by a person" if done else "" }}</dd></div>
+{% if done %}<div><dt>AI drafts correct as written</dt><dd>{{ total.percent_correct_as_drafted }}%</dd><dd class="sub">{{ total.correct_as_drafted }} of {{ total.fields }} fields, judged by a human reviewer</dd></div>
+{% else %}<div><dt>Human review</dt><dd>{{ total.reviewed }} of {{ total.fields }}</dd><dd class="sub">fields reviewed so far. We will publish the accuracy figure when all are done.</dd></div>{% endif %}
+<div><dt>Crashes linked to a bridge</dt><dd>{{ link.linked }}</dd><dd class="sub">of {{ "{:,}".format(link.crashes_mapped) }} mapped fatal crashes, within {{ link.rule_meters }} meters</dd></div>
+</dl>
+
+<h2>Three methods</h2>
+<div class="cards three">
+<section><h3>AI drafts, a person verifies</h3><p>An AI model reads the official documentation and drafts a datasheet, citing a source for each answer. A reviewer then checks it field by field, and the site shows what changed and what is still unchecked.</p>
+<p>{% for s in sheets %}<a href="datasheet-{{ s.dataset }}.html">{{ s.short }} datasheet</a>{{ "<br>"|safe if not loop.last }}{% endfor %}</p></section>
+<section><h3>Show where data are complete</h3><p>A fit-for-purpose profile shows how often each field is missing, in rural and urban areas and by other groups that matter.</p>
+<p>{% for s in sheets %}<a href="profile-{{ s.dataset }}.html">{{ s.short }} profile</a>{{ "<br>"|safe if not loop.last }}{% endfor %}</p></section>
+<section><h3>Link datasets by location</h3><p>We connect fatal crashes to nearby bridges with a simple, published rule, and report how well the rule finds known cases.</p>
+<p><a href="linkage.html">Linkage map</a></p></section>
+</div>
+
+<h2>What we found</h2>
+<ul>
+{% for f in findings %}<li>{{ f.text }} <a href="{{ f.href }}">{{ f.link }}</a></li>
+{% endfor %}</ul>
+<p>Every figure on this site is computed by code from official files, not written by AI. <a href="method.html">See the method and its limits</a>.</p>
+{% endblock %}

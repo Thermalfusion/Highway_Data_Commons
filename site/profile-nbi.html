@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Georgia bridges: fit-for-purpose profile | Highway Data Commons</title>
+<meta name="description" content="Every Georgia bridge record has a condition rating, a year built and a traffic figure. The largest gap is scour, the erosion of soil around a bridge&#39;s foundations: 64.2% of bridges over water, not counting culverts, have no evaluation on record.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312305a'/%3E%3Cpath d='M4 22h24M6 22a10 10 0 0 1 20 0M11 22v-9M16 22V12M21 22v-9' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<p class="label">Prototype built by KANEA LLC, December 2026. Public data only. Not an official FHWA or NHTSA product.</p>
+<header class="site"><div class="wrap">
+  <p class="brand"><a href="index.html">Highway Data Commons</a></p>
+  <nav aria-label="Main"><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="catalog.html" aria-current="page">Catalog</a></li>
+<li><a href="linkage.html">Linkage map</a></li>
+<li><a href="method.html">Method</a></li>
+<li><a href="about.html">About</a></li>
+</ul></nav>
+</div></header>
+<main id="main" class="wrap">
+<h1>Georgia bridges: where the data are complete</h1>
+<p class="sub">National Bridge Inventory, 2025. 15,090 bridges: 10,115 rural and 4,975 urban.</p>
+<p class="lead">Every Georgia bridge record has a condition rating, a year built and a traffic figure. The largest gap is scour, the erosion of soil around a bridge&#39;s foundations: 64.2% of bridges over water, not counting culverts, have no evaluation on record.</p>
+<p><a href="datasheet-nbi.html">Read the datasheet</a> | <a href="linkage.html">See the linkage map</a></p>
+
+<h2>What you can rely on</h2>
+<p>We sorted these fields by how often the value is not known. The cutoffs are ours, not an official standard: up to 5% is ready to use, up to 25% needs care, and anything higher is too incomplete to rely on alone.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Field reliability table"><table>
+<thead><tr><th scope="col">Field</th><th scope="col" class="num">Not known</th><th scope="col">Our reading</th></tr></thead>
+<tbody>
+<tr><th scope="row">Average daily traffic</th><td class="num">0%</td>
+<td><strong>Ready to use</strong></td></tr>
+<tr><th scope="row">Year built</th><td class="num">0%</td>
+<td><strong>Ready to use</strong></td></tr>
+<tr><th scope="row">Superstructure or culvert condition</th><td class="num">0%</td>
+<td><strong>Ready to use</strong></td></tr>
+<tr><th scope="row">Latitude and longitude</th><td class="num">0%</td>
+<td><strong>Use with care</strong>. Never blank, but 12.7% of bridges are more than 100 m from the file&#39;s other set of coordinates</td></tr>
+<tr><th scope="row">Truck share of traffic</th><td class="num">0.3%</td>
+<td><strong>Use with care</strong>. Rarely blank, but 79.3% of bridges carry the same value, 1%</td></tr>
+<tr><th scope="row">Design load</th><td class="num">6.8%</td>
+<td><strong>Use with care</strong></td></tr>
+<tr><th scope="row">State route ID for linking to other road data</th><td class="num">26.9%</td>
+<td><strong>Too incomplete to rely on alone</strong></td></tr>
+<tr><th scope="row">Scour evaluation (erosion at foundations)</th><td class="num">64.2%</td>
+<td><strong>Too incomplete to rely on alone</strong></td></tr>
+</tbody></table></div>
+
+<h2>The evidence</h2>
+<figure id="area">
+  <h3>Scour and route ID are the main gaps, in rural and urban areas alike</h3>
+  <p class="measure">Share of applicable bridges where the field is not known</p>
+<p class="legend" aria-hidden="true"><span><i class="s1"></i>Rural</span><span><i class="s2"></i>Urban</span></p><div class="plot" style="--step:25%">
+  <div class="ticks" aria-hidden="true"><span style="left:0.0%">0%</span><span style="left:25.0%">25%</span><span style="left:50.0%">50%</span><span style="left:75.0%">75%</span><span style="left:100.0%">100%</span></div>
+  <ul>
+<li><span class="name">Scour evaluation (erosion at foundations)</span><span class="track">
+<span class="bar s1"><i style="width:64.076%"></i><b><span class="vh">Rural: </span>64.1%</b></span>
+<span class="bar s2"><i style="width:64.778%"></i><b><span class="vh">Urban: </span>64.8%</b></span>
+</span></li>
+<li><span class="name">State route ID for linking to other road data</span><span class="track">
+<span class="bar s1"><i style="width:25.818%"></i><b><span class="vh">Rural: </span>25.8%</b></span>
+<span class="bar s2"><i style="width:29.502%"></i><b><span class="vh">Urban: </span>29.5%</b></span>
+</span></li>
+<li><span class="name">Design load</span><span class="track">
+<span class="bar s1"><i style="width:8.304%"></i><b><span class="vh">Rural: </span>8.3%</b></span>
+<span class="bar s2"><i style="width:3.678%"></i><b><span class="vh">Urban: </span>3.7%</b></span>
+</span></li>
+<li><span class="name">Truck share of traffic</span><span class="track">
+<span class="bar s1"><i style="width:0.376%"></i><b><span class="vh">Rural: </span>0.4%</b></span>
+<span class="bar s2"><i style="width:0.040%"></i><b><span class="vh">Urban: </span>&lt;0.1%</b></span>
+</span></li>
+<li><span class="name">Latitude and longitude</span><span class="track">
+<span class="bar s1"><i style="width:0.000%"></i><b><span class="vh">Rural: </span>0%</b></span>
+<span class="bar s2"><i style="width:0.000%"></i><b><span class="vh">Urban: </span>0%</b></span>
+</span></li>
+<li><span class="name">Superstructure or culvert condition</span><span class="track">
+<span class="bar s1"><i style="width:0.000%"></i><b><span class="vh">Rural: </span>0%</b></span>
+<span class="bar s2"><i style="width:0.000%"></i><b><span class="vh">Urban: </span>0%</b></span>
+</span></li>
+<li><span class="name">Year built</span><span class="track">
+<span class="bar s1"><i style="width:0.000%"></i><b><span class="vh">Rural: </span>0%</b></span>
+<span class="bar s2"><i style="width:0.000%"></i><b><span class="vh">Urban: </span>0%</b></span>
+</span></li>
+<li><span class="name">Average daily traffic</span><span class="track">
+<span class="bar s1"><i style="width:0.000%"></i><b><span class="vh">Rural: </span>0%</b></span>
+<span class="bar s2"><i style="width:0.000%"></i><b><span class="vh">Urban: </span>0%</b></span>
+</span></li>
+</ul>
+</div>
+  <figcaption><p class="meaning"><strong>What it means:</strong> Rural and urban gaps are similar for route ID (25.8% and 29.5%), so location alone does not explain which bridges have incomplete records.</p><p class="note">Rural or urban comes from Item 26. Culverts are left out of the scour row because the Guide lets low-risk culverts be coded as stable (p. D-10), which would hide the gap.</p></figcaption>
+  <details><summary>Show the counts</summary><div class="scroll" tabindex="0" role="region" aria-label="Counts: Scour and route ID are the main gaps, in rural and urban areas alike"><table>
+  <thead><tr><th scope="col">Field</th><th scope="col" class="num">Rural</th><th scope="col" class="num">Urban</th></tr></thead>
+  <tbody>
+<tr><th scope="row">Scour evaluation (erosion at foundations)</th><td class="num">3,355 of 5,236</td><td class="num">1,109 of 1,712</td></tr>
+<tr><th scope="row">State route ID for linking to other road data</th><td class="num">1,926 of 7,460</td><td class="num">947 of 3,210</td></tr>
+<tr><th scope="row">Design load</th><td class="num">840 of 10,115</td><td class="num">183 of 4,975</td></tr>
+<tr><th scope="row">Truck share of traffic</th><td class="num">38 of 10,115</td><td class="num">2 of 4,975</td></tr>
+<tr><th scope="row">Latitude and longitude</th><td class="num">0 of 10,115</td><td class="num">0 of 4,975</td></tr>
+<tr><th scope="row">Superstructure or culvert condition</th><td class="num">0 of 10,115</td><td class="num">0 of 4,975</td></tr>
+<tr><th scope="row">Year built</th><td class="num">0 of 10,115</td><td class="num">0 of 4,975</td></tr>
+<tr><th scope="row">Average daily traffic</th><td class="num">0 of 10,115</td><td class="num">0 of 4,975</td></tr>
+</tbody></table></div></details>
+</figure>
+<figure id="scour-owner">
+  <h3>Most county and city bridges over water have no scour evaluation</h3>
+  <p class="measure">Share of bridges over water, not counting culverts, coded “not evaluated” for scour (Item 113, codes U and 6)</p>
+<div class="plot" style="--step:25%">
+  <div class="ticks" aria-hidden="true"><span style="left:0.0%">0%</span><span style="left:25.0%">25%</span><span style="left:50.0%">50%</span><span style="left:75.0%">75%</span><span style="left:100.0%">100%</span></div>
+  <ul>
+<li><span class="name">State</span><span class="track">
+<span class="bar s1 one"><i style="width:40.720%"></i><b>40.7%</b></span>
+</span></li>
+<li><span class="name">County</span><span class="track">
+<span class="bar s1 one"><i style="width:82.294%"></i><b>82.3%</b></span>
+</span></li>
+<li><span class="name">City</span><span class="track">
+<span class="bar s1 one"><i style="width:83.069%"></i><b>83.1%</b></span>
+</span></li>
+<li><span class="name">Other owners</span><span class="track">
+<span class="bar s1 one"><i style="width:11.798%"></i><b>11.8%</b></span>
+</span></li>
+</ul>
+</div>
+  <figcaption><p class="meaning"><strong>What it means:</strong> The gap is 82.3% for county bridges and 83.1% for city bridges, against 40.7% for State bridges, so a statewide scour study would say least about local bridges.</p><p class="note">A missing evaluation is a gap in the data. It does not mean the bridge is unsafe. Owner comes from Item 22.</p></figcaption>
+  <details><summary>Show the counts</summary><div class="scroll" tabindex="0" role="region" aria-label="Counts: Most county and city bridges over water have no scour evaluation"><table>
+  <thead><tr><th scope="col">Group</th><th scope="col" class="num">Records</th></tr></thead>
+  <tbody>
+<tr><th scope="row">State</th><td class="num">1,108 of 2,721</td></tr>
+<tr><th scope="row">County</th><td class="num">3,021 of 3,671</td></tr>
+<tr><th scope="row">City</th><td class="num">314 of 378</td></tr>
+<tr><th scope="row">Other owners</th><td class="num">21 of 178</td></tr>
+</tbody></table></div></details>
+</figure>
+<figure id="truck">
+  <h3>Truck traffic is filled in, but usually with the same value</h3>
+  <p class="measure">Share of bridges where trucks are recorded as exactly 1% of traffic (Item 109)</p>
+<div class="plot" style="--step:25%">
+  <div class="ticks" aria-hidden="true"><span style="left:0.0%">0%</span><span style="left:25.0%">25%</span><span style="left:50.0%">50%</span><span style="left:75.0%">75%</span><span style="left:100.0%">100%</span></div>
+  <ul>
+<li><span class="name">State</span><span class="track">
+<span class="bar s1 one"><i style="width:67.999%"></i><b>68.0%</b></span>
+</span></li>
+<li><span class="name">County</span><span class="track">
+<span class="bar s1 one"><i style="width:91.148%"></i><b>91.1%</b></span>
+</span></li>
+<li><span class="name">City</span><span class="track">
+<span class="bar s1 one"><i style="width:89.286%"></i><b>89.3%</b></span>
+</span></li>
+<li><span class="name">Other owners</span><span class="track">
+<span class="bar s1 one"><i style="width:23.048%"></i><b>23.0%</b></span>
+</span></li>
+</ul>
+</div>
+  <figcaption><p class="meaning"><strong>What it means:</strong> 79.3% of Georgia bridges carry the same value, so do not read this field as a local truck count.</p><p class="note">The Guide allows an average for the road category when no count is available (p. 72). The file does not say which values are estimates.</p></figcaption>
+  <details><summary>Show the counts</summary><div class="scroll" tabindex="0" role="region" aria-label="Counts: Truck traffic is filled in, but usually with the same value"><table>
+  <thead><tr><th scope="col">Group</th><th scope="col" class="num">Records</th></tr></thead>
+  <tbody>
+<tr><th scope="row">State</th><td class="num">4,679 of 6,881</td></tr>
+<tr><th scope="row">County</th><td class="num">6,497 of 7,128</td></tr>
+<tr><th scope="row">City</th><td class="num">725 of 812</td></tr>
+<tr><th scope="row">Other owners</th><td class="num">62 of 269</td></tr>
+</tbody></table></div></details>
+</figure>
+<figure id="coordinates">
+  <h3>Older bridges are more likely to have two conflicting locations</h3>
+  <p class="measure">Share of bridges where the file&#39;s two sets of coordinates are more than 100 m apart, by year built</p>
+<div class="plot" style="--step:20%">
+  <div class="ticks" aria-hidden="true"><span style="left:0.0%">0%</span><span style="left:20.0%">5%</span><span style="left:40.0%">10%</span><span style="left:60.0%">15%</span><span style="left:80.0%">20%</span><span style="left:100.0%">25%</span></div>
+  <ul>
+<li><span class="name">Before 1960</span><span class="track">
+<span class="bar s1 one"><i style="width:59.580%"></i><b>14.9%</b></span>
+</span></li>
+<li><span class="name">1960 to 1979</span><span class="track">
+<span class="bar s1 one"><i style="width:59.281%"></i><b>14.8%</b></span>
+</span></li>
+<li><span class="name">1980 to 1999</span><span class="track">
+<span class="bar s1 one"><i style="width:67.505%"></i><b>16.9%</b></span>
+</span></li>
+<li><span class="name">2000 or later</span><span class="track">
+<span class="bar s1 one"><i style="width:2.602%"></i><b>0.7%</b></span>
+</span></li>
+</ul>
+</div>
+  <figcaption><p class="meaning"><strong>What it means:</strong> Only 0.7% of bridges built since 2000 have conflicting locations, against 12.7% of all bridges, so check older bridges before any close-range location matching.</p><p class="note">Compares Items 16 and 17 with the decimal columns in the National Transportation Atlas Database copy. Our crash linkage uses Items 16 and 17.</p></figcaption>
+  <details><summary>Show the counts</summary><div class="scroll" tabindex="0" role="region" aria-label="Counts: Older bridges are more likely to have two conflicting locations"><table>
+  <thead><tr><th scope="col">Group</th><th scope="col" class="num">Records</th></tr></thead>
+  <tbody>
+<tr><th scope="row">Before 1960</th><td class="num">496 of 3,330</td></tr>
+<tr><th scope="row">1960 to 1979</th><td class="num">697 of 4,703</td></tr>
+<tr><th scope="row">1980 to 1999</th><td class="num">698 of 4,136</td></tr>
+<tr><th scope="row">2000 or later</th><td class="num">19 of 2,921</td></tr>
+</tbody></table></div></details>
+</figure>
+
+<h2>How we counted</h2>
+<p>A value counts as not known only if it is blank or uses a code that the official guide defines as unknown, not reported or not evaluated. Records where a field does not apply are left out of that field's total. We chose fields that safety and asset studies commonly need; this is not every field in the file.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Counting rules table"><table>
+<thead><tr><th scope="col">Field</th><th scope="col">Name in the file</th><th scope="col">Records counted</th><th scope="col">Counted as not known</th><th scope="col">Source</th></tr></thead>
+<tbody><tr><th scope="row">Scour evaluation (erosion at foundations)</th><td>Item 113</td><td>Bridges over water, not counting culverts</td><td>Code U (unknown foundation, not evaluated) or 6 (not evaluated)</td><td>Coding Guide p. 75</td></tr>
+<tr><th scope="row">State route ID for linking to other road data</th><td>Item 13A</td><td>Bridges whose route is on the Base Highway Network (Item 12)</td><td>Blank or all zeros</td><td>Coding Guide p. 8</td></tr>
+<tr><th scope="row">Design load</th><td>Item 31</td><td>All bridges</td><td>Code 0 (other or unknown; the code does not separate the two)</td><td>Coding Guide p. 16</td></tr>
+<tr><th scope="row">Truck share of traffic</th><td>Item 109</td><td>All bridges</td><td>Blank</td><td>Coding Guide p. 72</td></tr>
+<tr><th scope="row">Latitude and longitude</th><td>Item 16 and 17</td><td>All bridges</td><td>Blank or all zeros</td><td>Coding Guide p. 8 to 9</td></tr>
+<tr><th scope="row">Superstructure or culvert condition</th><td>Item 59 and 62</td><td>All bridges (Item 62 for culverts, Item 59 for the rest)</td><td>Blank or N where a rating is expected</td><td>Coding Guide p. 39 and 41</td></tr>
+<tr><th scope="row">Year built</th><td>Item 27</td><td>All bridges</td><td>Blank or zero</td><td>Coding Guide p. 13</td></tr>
+<tr><th scope="row">Average daily traffic</th><td>Item 29</td><td>All bridges</td><td>Blank</td><td>Coding Guide p. 15</td></tr>
+</tbody></table></div>
+<p>These results describe one year of records for one State. They show where values are missing, not why. Every figure on this page is computed by <code>pipeline/profile.py</code> from the official files. <a href="data/profile_nbi.json" download>Download the figures (JSON)</a>.</p>
+</main>
+<footer class="site"><div class="wrap">
+  <p>KANEA LLC, Georgia. <a href="mailto:info@kaneaconsults.com">info@kaneaconsults.com</a></p>
+  <p>Built at private expense. This site uses no tracking scripts.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,71 @@
+{
+  "data/raw/FARS2023NationalCSV.zip": {
+    "title": "Fatality Analysis Reporting System (FARS), 2023 Final File, national CSV",
+    "publisher": "National Highway Traffic Safety Administration",
+    "source": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2023/National/FARS2023NationalCSV.zip",
+    "release_date": "2026-04-01",
+    "bytes": 34174899,
+    "sha256": "edde841eb493e55751961b36bac2d1ce8750f601cb8e6e183a525723bb62bab0"
+  },
+  "data/docs/FARS2023_Release_Notes.txt": {
+    "title": "FARS 2023 Release Notes",
+    "publisher": "National Highway Traffic Safety Administration",
+    "source": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2023/FARS2023%20Release%20Notes.txt",
+    "bytes": 1185,
+    "sha256": "ab4300e89f9763545c9a93394762992a340d586c58e8e46c7f202d929e82a030"
+  },
+  "data/docs/NTAD_NBI_metadata.xml": {
+    "title": "National Bridge Inventory, NTAD metadata record (FGDC)",
+    "publisher": "Bureau of Transportation Statistics",
+    "source": "https://www.arcgis.com/sharing/rest/content/items/bd1b6ee967134ea68fac351cef461b5e/info/metadata/metadata.xml",
+    "bytes": 15715,
+    "sha256": "68f4f6f0d439ba6ed9bd86c9ee81a79357a8f9d91ede937811d770ac61bea06b"
+  },
+  "data/docs/DOT_catalog.json": {
+    "title": "U.S. DOT public data catalog (DCAT-US), used for the FARS record DOT-25",
+    "publisher": "U.S. Department of Transportation",
+    "source": "https://data.transportation.gov/data.json",
+    "bytes": 2569014,
+    "sha256": "a76b972213e6617d2f116debaa11a64061d26fba3edab3cb1de45ccc21923cf2"
+  },
+  "data/raw/cb_2023_us_county_500k.zip": {
+    "title": "Cartographic Boundary File, counties, 2023, 1:500,000",
+    "publisher": "U.S. Census Bureau",
+    "source": "https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_county_500k.zip",
+    "note": "Used only to test whether bridge coordinates fall in the county coded for the bridge.",
+    "bytes": 11630077,
+    "sha256": "99d6597b1fc7767deef62e01d28d8b5dcbd578e151855f7dc0d173cbf5bf0868"
+  },
+  "data/raw/NTAD_National_Bridge_Inventory_2025.csv": {
+    "title": "National Bridge Inventory, National Transportation Atlas Database (NTAD) copy",
+    "publisher": "Bureau of Transportation Statistics, from Federal Highway Administration data",
+    "source": "https://ngda-transportation-geoplatform.hub.arcgis.com/datasets/usdot::national-bridge-inventory",
+    "data_as_of": "2025-06-20",
+    "retrieved": "2026-12-19",
+    "note": "FHWA's own download site (fhwa.dot.gov) timed out from our network, in scripts and in a browser, so we used the copy published by BTS. Row counts match FHWA's published 2025 counts for every State and territory; see data/processed/nbi_checks.json.",
+    "bytes": 282488686,
+    "sha256": "5b8995a2a35e81b0eca98bd3d0296f2595b377338ffcc6df103993320d9f03ac"
+  },
+  "data/docs/mtguide.pdf": {
+    "title": "Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges",
+    "publisher": "Federal Highway Administration",
+    "report_number": "FHWA-PD-96-001",
+    "publication_date": "1995-12",
+    "source": "https://rosap.ntl.bts.gov/view/dot/38886",
+    "retrieved": "2026-12-19",
+    "note": "Downloaded from the DOT library (ROSA P) because fhwa.dot.gov timed out.",
+    "bytes": 851873,
+    "sha256": "9c3ec3e89e11f23709f95d46ed861880c0ef11e491c9a4991c73bf7a39708361"
+  },
+  "data/docs/FARS_Manual_813794.pdf": {
+    "title": "Fatality Analysis Reporting System Analytical User's Manual, 1975-2024",
+    "publisher": "National Highway Traffic Safety Administration",
+    "report_number": "DOT HS 813 794",
+    "publication_date": "2026-04",
+    "source": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813794",
+    "retrieved": "2026-12-19",
+    "note": "NHTSA's 2023 release notes name this edition as the guide for the 2023 Final File.",
+    "bytes": 9477370,
+    "sha256": "210bc33d0572147bf695a39d5261e75158d88b269221e18e460b23d0504cc574"
+  }
+}

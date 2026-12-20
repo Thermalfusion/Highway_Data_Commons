@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Catalog{% endblock %}
+{% block description %}The two public datasets documented in this prototype.{% endblock %}
+{% block main %}
+<h1>Catalog</h1>
+<p class="lead">Two public datasets, limited to Georgia records. The agencies named below own and publish the data; we document it.</p>
+<div class="cards">
+{% for s in sheets %}<section>
+<h2>{{ s.title }}</h2>
+<p>{{ s.about }}</p>
+<dl class="facts">
+<div><dt>Published by</dt><dd>{{ s.publisher }}</dd></div>
+<div><dt>Edition</dt><dd>{{ s.edition }}</dd></div>
+<div><dt>Georgia records</dt><dd>{{ s.records }}</dd></div>
+<div><dt>Documentation used</dt><dd><a href="{{ s.guide_url }}">{{ s.guide }}</a></dd></div>
+<div><dt>Review status</dt><dd>{{ s.tally.reviewed }} of {{ s.tally.fields }} fields reviewed</dd></div>
+</dl>
+<ul class="links"><li><a href="datasheet-{{ s.dataset }}.html">Datasheet</a></li><li><a href="profile-{{ s.dataset }}.html">Fit-for-purpose profile</a></li><li><a href="data/datasheet_{{ s.dataset }}.json" download>Datasheet as JSON (DCAT-US)</a></li><li><a href="{{ s.landing }}">Get the original data</a></li></ul>
+</section>
+{% endfor %}</div>
+<p>The two datasets come together in the <a href="linkage.html">linkage map</a>.</p>
+{% endblock %}

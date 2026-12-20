@@ -1,0 +1,29 @@
+{
+  "fars": {
+    "fields": 23,
+    "reviewed": 2,
+    "correct_as_drafted": 2,
+    "of_which_agreed_not_in_source": 0,
+    "corrected": 0,
+    "added_by_reviewer": 0,
+    "percent_correct_as_drafted": 100
+  },
+  "nbi": {
+    "fields": 23,
+    "reviewed": 5,
+    "correct_as_drafted": 4,
+    "of_which_agreed_not_in_source": 0,
+    "corrected": 1,
+    "added_by_reviewer": 0,
+    "percent_correct_as_drafted": 80
+  },
+  "all": {
+    "fields": 46,
+    "reviewed": 7,
+    "correct_as_drafted": 6,
+    "of_which_agreed_not_in_source": 0,
+    "corrected": 1,
+    "added_by_reviewer": 0,
+    "percent_correct_as_drafted": 86
+  }
+}

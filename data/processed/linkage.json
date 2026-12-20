@@ -1,0 +1,55 @@
+{
+ "rule_meters": 100,
+ "crashes": 1486,
+ "crashes_mapped": 1485,
+ "bridges_used": 15080,
+ "bridges_left_out": 10,
+ "linked": 113,
+ "linked_pct": 7.6,
+ "distinct_nearest_bridges": 111,
+ "linked_to_culverts": 30,
+ "linked_with_more_than_one_bridge_in_range": 20,
+ "other_coordinates": {
+  "linked": 112,
+  "linked_either_way": 100
+ },
+ "struck_bridge": 12,
+ "by_area": {
+  "Rural": {
+   "linked": 19,
+   "of": 509,
+   "pct": 3.7
+  },
+  "Urban": {
+   "linked": 94,
+   "of": 976,
+   "pct": 9.6
+  }
+ },
+ "by_distance": [
+  {
+   "meters": 50,
+   "linked": 53,
+   "pct": 3.6,
+   "struck_found": 5
+  },
+  {
+   "meters": 100,
+   "linked": 113,
+   "pct": 7.6,
+   "struck_found": 6
+  },
+  {
+   "meters": 150,
+   "linked": 169,
+   "pct": 11.4,
+   "struck_found": 6
+  },
+  {
+   "meters": 250,
+   "linked": 267,
+   "pct": 18.0,
+   "struck_found": 7
+  }
+ ]
+}

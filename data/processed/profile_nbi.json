@@ -1,0 +1,646 @@
+{
+ "dataset": "nbi",
+ "title": "Georgia bridges",
+ "name": "National Bridge Inventory, 2025",
+ "records": "15,090 bridges: 10,115 rural and 4,975 urban",
+ "lead": "Every Georgia bridge record has a condition rating, a year built and a traffic figure. The largest gap is scour, the erosion of soil around a bridge's foundations: 64.2% of bridges over water, not counting culverts, have no evaluation on record.",
+ "fields": [
+  {
+   "label": "Scour evaluation (erosion at foundations)",
+   "code": "Item 113",
+   "source": "Coding Guide p. 75",
+   "applies_to": "Bridges over water, not counting culverts",
+   "not_known_when": "Code U (unknown foundation, not evaluated) or 6 (not evaluated)",
+   "all": {
+    "n": 4464,
+    "of": 6948,
+    "pct": 64.24870466321244,
+    "text": "64.2%"
+   },
+   "values": [
+    {
+     "n": 3355,
+     "of": 5236,
+     "pct": 64.07563025210084,
+     "text": "64.1%"
+    },
+    {
+     "n": 1109,
+     "of": 1712,
+     "pct": 64.77803738317758,
+     "text": "64.8%"
+    }
+   ],
+   "fit": "gap"
+  },
+  {
+   "label": "State route ID for linking to other road data",
+   "code": "Item 13A",
+   "source": "Coding Guide p. 8",
+   "applies_to": "Bridges whose route is on the Base Highway Network (Item 12)",
+   "not_known_when": "Blank or all zeros",
+   "all": {
+    "n": 2873,
+    "of": 10670,
+    "pct": 26.925960637300843,
+    "text": "26.9%"
+   },
+   "values": [
+    {
+     "n": 1926,
+     "of": 7460,
+     "pct": 25.81769436997319,
+     "text": "25.8%"
+    },
+    {
+     "n": 947,
+     "of": 3210,
+     "pct": 29.501557632398754,
+     "text": "29.5%"
+    }
+   ],
+   "fit": "gap"
+  },
+  {
+   "label": "Design load",
+   "code": "Item 31",
+   "source": "Coding Guide p. 16",
+   "applies_to": "All bridges",
+   "not_known_when": "Code 0 (other or unknown; the code does not separate the two)",
+   "all": {
+    "n": 1023,
+    "of": 15090,
+    "pct": 6.779324055666004,
+    "text": "6.8%"
+   },
+   "values": [
+    {
+     "n": 840,
+     "of": 10115,
+     "pct": 8.304498269896193,
+     "text": "8.3%"
+    },
+    {
+     "n": 183,
+     "of": 4975,
+     "pct": 3.678391959798995,
+     "text": "3.7%"
+    }
+   ],
+   "fit": "care"
+  },
+  {
+   "label": "Truck share of traffic",
+   "code": "Item 109",
+   "source": "Coding Guide p. 72",
+   "applies_to": "All bridges",
+   "not_known_when": "Blank",
+   "all": {
+    "n": 40,
+    "of": 15090,
+    "pct": 0.26507620941020543,
+    "text": "0.3%"
+   },
+   "values": [
+    {
+     "n": 38,
+     "of": 10115,
+     "pct": 0.3756796836381611,
+     "text": "0.4%"
+    },
+    {
+     "n": 2,
+     "of": 4975,
+     "pct": 0.04020100502512563,
+     "text": "<0.1%"
+    }
+   ],
+   "caution": "Rarely blank, but 79.3% of bridges carry the same value, 1%",
+   "fit": "care"
+  },
+  {
+   "label": "Latitude and longitude",
+   "code": "Item 16 and 17",
+   "source": "Coding Guide p. 8 to 9",
+   "applies_to": "All bridges",
+   "not_known_when": "Blank or all zeros",
+   "all": {
+    "n": 0,
+    "of": 15090,
+    "pct": 0.0,
+    "text": "0%"
+   },
+   "values": [
+    {
+     "n": 0,
+     "of": 10115,
+     "pct": 0.0,
+     "text": "0%"
+    },
+    {
+     "n": 0,
+     "of": 4975,
+     "pct": 0.0,
+     "text": "0%"
+    }
+   ],
+   "caution": "Never blank, but 12.7% of bridges are more than 100 m from the file's other set of coordinates",
+   "fit": "care"
+  },
+  {
+   "label": "Superstructure or culvert condition",
+   "code": "Item 59 and 62",
+   "source": "Coding Guide p. 39 and 41",
+   "applies_to": "All bridges (Item 62 for culverts, Item 59 for the rest)",
+   "not_known_when": "Blank or N where a rating is expected",
+   "all": {
+    "n": 0,
+    "of": 15090,
+    "pct": 0.0,
+    "text": "0%"
+   },
+   "values": [
+    {
+     "n": 0,
+     "of": 10115,
+     "pct": 0.0,
+     "text": "0%"
+    },
+    {
+     "n": 0,
+     "of": 4975,
+     "pct": 0.0,
+     "text": "0%"
+    }
+   ],
+   "fit": "ready"
+  },
+  {
+   "label": "Year built",
+   "code": "Item 27",
+   "source": "Coding Guide p. 13",
+   "applies_to": "All bridges",
+   "not_known_when": "Blank or zero",
+   "all": {
+    "n": 0,
+    "of": 15090,
+    "pct": 0.0,
+    "text": "0%"
+   },
+   "values": [
+    {
+     "n": 0,
+     "of": 10115,
+     "pct": 0.0,
+     "text": "0%"
+    },
+    {
+     "n": 0,
+     "of": 4975,
+     "pct": 0.0,
+     "text": "0%"
+    }
+   ],
+   "fit": "ready"
+  },
+  {
+   "label": "Average daily traffic",
+   "code": "Item 29",
+   "source": "Coding Guide p. 15",
+   "applies_to": "All bridges",
+   "not_known_when": "Blank",
+   "all": {
+    "n": 0,
+    "of": 15090,
+    "pct": 0.0,
+    "text": "0%"
+   },
+   "values": [
+    {
+     "n": 0,
+     "of": 10115,
+     "pct": 0.0,
+     "text": "0%"
+    },
+    {
+     "n": 0,
+     "of": 4975,
+     "pct": 0.0,
+     "text": "0%"
+    }
+   ],
+   "fit": "ready"
+  }
+ ],
+ "charts": [
+  {
+   "id": "area",
+   "title": "Scour and route ID are the main gaps, in rural and urban areas alike",
+   "measure": "Share of applicable bridges where the field is not known",
+   "axis": 100,
+   "series": [
+    "Rural",
+    "Urban"
+   ],
+   "rows": [
+    {
+     "label": "Scour evaluation (erosion at foundations)",
+     "code": "Item 113",
+     "source": "Coding Guide p. 75",
+     "applies_to": "Bridges over water, not counting culverts",
+     "not_known_when": "Code U (unknown foundation, not evaluated) or 6 (not evaluated)",
+     "all": {
+      "n": 4464,
+      "of": 6948,
+      "pct": 64.24870466321244,
+      "text": "64.2%"
+     },
+     "values": [
+      {
+       "n": 3355,
+       "of": 5236,
+       "pct": 64.07563025210084,
+       "text": "64.1%"
+      },
+      {
+       "n": 1109,
+       "of": 1712,
+       "pct": 64.77803738317758,
+       "text": "64.8%"
+      }
+     ],
+     "fit": "gap"
+    },
+    {
+     "label": "State route ID for linking to other road data",
+     "code": "Item 13A",
+     "source": "Coding Guide p. 8",
+     "applies_to": "Bridges whose route is on the Base Highway Network (Item 12)",
+     "not_known_when": "Blank or all zeros",
+     "all": {
+      "n": 2873,
+      "of": 10670,
+      "pct": 26.925960637300843,
+      "text": "26.9%"
+     },
+     "values": [
+      {
+       "n": 1926,
+       "of": 7460,
+       "pct": 25.81769436997319,
+       "text": "25.8%"
+      },
+      {
+       "n": 947,
+       "of": 3210,
+       "pct": 29.501557632398754,
+       "text": "29.5%"
+      }
+     ],
+     "fit": "gap"
+    },
+    {
+     "label": "Design load",
+     "code": "Item 31",
+     "source": "Coding Guide p. 16",
+     "applies_to": "All bridges",
+     "not_known_when": "Code 0 (other or unknown; the code does not separate the two)",
+     "all": {
+      "n": 1023,
+      "of": 15090,
+      "pct": 6.779324055666004,
+      "text": "6.8%"
+     },
+     "values": [
+      {
+       "n": 840,
+       "of": 10115,
+       "pct": 8.304498269896193,
+       "text": "8.3%"
+      },
+      {
+       "n": 183,
+       "of": 4975,
+       "pct": 3.678391959798995,
+       "text": "3.7%"
+      }
+     ],
+     "fit": "care"
+    },
+    {
+     "label": "Truck share of traffic",
+     "code": "Item 109",
+     "source": "Coding Guide p. 72",
+     "applies_to": "All bridges",
+     "not_known_when": "Blank",
+     "all": {
+      "n": 40,
+      "of": 15090,
+      "pct": 0.26507620941020543,
+      "text": "0.3%"
+     },
+     "values": [
+      {
+       "n": 38,
+       "of": 10115,
+       "pct": 0.3756796836381611,
+       "text": "0.4%"
+      },
+      {
+       "n": 2,
+       "of": 4975,
+       "pct": 0.04020100502512563,
+       "text": "<0.1%"
+      }
+     ],
+     "caution": "Rarely blank, but 79.3% of bridges carry the same value, 1%",
+     "fit": "care"
+    },
+    {
+     "label": "Latitude and longitude",
+     "code": "Item 16 and 17",
+     "source": "Coding Guide p. 8 to 9",
+     "applies_to": "All bridges",
+     "not_known_when": "Blank or all zeros",
+     "all": {
+      "n": 0,
+      "of": 15090,
+      "pct": 0.0,
+      "text": "0%"
+     },
+     "values": [
+      {
+       "n": 0,
+       "of": 10115,
+       "pct": 0.0,
+       "text": "0%"
+      },
+      {
+       "n": 0,
+       "of": 4975,
+       "pct": 0.0,
+       "text": "0%"
+      }
+     ],
+     "caution": "Never blank, but 12.7% of bridges are more than 100 m from the file's other set of coordinates",
+     "fit": "care"
+    },
+    {
+     "label": "Superstructure or culvert condition",
+     "code": "Item 59 and 62",
+     "source": "Coding Guide p. 39 and 41",
+     "applies_to": "All bridges (Item 62 for culverts, Item 59 for the rest)",
+     "not_known_when": "Blank or N where a rating is expected",
+     "all": {
+      "n": 0,
+      "of": 15090,
+      "pct": 0.0,
+      "text": "0%"
+     },
+     "values": [
+      {
+       "n": 0,
+       "of": 10115,
+       "pct": 0.0,
+       "text": "0%"
+      },
+      {
+       "n": 0,
+       "of": 4975,
+       "pct": 0.0,
+       "text": "0%"
+      }
+     ],
+     "fit": "ready"
+    },
+    {
+     "label": "Year built",
+     "code": "Item 27",
+     "source": "Coding Guide p. 13",
+     "applies_to": "All bridges",
+     "not_known_when": "Blank or zero",
+     "all": {
+      "n": 0,
+      "of": 15090,
+      "pct": 0.0,
+      "text": "0%"
+     },
+     "values": [
+      {
+       "n": 0,
+       "of": 10115,
+       "pct": 0.0,
+       "text": "0%"
+      },
+      {
+       "n": 0,
+       "of": 4975,
+       "pct": 0.0,
+       "text": "0%"
+      }
+     ],
+     "fit": "ready"
+    },
+    {
+     "label": "Average daily traffic",
+     "code": "Item 29",
+     "source": "Coding Guide p. 15",
+     "applies_to": "All bridges",
+     "not_known_when": "Blank",
+     "all": {
+      "n": 0,
+      "of": 15090,
+      "pct": 0.0,
+      "text": "0%"
+     },
+     "values": [
+      {
+       "n": 0,
+       "of": 10115,
+       "pct": 0.0,
+       "text": "0%"
+      },
+      {
+       "n": 0,
+       "of": 4975,
+       "pct": 0.0,
+       "text": "0%"
+      }
+     ],
+     "fit": "ready"
+    }
+   ],
+   "meaning": "Rural and urban gaps are similar for route ID (25.8% and 29.5%), so location alone does not explain which bridges have incomplete records.",
+   "note": "Rural or urban comes from Item 26. Culverts are left out of the scour row because the Guide lets low-risk culverts be coded as stable (p. D-10), which would hide the gap."
+  },
+  {
+   "id": "scour-owner",
+   "title": "Most county and city bridges over water have no scour evaluation",
+   "measure": "Share of bridges over water, not counting culverts, coded “not evaluated” for scour (Item 113, codes U and 6)",
+   "axis": 100,
+   "series": null,
+   "rows": [
+    {
+     "label": "State",
+     "values": [
+      {
+       "n": 1108,
+       "of": 2721,
+       "pct": 40.720323410510844,
+       "text": "40.7%"
+      }
+     ]
+    },
+    {
+     "label": "County",
+     "values": [
+      {
+       "n": 3021,
+       "of": 3671,
+       "pct": 82.29365295559793,
+       "text": "82.3%"
+      }
+     ]
+    },
+    {
+     "label": "City",
+     "values": [
+      {
+       "n": 314,
+       "of": 378,
+       "pct": 83.06878306878306,
+       "text": "83.1%"
+      }
+     ]
+    },
+    {
+     "label": "Other owners",
+     "values": [
+      {
+       "n": 21,
+       "of": 178,
+       "pct": 11.797752808988765,
+       "text": "11.8%"
+      }
+     ]
+    }
+   ],
+   "meaning": "The gap is 82.3% for county bridges and 83.1% for city bridges, against 40.7% for State bridges, so a statewide scour study would say least about local bridges.",
+   "note": "A missing evaluation is a gap in the data. It does not mean the bridge is unsafe. Owner comes from Item 22."
+  },
+  {
+   "id": "truck",
+   "title": "Truck traffic is filled in, but usually with the same value",
+   "measure": "Share of bridges where trucks are recorded as exactly 1% of traffic (Item 109)",
+   "axis": 100,
+   "series": null,
+   "rows": [
+    {
+     "label": "State",
+     "values": [
+      {
+       "n": 4679,
+       "of": 6881,
+       "pct": 67.99883737828804,
+       "text": "68.0%"
+      }
+     ]
+    },
+    {
+     "label": "County",
+     "values": [
+      {
+       "n": 6497,
+       "of": 7128,
+       "pct": 91.14758698092031,
+       "text": "91.1%"
+      }
+     ]
+    },
+    {
+     "label": "City",
+     "values": [
+      {
+       "n": 725,
+       "of": 812,
+       "pct": 89.28571428571429,
+       "text": "89.3%"
+      }
+     ]
+    },
+    {
+     "label": "Other owners",
+     "values": [
+      {
+       "n": 62,
+       "of": 269,
+       "pct": 23.04832713754647,
+       "text": "23.0%"
+      }
+     ]
+    }
+   ],
+   "meaning": "79.3% of Georgia bridges carry the same value, so do not read this field as a local truck count.",
+   "note": "The Guide allows an average for the road category when no count is available (p. 72). The file does not say which values are estimates."
+  },
+  {
+   "id": "coordinates",
+   "title": "Older bridges are more likely to have two conflicting locations",
+   "measure": "Share of bridges where the file's two sets of coordinates are more than 100 m apart, by year built",
+   "axis": 25,
+   "series": null,
+   "rows": [
+    {
+     "label": "Before 1960",
+     "values": [
+      {
+       "n": 496,
+       "of": 3330,
+       "pct": 14.894894894894895,
+       "text": "14.9%"
+      }
+     ]
+    },
+    {
+     "label": "1960 to 1979",
+     "values": [
+      {
+       "n": 697,
+       "of": 4703,
+       "pct": 14.82032745056347,
+       "text": "14.8%"
+      }
+     ]
+    },
+    {
+     "label": "1980 to 1999",
+     "values": [
+      {
+       "n": 698,
+       "of": 4136,
+       "pct": 16.876208897485494,
+       "text": "16.9%"
+      }
+     ]
+    },
+    {
+     "label": "2000 or later",
+     "values": [
+      {
+       "n": 19,
+       "of": 2921,
+       "pct": 0.6504621704895583,
+       "text": "0.7%"
+      }
+     ]
+    }
+   ],
+   "meaning": "Only 0.7% of bridges built since 2000 have conflicting locations, against 12.7% of all bridges, so check older bridges before any close-range location matching.",
+   "note": "Compares Items 16 and 17 with the decimal columns in the National Transportation Atlas Database copy. Our crash linkage uses Items 16 and 17."
+  }
+ ],
+ "cutoffs": {
+  "ready": 5,
+  "care": 25
+ }
+}

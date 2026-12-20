@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fatal crashes near Georgia bridges | Highway Data Commons</title>
+<meta name="description" content="113 of 1,485 mapped Georgia fatal crashes in 2023 were within 100 meters of a highway bridge point.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312305a'/%3E%3Cpath d='M4 22h24M6 22a10 10 0 0 1 20 0M11 22v-9M16 22V12M21 22v-9' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="leaflet/leaflet.css">
+<script defer src="leaflet/leaflet.js"></script>
+<script defer src="data/map_data.js"></script>
+<script defer src="map.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<p class="label">Prototype built by KANEA LLC, December 2026. Public data only. Not an official FHWA or NHTSA product.</p>
+<header class="site"><div class="wrap">
+  <p class="brand"><a href="index.html">Highway Data Commons</a></p>
+  <nav aria-label="Main"><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="catalog.html">Catalog</a></li>
+<li><a href="linkage.html" aria-current="page">Linkage map</a></li>
+<li><a href="method.html">Method</a></li>
+<li><a href="about.html">About</a></li>
+</ul></nav>
+</div></header>
+<main id="main" class="wrap">
+<h1>Fatal crashes near Georgia bridges</h1>
+<p class="sub">Fatality Analysis Reporting System (FARS), 2023, linked to the National Bridge Inventory (NBI), 2025.</p>
+<p class="lead">113 of 1,485 mapped fatal crashes (7.6%) were within 100 meters (about 330 feet) of a highway bridge point. Near a bridge does not mean on it, under it, or caused by it.</p>
+
+<div id="map" role="region" aria-label="Map of Georgia bridges and fatal crashes. The table below lists every linked crash."><noscript><p>The map needs JavaScript. The table below lists every linked crash.</p></noscript></div>
+<fieldset class="layers"><legend class="vh">Show on the map</legend>
+  <label><input type="checkbox" id="show-linked" checked><i class="dot linked"></i>Crash within 100 m of a bridge (113)</label>
+  <label><input type="checkbox" id="show-bridges" checked><i class="dot bridge"></i>Highway bridge (15,080)</label>
+  <label><input type="checkbox" id="show-other"><i class="dot other"></i>Other fatal crash (1,372)</label>
+</fieldset>
+<p class="note">Choose an orange dot for details. Bridges include culverts that are long enough to count as highway bridges.</p>
+
+<h2>The matching rule</h2>
+<ol>
+<li>Take each crash location as published in FARS. 1,485 of 1,486 Georgia crashes have a usable one.</li>
+<li>Take each bridge location from NBI Items 16 and 17. We left out 10 of 15,090 bridges because the point does not match the bridge's recorded county.</li>
+<li>Link the crash to the nearest bridge point if it is within 100 meters in a straight line.</li>
+</ol>
+
+<h2>How the result changes with distance</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Matches by distance"><table>
+<thead><tr><th scope="col">Distance</th><th scope="col" class="num">Crashes linked</th><th scope="col" class="num">Share of mapped crashes</th><th scope="col" class="num">Known bridge strikes found</th></tr></thead>
+<tbody><tr><th scope="row">50 m</th><td class="num">53</td><td class="num">3.6%</td><td class="num">5 of 12</td></tr>
+<tr class="pick"><th scope="row">100 m (our rule)</th><td class="num">113</td><td class="num">7.6%</td><td class="num">6 of 12</td></tr>
+<tr><th scope="row">150 m</th><td class="num">169</td><td class="num">11.4%</td><td class="num">6 of 12</td></tr>
+<tr><th scope="row">250 m</th><td class="num">267</td><td class="num">18.0%</td><td class="num">7 of 12</td></tr>
+</tbody></table></div>
+<p><strong>How we tested the rule.</strong> FARS records 12 crashes in which a vehicle struck part of a bridge, such as a pier or rail. A perfect rule would link all of them. Ours links 6. Widening the distance to 250 meters links 1 more of them but raises the total from 113 to 267. We kept 100 meters because the wider rule adds many links and little evidence that they are right.</p>
+<p>The share linked is 9.6% for urban crashes (94 of 976) and 3.7% for rural crashes (19 of 509).</p>
+
+<h2>Limits</h2>
+<ul>
+<li><strong>The rule misses real cases.</strong> It did not link 6 of the 12 known bridge strikes. Each bridge is a single point in the file, so a crash at the far end of a long bridge can be more than 100 meters away.</li>
+<li><strong>The nearest bridge may not be the right one.</strong> 20 of the 113 linked crashes have more than one bridge point within 100 meters. We also do not know whether the crash was on the bridge or on the road below.</li>
+<li><strong>Bridge locations disagree.</strong> The bridge file holds a second set of coordinates. Using it would link 112 crashes, 100 of them the same as ours.</li>
+<li><strong>Some links are to culverts.</strong> In 30 of the 113 cases the nearest bridge is a culvert.</li>
+<li><strong>The dates differ.</strong> The crashes are from 2023 and the bridge file is from 2025. We did not check any location on the ground.</li>
+</ul>
+<p>Use these links to find places and records worth a closer look. Do not use them to rank bridges by danger or to say that a bridge contributed to a crash.</p>
+
+<h2>All 113 linked crashes</h2>
+<p><a href="data/linked_crashes_100m.csv" download>Download the list (CSV)</a>. Road and bridge names appear as written in the source files.</p>
+<div class="scroll tall" tabindex="0" role="region" aria-label="Linked crashes table"><table id="links">
+<thead><tr><th scope="col">County</th><th scope="col">Crash road</th><th scope="col">Nearest bridge</th><th scope="col" class="num">Meters</th><th scope="col">Map</th></tr></thead>
+<tbody><tr data-crash="33.7945,-84.474294" data-bridge="33.794492,-84.474297"><td>Fulton</td><td>SR-280</td><td>JAMES JACKSON PWY over PROCTOR CREEK</td><td class="num">1</td><td><button type="button" aria-label="Show crash 130467 on the map">Show</button></td></tr>
+<tr data-crash="33.469475,-84.375161" data-bridge="33.469478,-84.375175"><td>Clayton</td><td>CR-050300</td><td>FITZGERALD ROAD over WALLACE CREEK (culvert)</td><td class="num">1</td><td><button type="button" aria-label="Show crash 130718 on the map">Show</button></td></tr>
+<tr data-crash="30.760283,-81.605969" data-bridge="30.760289,-81.60595"><td>Camden</td><td>MU-053203</td><td>ST. MARYS RD (WBL) over ST. MARYS RAILROAD</td><td class="num">2</td><td><button type="button" aria-label="Show crash 131295 on the map">Show</button></td></tr>
+<tr data-crash="33.494294,-82.085342" data-bridge="33.494319,-82.085342"><td>Richmond</td><td>I-20 EXIT RAMP</td><td>I-20 RAMP over I-20 / I-520 RAMPS</td><td class="num">3</td><td><button type="button" aria-label="Show crash 131477 on the map">Show</button></td></tr>
+<tr data-crash="31.033797,-83.917447" data-bridge="31.033769,-83.917419"><td>Thomas</td><td>CR-009500/BANNISTER RD</td><td>BANISTER ROAD over OCHLOCKNEE RIVER TRIB</td><td class="num">4</td><td><button type="button" aria-label="Show crash 131527 on the map">Show</button></td></tr>
+<tr data-crash="33.716633,-84.136758" data-bridge="33.716675,-84.136772"><td>DeKalb</td><td>US-278 SR-12 COVINGTON HWY</td><td>COVINGTON HIGHWAY over POLE BRIDGE CREEK (culvert)</td><td class="num">5</td><td><button type="button" aria-label="Show crash 130175 on the map">Show</button></td></tr>
+<tr data-crash="33.262842,-84.217197" data-bridge="33.262839,-84.217117"><td>Spalding</td><td>CR-009000</td><td>MUSGROVE ROAD over CABIN CREEK TRIB</td><td class="num">7</td><td><button type="button" aria-label="Show crash 131155 on the map">Show</button></td></tr>
+<tr data-crash="34.013861,-84.555028" data-bridge="34.013858,-84.555122"><td>Cobb</td><td>CR-440700</td><td>BARRETT PARKWAY over NOONDAY CREEK TRIB. (culvert)</td><td class="num">9</td><td><button type="button" aria-label="Show crash 130573 on the map">Show</button></td></tr>
+<tr data-crash="33.56005,-85.163003" data-bridge="33.560058,-85.162903"><td>Carroll</td><td>SR-166</td><td>SR 166 over GARRETT HILL BRANCH (culvert)</td><td class="num">9</td><td><button type="button" aria-label="Show crash 131162 on the map">Show</button></td></tr>
+<tr data-crash="33.618692,-84.433858" data-bridge="33.618633,-84.433783"><td>Clayton</td><td>I-285</td><td>I-285 over SULLIVAN CREEK (culvert)</td><td class="num">10</td><td><button type="button" aria-label="Show crash 130382 on the map">Show</button></td></tr>
+<tr data-crash="33.714236,-84.397189" data-bridge="33.714211,-84.3973"><td>Fulton</td><td>CS-129303</td><td>AUTHER LANGFORD RD over SOUTH RIVER TRIB (culvert)</td><td class="num">11</td><td><button type="button" aria-label="Show crash 131440 on the map">Show</button></td></tr>
+<tr data-crash="33.942,-83.716025" data-bridge="33.942108,-83.715994"><td>Barrow</td><td>US-29/SR-316/UNIV PKWY</td><td>SR 316 / US 29 over SR 11</td><td class="num">12</td><td><button type="button" aria-label="Show crash 131069 on the map">Show</button></td></tr>
+<tr data-crash="33.824508,-84.352219" data-bridge="33.824422,-84.352311"><td>Fulton</td><td>CS-CHESHIRE BRIDGE</td><td>LENOX ROAD over NORTH FORK PTREE CREEK</td><td class="num">13</td><td><button type="button" aria-label="Show crash 131150 on the map">Show</button></td></tr>
+<tr data-crash="34.014956,-83.910633" data-bridge="34.014819,-83.910592"><td>Gwinnett</td><td>CR-093400</td><td>DACULA ROAD over APALACHEE RIVER (culvert)</td><td class="num">16</td><td><button type="button" aria-label="Show crash 131320 on the map">Show</button></td></tr>
+<tr data-crash="33.433097,-82.013525" data-bridge="33.432931,-82.013511"><td>Richmond</td><td>US-25 PEACH ORCHARD RD</td><td>SR 121 - US 25 over ROCKY CREEK</td><td class="num">19</td><td><button type="button" aria-label="Show crash 130839 on the map">Show</button></td></tr>
+<tr data-crash="33.667764,-84.340197" data-bridge="33.667911,-84.340333"><td>DeKalb</td><td>US-23/SR-42/MORELAND AVE</td><td>MORELAND AVE.US 23 over I-285 (SR 407)</td><td class="num">21</td><td><button type="button" aria-label="Show crash 131044 on the map">Show</button></td></tr>
+<tr data-crash="32.809894,-83.725633" data-bridge="32.809719,-83.725722"><td>Bibb</td><td>I-475</td><td>I-475 over SR 22 (US 80)</td><td class="num">21</td><td><button type="button" aria-label="Show crash 130835 on the map">Show</button></td></tr>
+<tr data-crash="33.547853,-83.168708" data-bridge="33.547778,-83.168472"><td>Greene</td><td>I-20</td><td>VEAZEY ROAD over I-20 @ ML 132.46</td><td class="num">23</td><td><button type="button" aria-label="Show crash 130885 on the map">Show</button></td></tr>
+<tr data-crash="33.763944,-84.232281" data-bridge="33.763747,-84.232392"><td>DeKalb</td><td>I-285 AT INDIAN CREEK DR</td><td>REDAN ROAD over I-285 (SR 407)</td><td class="num">24</td><td><button type="button" aria-label="Show crash 130010 on the map">Show</button></td></tr>
+<tr data-crash="33.743569,-84.391903" data-bridge="33.743789,-84.391839"><td>Fulton</td><td>I-75 85 SB EXPY</td><td>I-75 RMP N TO M916 over I-75- I-75R- I-20R-M9163</td><td class="num">25</td><td><button type="button" aria-label="Show crash 130987 on the map">Show</button></td></tr>
+<tr data-crash="33.71165,-84.217647" data-bridge="33.711608,-84.217361"><td>DeKalb</td><td>I-20</td><td>WESLEY CHAPEL ROAD over I-20 EAST/WEST</td><td class="num">27</td><td><button type="button" aria-label="Show crash 131240 on the map">Show</button></td></tr>
+<tr data-crash="31.599675,-81.42205" data-bridge="31.599439,-81.421967"><td>McIntosh</td><td>I-95</td><td>SHOP ROAD over I-95 (SR 405)</td><td class="num">27</td><td><button type="button" aria-label="Show crash 130795 on the map">Show</button></td></tr>
+<tr data-crash="33.744136,-84.387506" data-bridge="33.744244,-84.387772"><td>Fulton</td><td>I-20 W</td><td>CAPITOL AVE. over I-20- I-75 RMP- I-20 RMP</td><td class="num">27</td><td><button type="button" aria-label="Show crash 130408 on the map">Show</button></td></tr>
+<tr data-crash="33.834494,-84.213464" data-bridge="33.83445,-84.213767"><td>DeKalb</td><td>US-78 SR-410 STONE MOUNTAIN FW</td><td>IDLEWOOD ROAD over SR 410 STONE MTN FREEWAY</td><td class="num">28</td><td><button type="button" aria-label="Show crash 130659 on the map">Show</button></td></tr>
+<tr data-crash="33.766239,-84.387286" data-bridge="33.766481,-84.387489"><td>Fulton</td><td>I-75 S</td><td>W. PTREE- MARTA over I-75</td><td class="num">33</td><td><button type="button" aria-label="Show crash 130167 on the map">Show</button></td></tr>
+<tr data-crash="33.71635,-84.398164" data-bridge="33.716647,-84.3982"><td>Fulton</td><td>I-75</td><td>I-75 over SOUTH RIVER TRIB. (culvert)</td><td class="num">33</td><td><button type="button" aria-label="Show crash 130215 on the map">Show</button></td></tr>
+<tr data-crash="32.486122,-84.896556" data-bridge="32.4864,-84.896422"><td>Muscogee</td><td>CR-263500/WOODRUFF FARM RD</td><td>WOODRUFF FARM RD over BULL CREEK TRIB (culvert)</td><td class="num">33</td><td><button type="button" aria-label="Show crash 131333 on the map">Show</button></td></tr>
+<tr data-crash="33.602211,-83.658392" data-bridge="33.602469,-83.658592"><td>Morgan</td><td>I-20</td><td>I-20 over HUNNICUT CREEK (culvert)</td><td class="num">34</td><td><button type="button" aria-label="Show crash 130657 on the map">Show</button></td></tr>
+<tr data-crash="33.745508,-84.349608" data-bridge="33.745483,-84.349236"><td>Fulton</td><td>I-20</td><td>MORELAND AVE. over I-20</td><td class="num">35</td><td><button type="button" aria-label="Show crash 131453 on the map">Show</button></td></tr>
+<tr data-crash="32.032064,-84.785125" data-bridge="32.031781,-84.784972"><td>Stewart</td><td>CR-014500 TROTMAN RD</td><td>TROTMAN ROAD over HODCHODKEE CREEK</td><td class="num">35</td><td><button type="button" aria-label="Show crash 130240 on the map">Show</button></td></tr>
+<tr data-crash="32.768172,-83.660036" data-bridge="32.767861,-83.660119"><td>Bibb</td><td>US-41 SR-11</td><td>US 41 NBL SR 49 over ROCKY CREEK OVERFLOW</td><td class="num">35</td><td><button type="button" aria-label="Show crash 130709 on the map">Show</button></td></tr>
+<tr data-crash="34.815636,-84.667339" data-bridge="34.815586,-84.666953"><td>Murray</td><td>CR-299</td><td>CCC CAMP ROAD over DILL CREEK</td><td class="num">36</td><td><button type="button" aria-label="Show crash 131048 on the map">Show</button></td></tr>
+<tr data-crash="34.223303,-84.483942" data-bridge="34.223519,-84.484231"><td>Cherokee</td><td>SR-140 HICKORY FLAT HWY</td><td>I-575 (NBL) over SR 140</td><td class="num">36</td><td><button type="button" aria-label="Show crash 130983 on the map">Show</button></td></tr>
+<tr data-crash="34.429744,-84.920194" data-bridge="34.430069,-84.920219"><td>Gordon</td><td>I-75</td><td>I-75 over LYNN CREEK (culvert)</td><td class="num">36</td><td><button type="button" aria-label="Show crash 130569 on the map">Show</button></td></tr>
+<tr data-crash="34.068794,-84.502686" data-bridge="34.069092,-84.502861"><td>Cobb</td><td>CR-44010</td><td>WILLOW CREEK DRIVE over RUBES CREEK TRIB. (culvert)</td><td class="num">37</td><td><button type="button" aria-label="Show crash 130855 on the map">Show</button></td></tr>
+<tr data-crash="31.293525,-83.477111" data-bridge="31.29385,-83.477028"><td>Cook</td><td>I-75</td><td>DARDEN ROAD over I-75 @ 50.31 N</td><td class="num">37</td><td><button type="button" aria-label="Show crash 131039 on the map">Show</button></td></tr>
+<tr data-crash="33.905397,-84.084497" data-bridge="33.90515,-84.084214"><td>Gwinnett</td><td>CR-723800 RONALD REAGAN PKWY</td><td>BETHESDA CHURCH RD over CR7238 RONALD REAGAN PKY</td><td class="num">38</td><td><button type="button" aria-label="Show crash 130673 on the map">Show</button></td></tr>
+<tr data-crash="33.406467,-83.641267" data-bridge="33.406589,-83.640878"><td>Jasper</td><td>CR-028300</td><td>BAR BRIDGE ROAD over MURDER CREEK</td><td class="num">39</td><td><button type="button" aria-label="Show crash 131235 on the map">Show</button></td></tr>
+<tr data-crash="33.831889,-84.335658" data-bridge="33.8321,-84.335319"><td>DeKalb</td><td>I-85</td><td>N. DRUID HILLS RD. over I-85- I-85 RAMP</td><td class="num">39</td><td><button type="button" aria-label="Show crash 130769 on the map">Show</button></td></tr>
+<tr data-crash="34.254528,-85.176167" data-bridge="34.254231,-85.175933"><td>Floyd</td><td>SR-101 E 2 ND AVE</td><td>SECOND AVENUE over OOSTANAULA RIVER</td><td class="num">39</td><td><button type="button" aria-label="Show crash 130187 on the map">Show</button></td></tr>
+<tr data-crash="33.688383,-84.399497" data-bridge="33.688031,-84.399581"><td>Fulton</td><td>I-75</td><td>I-85R NB TO SR 166 over I-75- 2 I-75 RAMPS</td><td class="num">40</td><td><button type="button" aria-label="Show crash 130409 on the map">Show</button></td></tr>
+<tr data-crash="33.759767,-84.482206" data-bridge="33.759881,-84.482619"><td>Fulton</td><td>I-20</td><td>LINKWOOD ROAD over I-20</td><td class="num">40</td><td><button type="button" aria-label="Show crash 130035 on the map">Show</button></td></tr>
+<tr data-crash="34.951661,-85.273089" data-bridge="34.951439,-85.273439"><td>Walker</td><td>SR-2</td><td>SR 1 - US 27 (NBL) over SR 2</td><td class="num">40</td><td><button type="button" aria-label="Show crash 130890 on the map">Show</button></td></tr>
+<tr data-crash="33.619994,-84.462403" data-bridge="33.62,-84.461967"><td>Fulton</td><td>I-85 NB</td><td>I-285 CBL over I-85- 2 I-85 RAMPS</td><td class="num">40</td><td><button type="button" aria-label="Show crash 130307 on the map">Show</button></td></tr>
+<tr data-crash="33.661417,-83.927714" data-bridge="33.661678,-83.928031"><td>Newton</td><td>SR-52</td><td>COSTLEY ROAD over BIG HAYNES CREEK</td><td class="num">41</td><td><button type="button" aria-label="Show crash 130054 on the map">Show</button></td></tr>
+<tr data-crash="33.743233,-84.373797" data-bridge="33.743369,-84.373367"><td>Fulton</td><td>I-20 EB 040200</td><td>CHEROKEE AVE. over I-20</td><td class="num">43</td><td><button type="button" aria-label="Show crash 130442 on the map">Show</button></td></tr>
+<tr data-crash="33.686472,-84.201861" data-bridge="33.686181,-84.201561"><td>DeKalb</td><td>SR-155</td><td>SNAPFINGER ROAD over SNAPFINGER CREEK</td><td class="num">43</td><td><button type="button" aria-label="Show crash 131452 on the map">Show</button></td></tr>
+<tr data-crash="34.056872,-83.992794" data-bridge="34.0572,-83.993058"><td>Gwinnett</td><td>I-85</td><td>I-85 (SBL) over SR20 - LAWRENCEVILLE HWY</td><td class="num">44</td><td><button type="button" aria-label="Show crash 130666 on the map">Show</button></td></tr>
+<tr data-crash="33.741436,-84.417189" data-bridge="33.741469,-84.417664"><td>Fulton</td><td>I-20</td><td>I-20 over JOSEPH E. LOWERY BLVD.</td><td class="num">44</td><td><button type="button" aria-label="Show crash 131186 on the map">Show</button></td></tr>
+<tr data-crash="33.818378,-84.251428" data-bridge="33.818119,-84.251061"><td>DeKalb</td><td>I-285</td><td>I-285 CCBL over SR 410 RMP TO I-285 CBL</td><td class="num">44</td><td><button type="button" aria-label="Show crash 130568 on the map">Show</button></td></tr>
+<tr data-crash="33.786303,-84.390806" data-bridge="33.786614,-84.391122"><td>Fulton</td><td>I-75</td><td>14TH STREET over I-75</td><td class="num">45</td><td><button type="button" aria-label="Show crash 130833 on the map">Show</button></td></tr>
+<tr data-crash="33.878247,-84.273153" data-bridge="33.878631,-84.272981"><td>DeKalb</td><td>I-85</td><td>U-TURN I-85 N TO S over I-85</td><td class="num">46</td><td><button type="button" aria-label="Show crash 131268 on the map">Show</button></td></tr>
+<tr data-crash="32.004922,-81.283003" data-bridge="32.00465,-81.283403"><td>Chatham</td><td>I-95</td><td>I-95 over SR 204</td><td class="num">48</td><td><button type="button" aria-label="Show crash 130325 on the map">Show</button></td></tr>
+<tr data-crash="33.702817,-84.152608" data-bridge="33.702789,-84.152061"><td>DeKalb</td><td>PR-061</td><td>FAIRINGTON ROAD over POLE BRIDGE CREEK TRIB (culvert)</td><td class="num">51</td><td><button type="button" aria-label="Show crash 130039 on the map">Show</button></td></tr>
+<tr data-crash="33.423194,-82.058622" data-bridge="33.423531,-82.058992"><td>Richmond</td><td>I-520</td><td>I-520 over SR 4 (US 1)</td><td class="num">51</td><td><button type="button" aria-label="Show crash 130607 on the map">Show</button></td></tr>
+<tr data-crash="33.643531,-84.399719" data-bridge="33.643847,-84.400147"><td>Clayton</td><td>I-75</td><td>I-75 RAMP TO I75 S over I-75 RAMP TO I-285 WBL</td><td class="num">53</td><td><button type="button" aria-label="Show crash 130760 on the map">Show</button></td></tr>
+<tr data-crash="33.617383,-84.450331" data-bridge="33.6172,-84.449769"><td>Clayton</td><td>I-285</td><td>I-285 over SR 314</td><td class="num">56</td><td><button type="button" aria-label="Show crash 130537 on the map">Show</button></td></tr>
+<tr data-crash="33.761797,-84.488397" data-bridge="33.762081,-84.4889"><td>Fulton</td><td>I-20</td><td>I-20 EBL over RMP I-20W TO I-285 CCBL</td><td class="num">56</td><td><button type="button" aria-label="Show crash 130646 on the map">Show</button></td></tr>
+<tr data-crash="34.248697,-84.781378" data-bridge="34.248458,-84.780831"><td>Bartow</td><td>I-75</td><td>I-75 over PETTIT CREEK (culvert)</td><td class="num">57</td><td><button type="button" aria-label="Show crash 130351 on the map">Show</button></td></tr>
+<tr data-crash="33.721406,-84.851789" data-bridge="33.7214,-84.851172"><td>Douglas</td><td>I-20</td><td>I-20 over KEATON CREEK TRIB. (culvert)</td><td class="num">57</td><td><button type="button" aria-label="Show crash 130561 on the map">Show</button></td></tr>
+<tr data-crash="33.669397,-84.547636" data-bridge="33.669078,-84.54715"><td>Fulton</td><td>SR-6</td><td>CAMP CREEK PKWY. over CAMP CREEK TRIB (culvert)</td><td class="num">57</td><td><button type="button" aria-label="Show crash 130787 on the map">Show</button></td></tr>
+<tr data-crash="32.070703,-81.202822" data-bridge="32.070197,-81.202675"><td>Chatham</td><td>I-16</td><td>SR 307 over I-16 (SR 404)</td><td class="num">58</td><td><button type="button" aria-label="Show crash 131404 on the map">Show</button></td></tr>
+<tr data-crash="33.194242,-84.058639" data-bridge="33.193722,-84.058594"><td>Lamar</td><td>I-75</td><td>HIGH FALLS ROAD over I-75</td><td class="num">58</td><td><button type="button" aria-label="Show crash 131045 on the map">Show</button></td></tr>
+<tr data-crash="33.835508,-84.200436" data-bridge="33.835,-84.200233"><td>DeKalb</td><td>SR-8CO MU-9476 MOUNTAIN INDUST</td><td>MOUNTAIN IND. BLVD over SR 410 STONE MTN FREEWAY</td><td class="num">60</td><td><button type="button" aria-label="Show crash 130130 on the map">Show</button></td></tr>
+<tr data-crash="34.174056,-84.980706" data-bridge="34.174011,-84.981369"><td>Bartow</td><td>CR-062400 TAYLORSVILLE MACEDON</td><td>EUHARLEE ROAD over MACEDONIA SLOUGH (culvert)</td><td class="num">61</td><td><button type="button" aria-label="Show crash 130073 on the map">Show</button></td></tr>
+<tr data-crash="32.324214,-81.734253" data-bridge="32.323669,-81.734375"><td>Bulloch</td><td>SR-67</td><td>SR 67 over ZETTEROWER BRANCH (culvert)</td><td class="num">62</td><td><button type="button" aria-label="Show crash 131083 on the map">Show</button></td></tr>
+<tr data-crash="33.849086,-84.321811" data-bridge="33.849533,-84.321403"><td>DeKalb</td><td>SR-001300</td><td>BUFORD HIGHWAY over N FORK PTREE CREEK TRIB (culvert)</td><td class="num">62</td><td><button type="button" aria-label="Show crash 131292 on the map">Show</button></td></tr>
+<tr data-crash="32.435894,-82.705892" data-bridge="32.435989,-82.70655"><td>Laurens</td><td>I-16</td><td>THAIRDELL ROAD over I-16 (SR 404)</td><td class="num">63</td><td><button type="button" aria-label="Show crash 130356 on the map">Show</button></td></tr>
+<tr data-crash="33.679997,-84.315506" data-bridge="33.680314,-84.314942"><td>DeKalb</td><td>I-285</td><td>I-285 over SOUTH RIVER</td><td class="num">63</td><td><button type="button" aria-label="Show crash 131094 on the map">Show</button></td></tr>
+<tr data-crash="33.653425,-84.395864" data-bridge="33.652858,-84.395942"><td>Fulton</td><td>I-75 SB</td><td>CENTRAL AVE. US 19 over I-75- 2 I-75 RAMPS</td><td class="num">63</td><td><button type="button" aria-label="Show crash 130117 on the map">Show</button></td></tr>
+<tr data-crash="33.629692,-84.415792" data-bridge="33.629989,-84.415206"><td>Clayton</td><td>I-285</td><td>I-285 over FLINT RIVER (culvert)</td><td class="num">64</td><td><button type="button" aria-label="Show crash 131095 on the map">Show</button></td></tr>
+<tr data-crash="31.5537,-83.491217" data-bridge="31.553231,-83.4916"><td>Tift</td><td>SR-125</td><td>SR 125 over MIDDLE CREEK (culvert)</td><td class="num">64</td><td><button type="button" aria-label="Show crash 130758 on the map">Show</button></td></tr>
+<tr data-crash="34.551483,-84.930631" data-bridge="34.550942,-84.930297"><td>Gordon</td><td>I-75</td><td>I-75 over M-5621- CSX RR (340519C)</td><td class="num">68</td><td><button type="button" aria-label="Show crash 130319 on the map">Show</button></td></tr>
+<tr data-crash="33.730486,-84.3925" data-bridge="33.729889,-84.392669"><td>Fulton</td><td>I-75</td><td>PRYOR STREET over I-75</td><td class="num">68</td><td><button type="button" aria-label="Show crash 130364 on the map">Show</button></td></tr>
+<tr data-crash="33.769931,-84.540089" data-bridge="33.769742,-84.539383"><td>Cobb</td><td>I-20 EAST</td><td>I-20 over CHATTAHOOCHEE RIVER</td><td class="num">69</td><td><button type="button" aria-label="Show crash 131439 on the map">Show</button></td></tr>
+<tr data-crash="33.676878,-83.729303" data-bridge="33.677369,-83.729753"><td>Walton</td><td>MU-074117 W HIGHTOWER TRL</td><td>WEST HIGHTOWER TRL over GIBBS CREEK (culvert)</td><td class="num">69</td><td><button type="button" aria-label="Show crash 130332 on the map">Show</button></td></tr>
+<tr data-crash="33.683433,-84.31045" data-bridge="33.683933,-84.310006"><td>DeKalb</td><td>I-285</td><td>BOULDERCREST RD over I-285 (SR 407)</td><td class="num">69</td><td><button type="button" aria-label="Show crash 130521 on the map">Show</button></td></tr>
+<tr data-crash="33.562314,-82.104603" data-bridge="33.56265,-82.105239"><td>Columbia</td><td>SR-28</td><td>SR 28 over JONES CREEK (culvert)</td><td class="num">70</td><td><button type="button" aria-label="Show crash 131499 on the map">Show</button></td></tr>
+<tr data-crash="33.612308,-84.296161" data-bridge="33.611692,-84.296342"><td>Clayton</td><td>I-675</td><td>ELLENWOOD ROAD over I-675 (SR 413)</td><td class="num">71</td><td><button type="button" aria-label="Show crash 130923 on the map">Show</button></td></tr>
+<tr data-crash="32.895047,-83.679925" data-bridge="32.895672,-83.6801"><td>Bibb</td><td>I-75</td><td>I-75 NBL AND SBL over SABBATH CREEK</td><td class="num">71</td><td><button type="button" aria-label="Show crash 130638 on the map">Show</button></td></tr>
+<tr data-crash="33.879275,-84.272369" data-bridge="33.878803,-84.272894"><td>DeKalb</td><td>I-85</td><td>CHAMBLEE-TUCKER RD over I-85</td><td class="num">71</td><td><button type="button" aria-label="Show crash 130828 on the map">Show</button></td></tr>
+<tr data-crash="32.095086,-81.236631" data-bridge="32.095731,-81.236481"><td>Chatham</td><td>I-95</td><td>PINE BARREN over I-95 (SR 405)</td><td class="num">73</td><td><button type="button" aria-label="Show crash 131420 on the map">Show</button></td></tr>
+<tr data-crash="32.3469,-81.971061" data-bridge="32.347289,-81.970428"><td>Candler</td><td>I-16</td><td>I-16 WBL over TEN MILE CREEK (culvert)</td><td class="num">74</td><td><button type="button" aria-label="Show crash 131497 on the map">Show</button></td></tr>
+<tr data-crash="33.758389,-84.378969" data-bridge="33.758981,-84.379333"><td>Fulton</td><td>I-75/85</td><td>SR 10 (EBL) BR 7E over I-75- HOV &amp; RAMP</td><td class="num">74</td><td><button type="button" aria-label="Show crash 130189 on the map">Show</button></td></tr>
+<tr data-crash="33.681103,-84.397692" data-bridge="33.681147,-84.398497"><td>Fulton</td><td>MU-309603 CLEVELAND AVE</td><td>CLEVELAND AVE. over I-75- I-75 RAMP</td><td class="num">75</td><td><button type="button" aria-label="Show crash 131239 on the map">Show</button></td></tr>
+<tr data-crash="31.355442,-84.068311" data-bridge="31.355953,-84.067794"><td>Mitchell</td><td>SR-112</td><td>SR 112 over QUARRY CONN. ROAD (culvert)</td><td class="num">75</td><td><button type="button" aria-label="Show crash 130723 on the map">Show</button></td></tr>
+<tr data-crash="34.905992,-85.077164" data-bridge="34.905311,-85.077086"><td>Catoosa</td><td>SR-2 CATOOSA PKWY</td><td>STATE ROUTE 3 (US over TIGER CREEK</td><td class="num">76</td><td><button type="button" aria-label="Show crash 130483 on the map">Show</button></td></tr>
+<tr data-crash="33.693597,-84.518822" data-bridge="33.69325,-84.518111"><td>Fulton</td><td>SR-016600</td><td>CAMBELLTON ROAD over CSX RAILROAD</td><td class="num">76</td><td><button type="button" aria-label="Show crash 130438 on the map">Show</button></td></tr>
+<tr data-crash="33.698975,-84.265231" data-bridge="33.698944,-84.266061"><td>DeKalb</td><td>I-285</td><td>FLAT SHOALS RD over I-285 (SR 407)</td><td class="num">77</td><td><button type="button" aria-label="Show crash 130571 on the map">Show</button></td></tr>
+<tr data-crash="34.385889,-84.934867" data-bridge="34.3852,-84.935019"><td>Bartow</td><td>US-41 SR-3</td><td>US 41 over CHAMLEE CREEK (culvert)</td><td class="num">78</td><td><button type="button" aria-label="Show crash 130355 on the map">Show</button></td></tr>
+<tr data-crash="32.072614,-81.135994" data-bridge="32.072464,-81.136803"><td>Chatham</td><td>I-16 RAMP</td><td>I-16 (WBL) - US 17 over SR 421 RAMP B-3 (I-516R)</td><td class="num">78</td><td><button type="button" aria-label="Show crash 131535 on the map">Show</button></td></tr>
+<tr data-crash="33.902464,-84.241161" data-bridge="33.902858,-84.240447"><td>DeKalb</td><td>SR-248900 ACCESS RD</td><td>ACCESS ROAD over N FORK PEACHTREE CREEK (culvert)</td><td class="num">79</td><td><button type="button" aria-label="Show crash 130242 on the map">Show</button></td></tr>
+<tr data-crash="33.715519,-84.252817" data-bridge="33.716147,-84.252381"><td>DeKalb</td><td>I-20</td><td>COLUMBIA DRIVE over I-20</td><td class="num">81</td><td><button type="button" aria-label="Show crash 130853 on the map">Show</button></td></tr>
+<tr data-crash="34.608542,-83.682631" data-bridge="34.607922,-83.683089"><td>White</td><td>SR-384</td><td>SR 384 over BLUE CREEK (culvert)</td><td class="num">81</td><td><button type="button" aria-label="Show crash 130041 on the map">Show</button></td></tr>
+<tr data-crash="32.302628,-82.487561" data-bridge="32.303219,-82.488092"><td>Montgomery</td><td>CS-THOMPSON POND RD</td><td>THOMPSON POND ROAD over TIGER CREEK</td><td class="num">83</td><td><button type="button" aria-label="Show crash 130799 on the map">Show</button></td></tr>
+<tr data-crash="31.777511,-81.378708" data-bridge="31.778258,-81.378661"><td>Liberty</td><td>I-95</td><td>SR 38 (US 84) over I-95 (SR 405)</td><td class="num">83</td><td><button type="button" aria-label="Show crash 131255 on the map">Show</button></td></tr>
+<tr data-crash="32.345811,-81.21395" data-bridge="32.3451,-81.213669"><td>Effingham</td><td>CR-030700</td><td>LONG BRIDGE ROAD over LOCKNER CREEK (culvert)</td><td class="num">83</td><td><button type="button" aria-label="Show crash 130725 on the map">Show</button></td></tr>
+<tr data-crash="33.753994,-84.7065" data-bridge="33.753989,-84.705581"><td>Douglas</td><td>I-20</td><td>BURNT HICKORY ROAD over I-20</td><td class="num">85</td><td><button type="button" aria-label="Show crash 131122 on the map">Show</button></td></tr>
+<tr data-crash="32.827897,-85.035078" data-bridge="32.828653,-85.034942"><td>Harris</td><td>SR-219</td><td>SR 219 over HOUSE CREEK TRIB</td><td class="num">85</td><td><button type="button" aria-label="Show crash 130149 on the map">Show</button></td></tr>
+<tr data-crash="33.795772,-84.392717" data-bridge="33.796128,-84.393531"><td>Fulton</td><td>I-75</td><td>I-85 over I-75 NBL- RAMP TO I85 NB</td><td class="num">85</td><td><button type="button" aria-label="Show crash 130947 on the map">Show</button></td></tr>
+<tr data-crash="33.714286,-84.272647" data-bridge="33.713581,-84.272278"><td>DeKalb</td><td>SR-015500 CANDLER RD</td><td>CANDLER ROAD over I-20</td><td class="num">86</td><td><button type="button" aria-label="Show crash 130873 on the map">Show</button></td></tr>
+<tr data-crash="33.778592,-84.242106" data-bridge="33.778186,-84.241281"><td>DeKalb</td><td>I-285</td><td>MEMORIAL DRIVE over I-285 (SR 407)</td><td class="num">89</td><td><button type="button" aria-label="Show crash 130360 on the map">Show</button></td></tr>
+<tr data-crash="33.713931,-84.235864" data-bridge="33.714119,-84.2368"><td>DeKalb</td><td>I-20 EB</td><td>I-20- RAMPS over COBB CREEK (culvert)</td><td class="num">89</td><td><button type="button" aria-label="Show crash 131242 on the map">Show</button></td></tr>
+<tr data-crash="34.033286,-84.106453" data-bridge="34.032803,-84.107231"><td>Gwinnett</td><td>CR-195400 PEACHTREE INDUS BLVD</td><td>PTREE IND S/B over SUWANEE CREEK</td><td class="num">90</td><td><button type="button" aria-label="Show crash 130394 on the map">Show</button></td></tr>
+<tr data-crash="33.553464,-84.267603" data-bridge="33.553214,-84.268525"><td>Clayton</td><td>SR-138</td><td>I-675 (NBL) over SR 138</td><td class="num">90</td><td><button type="button" aria-label="Show crash 130296 on the map">Show</button></td></tr>
+<tr data-crash="33.901811,-84.465911" data-bridge="33.901069,-84.466317"><td>Cobb</td><td>CR-3068</td><td>INTERST NORTH PWY over ROTTENWOOD CREEK</td><td class="num">91</td><td><button type="button" aria-label="Show crash 130271 on the map">Show</button></td></tr>
+<tr data-crash="33.407753,-82.037786" data-bridge="33.408506,-82.037392"><td>Richmond</td><td>CR-021000</td><td>RICHMOND HILL RD over I-520 (SR 415)</td><td class="num">91</td><td><button type="button" aria-label="Show crash 131121 on the map">Show</button></td></tr>
+<tr data-crash="33.8653,-84.287864" data-bridge="33.86475,-84.288619"><td>DeKalb</td><td>I-85</td><td>I-85 U-TURN(NORTH) over I-85</td><td class="num">93</td><td><button type="button" aria-label="Show crash 131418 on the map">Show</button></td></tr>
+<tr data-crash="31.5367,-81.444694" data-bridge="31.5359,-81.445022"><td>McIntosh</td><td>I-95</td><td>I-95 (SBL) over YOUNGS SWAMP CREEK</td><td class="num">94</td><td><button type="button" aria-label="Show crash 131050 on the map">Show</button></td></tr>
+<tr data-crash="33.702114,-84.116153" data-bridge="33.701333,-84.116569"><td>DeKalb</td><td>MU-630500 EVANS MILL RD</td><td>I-20 over M-9343 EVANS MI</td><td class="num">95</td><td><button type="button" aria-label="Show crash 130391 on the map">Show</button></td></tr>
+<tr data-crash="33.7014,-84.117606" data-bridge="33.701333,-84.116569"><td>DeKalb</td><td>I-20</td><td>I-20 over M-9343 EVANS MI</td><td class="num">96</td><td><button type="button" aria-label="Show crash 130002 on the map">Show</button></td></tr>
+<tr data-crash="33.879547,-84.27235" data-bridge="33.878803,-84.272894"><td>DeKalb</td><td>I-85</td><td>CHAMBLEE-TUCKER RD over I-85</td><td class="num">97</td><td><button type="button" aria-label="Show crash 130244 on the map">Show</button></td></tr>
+<tr data-crash="33.795858,-84.392347" data-bridge="33.795742,-84.391289"><td>Fulton</td><td>SR-130 BUFORD HWY</td><td>SR 13 over CS 551 EQUIFAX DRIVE</td><td class="num">99</td><td><button type="button" aria-label="Show crash 130151 on the map">Show</button></td></tr>
+</tbody></table></div>
+<p>Every figure on this page is computed by <code>pipeline/link.py</code> from the official files.</p>
+</main>
+<footer class="site"><div class="wrap">
+  <p>KANEA LLC, Georgia. <a href="mailto:info@kaneaconsults.com">info@kaneaconsults.com</a></p>
+  <p>Built at private expense. This site uses no tracking scripts.</p>
+</div></footer>
+</body>
+</html>

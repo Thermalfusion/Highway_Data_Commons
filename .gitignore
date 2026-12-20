@@ -1,0 +1,19 @@
+# secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# downloaded source files: fetched from FHWA and NHTSA, not redistributed here
+data/raw/*
+data/docs/*
+!data/**/.gitkeep
+
+# python / node / tooling
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+.wrangler/
+.DS_Store
+data/raw/NTAD_National_Bridge_Inventory_2025.csv

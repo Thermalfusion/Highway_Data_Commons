@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Fatal crashes near Georgia bridges{% endblock %}
+{% block description %}{{ d.linked }} of {{ "{:,}".format(d.crashes_mapped) }} mapped Georgia fatal crashes in 2023 were within {{ d.rule_meters }} meters of a highway bridge point.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="leaflet/leaflet.css">
+<script defer src="leaflet/leaflet.js"></script>
+<script defer src="data/map_data.js"></script>
+<script defer src="map.js"></script>
+{% endblock %}
+{% macro n(x) %}{{ "{:,}".format(x) }}{% endmacro %}
+{% block main %}
+{% set r = d.rule_meters %}
+<h1>Fatal crashes near Georgia bridges</h1>
+<p class="sub">Fatality Analysis Reporting System (FARS), 2023, linked to the National Bridge Inventory (NBI), 2025.</p>
+<p class="lead">{{ d.linked }} of {{ n(d.crashes_mapped) }} mapped fatal crashes ({{ d.linked_pct }}%) were within {{ r }} meters (about 330 feet) of a highway bridge point. Near a bridge does not mean on it, under it, or caused by it.</p>
+
+<div id="map" role="region" aria-label="Map of Georgia bridges and fatal crashes. The table below lists every linked crash."><noscript><p>The map needs JavaScript. The table below lists every linked crash.</p></noscript></div>
+<fieldset class="layers"><legend class="vh">Show on the map</legend>
+  <label><input type="checkbox" id="show-linked" checked><i class="dot linked"></i>Crash within {{ r }} m of a bridge ({{ d.linked }})</label>
+  <label><input type="checkbox" id="show-bridges" checked><i class="dot bridge"></i>Highway bridge ({{ n(d.bridges_used) }})</label>
+  <label><input type="checkbox" id="show-other"><i class="dot other"></i>Other fatal crash ({{ n(d.crashes_mapped - d.linked) }})</label>
+</fieldset>
+<p class="note">Choose an orange dot for details. Bridges include culverts that are long enough to count as highway bridges.</p>
+
+<h2>The matching rule</h2>
+<ol>
+<li>Take each crash location as published in FARS. {{ n(d.crashes_mapped) }} of {{ n(d.crashes) }} Georgia crashes have a usable one.</li>
+<li>Take each bridge location from NBI Items 16 and 17. We left out {{ d.bridges_left_out }} of {{ n(d.bridges_used + d.bridges_left_out) }} bridges because the point does not match the bridge's recorded county.</li>
+<li>Link the crash to the nearest bridge point if it is within {{ r }} meters in a straight line.</li>
+</ol>
+
+<h2>How the result changes with distance</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Matches by distance"><table>
+<thead><tr><th scope="col">Distance</th><th scope="col" class="num">Crashes linked</th><th scope="col" class="num">Share of mapped crashes</th><th scope="col" class="num">Known bridge strikes found</th></tr></thead>
+<tbody>{% for x in d.by_distance %}<tr{% if x.meters == r %} class="pick"{% endif %}><th scope="row">{{ x.meters }} m{{ " (our rule)" if x.meters == r else "" }}</th><td class="num">{{ x.linked }}</td><td class="num">{{ x.pct }}%</td><td class="num">{{ x.struck_found }} of {{ d.struck_bridge }}</td></tr>
+{% endfor %}</tbody></table></div>
+<p><strong>How we tested the rule.</strong> FARS records {{ d.struck_bridge }} crashes in which a vehicle struck part of a bridge, such as a pier or rail. A perfect rule would link all of them. Ours links {{ at.struck_found }}. Widening the distance to {{ wide.meters }} meters links {{ wide.struck_found - at.struck_found }} more of them but raises the total from {{ at.linked }} to {{ wide.linked }}. We kept {{ r }} meters because the wider rule adds many links and little evidence that they are right.</p>
+<p>The share linked is {{ d.by_area.Urban.pct }}% for urban crashes ({{ d.by_area.Urban.linked }} of {{ d.by_area.Urban.of }}) and {{ d.by_area.Rural.pct }}% for rural crashes ({{ d.by_area.Rural.linked }} of {{ d.by_area.Rural.of }}).</p>
+
+<h2>Limits</h2>
+<ul>
+<li><strong>The rule misses real cases.</strong> It did not link {{ d.struck_bridge - at.struck_found }} of the {{ d.struck_bridge }} known bridge strikes. Each bridge is a single point in the file, so a crash at the far end of a long bridge can be more than {{ r }} meters away.</li>
+<li><strong>The nearest bridge may not be the right one.</strong> {{ d.linked_with_more_than_one_bridge_in_range }} of the {{ d.linked }} linked crashes have more than one bridge point within {{ r }} meters. We also do not know whether the crash was on the bridge or on the road below.</li>
+<li><strong>Bridge locations disagree.</strong> The bridge file holds a second set of coordinates. Using it would link {{ d.other_coordinates.linked }} crashes, {{ d.other_coordinates.linked_either_way }} of them the same as ours.</li>
+<li><strong>Some links are to culverts.</strong> In {{ d.linked_to_culverts }} of the {{ d.linked }} cases the nearest bridge is a culvert.</li>
+<li><strong>The dates differ.</strong> The crashes are from 2023 and the bridge file is from 2025. We did not check any location on the ground.</li>
+</ul>
+<p>Use these links to find places and records worth a closer look. Do not use them to rank bridges by danger or to say that a bridge contributed to a crash.</p>
+
+<h2>All {{ d.linked }} linked crashes</h2>
+<p><a href="data/linked_crashes_100m.csv" download>Download the list (CSV)</a>. Road and bridge names appear as written in the source files.</p>
+<div class="scroll tall" tabindex="0" role="region" aria-label="Linked crashes table"><table id="links">
+<thead><tr><th scope="col">County</th><th scope="col">Crash road</th><th scope="col">Nearest bridge</th><th scope="col" class="num">Meters</th><th scope="col">Map</th></tr></thead>
+<tbody>{% for x in links %}<tr data-crash="{{ x.crash_lat }},{{ x.crash_lon }}" data-bridge="{{ x.bridge_lat }},{{ x.bridge_lon }}"><td>{{ x.county }}</td><td>{{ x.crash_road }}</td><td>{{ x.bridge_carries }} over {{ x.bridge_crosses }}{{ " (culvert)" if x.is_culvert else "" }}</td><td class="num">{{ x.meters }}</td><td><button type="button" aria-label="Show crash {{ x.crash_id }} on the map">Show</button></td></tr>
+{% endfor %}</tbody></table></div>
+<p>Every figure on this page is computed by <code>pipeline/link.py</code> from the official files.</p>
+{% endblock %}

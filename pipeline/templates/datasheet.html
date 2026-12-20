@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ s.short }} datasheet{% endblock %}
+{% block description %}Datasheet for {{ s.title }}, drafted by AI and checked by a human reviewer.{% endblock %}
+{% macro citations(f) %}<ul class="cites">{% for c in f.ai_citations %}<li><q>{{ c.quote }}</q> <span class="where"><a href="{{ urls[c.file] }}">{{ c.document }}</a>{{ ", p. " ~ c.printed_page if c.printed_page else (", PDF page " ~ c.pdf_page if c.pdf_page else "") }}, {{ c.section }}</span>{% if c.quote_check != "found in cited passage" %} <strong class="flag">Our code check: quote {{ c.quote_check }}</strong>{% endif %}</li>{% endfor %}</ul>{% endmacro %}
+{% block main %}
+<h1>{{ s.title }}: datasheet</h1>
+<p class="sub">{{ s.publisher }}. {{ s.edition }}.</p>
+{% if s.tally.reviewed < s.tally.fields %}
+<p class="notice"><strong>Review in progress.</strong> {{ s.tally.reviewed }} of {{ s.tally.fields }} fields have been checked by a person. Fields marked “Not reviewed yet” show raw AI text, which may be wrong.</p>
+{% else %}
+<p class="lead">A person checked all {{ s.tally.fields }} fields against the cited sources. The AI had {{ s.tally.correct_as_drafted }} of {{ s.tally.fields }} correct as drafted ({{ s.tally.percent_correct_as_drafted }}%).</p>
+{% endif %}
+<dl class="facts row">
+<div><dt>Correct as drafted</dt><dd>{{ s.tally.correct_as_drafted }}</dd></div><div><dt>Corrected</dt><dd>{{ s.tally.corrected }}</dd></div><div><dt>Added by reviewer</dt><dd>{{ s.tally.added_by_reviewer }}</dd></div><div><dt>Not reviewed yet</dt><dd>{{ s.tally.fields - s.tally.reviewed }}</dd></div>
+</dl>
+{% if s.tally.of_which_agreed_not_in_source %}<p class="note">“Correct as drafted” includes {{ s.tally.of_which_agreed_not_in_source }} where the AI said the documentation does not give an answer, and the reviewer agreed.</p>{% endif %}
+<p><a href="data/datasheet_{{ s.dataset }}.json" download>Download this datasheet (JSON, DCAT-US)</a> | <a href="profile-{{ s.dataset }}.html">See where the data are complete</a></p>
+<p class="note">Drafted by {{ model.model }}{% if s.reviewer and s.tally.reviewed %}. Reviewer: {{ s.reviewer }}{% endif %}. <a href="method.html">How this works</a></p>
+
+{% for group, fields in groups %}
+<h2>{{ group }}</h2>
+{% for f in fields %}
+<section class="field" id="{{ f.field }}">
+<h3>{{ f.label }}</h3>
+<p class="status {{ {"correct as drafted": "ok", "corrected": "fix", "added by reviewer": "add"}.get(f.status, "wait") }}">{{ {"correct as drafted": "Correct as drafted", "corrected": "Corrected by reviewer", "added by reviewer": "Added by reviewer"}.get(f.status, "Not reviewed yet: AI draft") }}</p>
+{% set value = f.verified_value if f.status else f.ai_draft %}
+<div class="value">{% if value == "not found in source" %}<p>The official documentation we used does not answer this{{ "" if f.status else ", according to the AI" }}.</p>{% else %}{{ value|rich }}{% endif %}</div>
+{% if f.reviewer_source %}<p class="note"><strong>Reviewer's source:</strong> {{ f.reviewer_source|rich_inline }}</p>{% endif %}
+{% if f.note %}<p class="note"><strong>Reviewer's note:</strong> {{ f.note }}</p>{% endif %}
+{% if f.status in ("corrected", "added by reviewer") %}
+<details><summary>See what the AI drafted</summary><div class="value">{{ f.ai_draft|rich }}</div>{% if f.ai_citations %}{{ citations(f) }}{% endif %}</details>
+{% elif f.ai_citations %}<details><summary>Sources ({{ f.ai_citations|length }})</summary>{{ citations(f) }}</details>{% endif %}
+</section>
+{% endfor %}{% endfor %}
+{% endblock %}

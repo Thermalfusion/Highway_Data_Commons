@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ d.title }}: fit-for-purpose profile{% endblock %}
+{% block description %}{{ d.lead }}{% endblock %}
+
+{% macro bars(rows, axis, series, ticks=none) %}
+<div class="plot" style="--step:{{ 20 if axis == 25 else 25 }}%">
+  <div class="ticks" aria-hidden="true">{% for t in ticks or ([0, 5, 10, 15, 20, 25] if axis == 25 else [0, 25, 50, 75, 100]) %}<span style="left:{{ 100 * t / axis }}%">{{ t }}%</span>{% endfor %}</div>
+  <ul>
+  {% for r in rows %}<li><span class="name">{{ r.label }}</span><span class="track">
+    {% for v in r["values"] %}<span class="bar s{{ loop.index }}{% if not series %} one{% endif %}"><i style="width:{{ "%.3f"|format(100 * v.pct / axis) }}%"></i><b>{% if series %}<span class="vh">{{ series[loop.index0] }}: </span>{% endif %}{{ v.text }}</b></span>
+    {% endfor %}</span></li>
+  {% endfor %}</ul>
+</div>
+{% endmacro %}
+
+{% block main %}
+<h1>{{ d.title }}: where the data are complete</h1>
+<p class="sub">{{ d.name }}. {{ d.records }}.</p>
+<p class="lead">{{ d.lead }}</p>
+<p><a href="datasheet-{{ d.dataset }}.html">Read the datasheet</a> | <a href="linkage.html">See the linkage map</a></p>
+
+<h2>What you can rely on</h2>
+<p>We sorted these fields by how often the value is not known. The cutoffs are ours, not an official standard: up to {{ d.cutoffs.ready }}% is ready to use, up to {{ d.cutoffs.care }}% needs care, and anything higher is too incomplete to rely on alone.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Field reliability table"><table>
+<thead><tr><th scope="col">Field</th><th scope="col" class="num">Not known</th><th scope="col">Our reading</th></tr></thead>
+<tbody>
+{% for f in d.fields|reverse %}<tr><th scope="row">{{ f.label }}</th><td class="num">{{ f.all.text }}</td>
+<td><strong>{{ {"ready": "Ready to use", "care": "Use with care", "gap": "Too incomplete to rely on alone"}[f.fit] }}</strong>{% if f.get("caution") %}. {{ f.caution }}{% endif %}</td></tr>
+{% endfor %}</tbody></table></div>
+
+<h2>The evidence</h2>
+{% for c in d.charts %}
+<figure id="{{ c.id }}"{% if c.id == "nation" %} class="context"{% endif %}>
+  <h3>{{ c.title }}</h3>
+  <p class="measure">{{ c.measure }}</p>
+  {% if c.series %}<p class="legend" aria-hidden="true">{% for s in c.series %}<span><i class="s{{ loop.index }}"></i>{{ s }}</span>{% endfor %}</p>{% endif %}
+  {% if c.get("panels") %}<div class="panels">{% for q in c.panels %}<div><h4>{{ q.label }}</h4>{{ bars(q.rows, c.axis, none, [0, c.axis]) }}</div>{% endfor %}</div>
+  {% else %}{{ bars(c.rows, c.axis, c.series) }}{% endif %}
+  <figcaption><p class="meaning"><strong>What it means:</strong> {{ c.meaning }}</p><p class="note">{{ c.note }}</p></figcaption>
+  <details><summary>Show the counts</summary><div class="scroll" tabindex="0" role="region" aria-label="Counts: {{ c.title }}"><table>
+  <thead><tr><th scope="col">{{ "Field" if c.series or c.get("panels") else "Group" }}</th>{% for s in c.series or ["Records"] %}<th scope="col" class="num">{{ s }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for q in c.get("panels") or [{"label": "", "rows": c.rows}] %}{% for r in q.rows %}<tr><th scope="row">{{ q.label ~ ": " if q.label else "" }}{{ r.label }}</th>{% for v in r["values"] %}<td class="num">{{ "{:,}".format(v.n) }} of {{ "{:,}".format(v.of) }}</td>{% endfor %}</tr>
+  {% endfor %}{% endfor %}</tbody></table></div></details>
+</figure>
+{% endfor %}
+
+<h2>How we counted</h2>
+<p>A value counts as not known only if it is blank or uses a code that the official guide defines as unknown, not reported or not evaluated. Records where a field does not apply are left out of that field's total. We chose fields that safety and asset studies commonly need; this is not every field in the file.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Counting rules table"><table>
+<thead><tr><th scope="col">Field</th><th scope="col">Name in the file</th><th scope="col">Records counted</th><th scope="col">Counted as not known</th><th scope="col">Source</th></tr></thead>
+<tbody>{% for f in d.fields %}<tr><th scope="row">{{ f.label }}</th><td>{{ f.code }}</td><td>{{ f.applies_to }}</td><td>{{ f.not_known_when }}</td><td>{{ f.source }}</td></tr>
+{% endfor %}</tbody></table></div>
+<p>These results describe one year of records for one State. They show where values are missing, not why. Every figure on this page is computed by <code>pipeline/profile.py</code> from the official files. <a href="data/profile_{{ d.dataset }}.json" download>Download the figures (JSON)</a>.</p>
+{% endblock %}

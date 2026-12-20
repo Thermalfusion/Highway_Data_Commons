@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Method{% endblock %}
+{% block description %}How the datasheets, profiles and linkage were made, and what their limits are.{% endblock %}
+{% block main %}
+<h1>How we did it</h1>
+<p class="lead">AI writes the first draft of the documentation. Code checks every quote. A person checks each answer against its source. Plain code, not AI, computes every number.</p>
+
+<h2>From documents to a verified datasheet</h2>
+{% if not done %}<p class="notice"><strong>Review in progress.</strong> A person has checked {{ total.reviewed }} of {{ total.fields }} fields so far. The steps below describe the full process. Each field on the datasheets shows whether it has been checked.</p>
+{% endif %}<ol class="flow">
+<li><strong>Collect</strong><span>Download the official data and guides. Record the size and fingerprint of each file.</span></li>
+<li><strong>Find</strong><span>For each of {{ per_sheet }} questions, search the guide for the passages most likely to answer it.</span></li>
+<li><strong>Draft</strong><span>The AI answers from those passages only, with exact quotes, or says “not found in source”.</span></li>
+<li><strong>Check quotes</strong><span>Code confirms that each quote appears in the passage it cites.</span></li>
+<li><strong>Verify</strong><span>A person reads the sources and accepts, corrects or completes each field.</span></li>
+<li><strong>Publish</strong><span>The site shows the verified text, its status and what the AI first wrote. Unchecked fields are marked as AI drafts.</span></li>
+</ol>
+
+<h2>The AI model</h2>
+<p>Both datasheets were drafted by <strong>{{ model.model }}</strong> ({{ model.parameters }} parameters, {{ model.quantization }}), running on our own computer with Ollama {{ model.ollama_version }}. We set it to give repeatable answers (temperature {{ model.temperature }}, fixed seed). A second small model, {{ embed }}, helped search the guides.</p>
+<p>Of {{ quotes.total }} quotes the AI gave, code found {{ quotes.ok }} in the cited passage. The rest are flagged on the datasheets. A quote that matches can still be misread, which is why each field also needs a person to check it.</p>
+<details><summary>Read the full prompt</summary><pre tabindex="0">{{ prompt }}</pre></details>
+
+<h2>How we measure accuracy</h2>
+<p>A field counts as correct only if the reviewer accepted the AI's text and citations without any change. Fields where the AI said the guide has no answer count as correct if the reviewer agreed, and we report those separately. The reviewer's final decision on each field sets the score, and a log keeps every change with its time. We report counts with every percentage{% if not done %}, and we will publish the accuracy figure only when all {{ total.fields }} fields are reviewed{% endif %}.</p>
+<p>We ran the drafting twice. The first run had two faults in our setup: the AI was shown too few of the short web records, and one question conflicted with its instructions. We fixed both and redrafted every field before any review began. We then left the drafts unchanged. We kept the first run for comparison.</p>
+
+<h2>Profiles and linkage</h2>
+<p>The <a href="profile-nbi.html">bridge</a> and <a href="profile-fars.html">crash</a> profiles count blanks and the codes that each official guide defines as unknown, not reported or not evaluated. The <a href="linkage.html">linkage map</a> ties each crash to the nearest bridge point within {{ link.rule_meters }} meters. AI is not used for either one.</p>
+
+<h2>Limits</h2>
+<ul>
+<li><strong>Small test.</strong> Two datasets and {{ total.fields }} fields, for one State. Results may differ for other guides, models or States.</li>
+<li><strong>One reviewer.</strong> One person does all the checking, and that person works for the company that built the tool. A second independent reviewer would make the accuracy figure stronger.</li>
+<li><strong>The guide is older than the data.</strong> The bridge guide dates from 1995. Some codes in the 2025 file were added later.</li>
+<li><strong>A copy of the bridge file.</strong> FHWA's download site did not respond from our network, so we used the copy published by the Bureau of Transportation Statistics. Its counts match FHWA's published 2025 counts for every State and territory.</li>
+<li><strong>No time savings claimed.</strong> We did not measure how long this work takes without AI.</li>
+</ul>
+
+<h2>Check our work</h2>
+{% if repo_public %}<p>The code, prompts, drafts, corrections log and results are in the <a href="{{ repo }}">GitHub repository</a>, with steps to reproduce them.{% else %}<p>You can download the results behind each page from that page. We plan to publish the code, prompts and corrections log on GitHub, with steps to reproduce the results.{% endif %}</p>
+{% endblock %}

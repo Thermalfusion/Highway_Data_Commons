@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Check the Source: A Reviewer's Field Guide</title>
+<meta name="author" content="KANEA LLC">
+<style>
+@page{size:letter;margin:.55in .75in .7in;@bottom-left{content:"Check the Source: A Reviewer's Field Guide";font:8.5pt system-ui,sans-serif;color:#46556a}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:8.5pt system-ui,sans-serif;color:#46556a}}
+*{box-sizing:border-box}
+body{margin:0;font:10.5pt/1.5 system-ui,sans-serif;color:#1b2430}
+header{border-bottom:3px solid #a3480a;padding-bottom:.12in;margin-bottom:.18in}
+h1{font-size:25pt;line-height:1.15;margin:0;color:#12305a}header p{margin:.05in 0 0;font-size:12.5pt;color:#46556a}
+h2{font-size:15pt;margin:.22in 0 .05in;color:#12305a;break-after:avoid}
+p{margin:.06in 0}ol,ul{margin:.06in 0;padding-left:.26in}li{margin:.045in 0}
+.page{break-before:page;margin-top:0}
+img{display:block;border:1px solid #c9d1dc;border-radius:4px}figure{margin:.1in 0;break-inside:avoid}figcaption{font-size:9.5pt;color:#46556a;margin-top:.05in}
+table{border-collapse:collapse;width:100%;margin:.1in 0}tr{break-inside:avoid}
+th,td{border:1px solid #c9d1dc;padding:.05in .09in;text-align:left;vertical-align:top}thead th{background:#12305a;color:#fff}tbody th{background:#f3f6fa}
+code{font:9.5pt ui-monospace,Menlo,monospace;background:#f3f6fa;padding:.01in .05in;border-radius:3px}
+.key{border-left:4px solid #a3480a;background:#f3f6fa;padding:.08in .14in;margin:.12in 0;break-inside:avoid}
+.side{display:grid;grid-template-columns:1fr 2.45in;gap:.25in;align-items:start}.side figure{margin:.08in 0}
+footer{margin-top:.18in;border-top:1px solid #c9d1dc;padding-top:.08in;font-size:9pt;color:#46556a}
+</style>
+</head>
+<body>
+<header><h1>Check the Source</h1><p>A Reviewer's Field Guide to the Highway Data Commons</p></header>
+<main>
+<p>An AI model has read the official documentation for each dataset and drafted a datasheet, one field at a time. Your job is to decide whether each field is right, by comparing it with the source it cites.</p>
+<p class="key"><strong>The one question to ask:</strong> would I publish this text, with these citations, exactly as it stands? If yes, accept it. If no, fix it.</p>
+<p>Your decisions produce the field accuracy figure on the public site, so a wrong draft that gets accepted makes that figure wrong too.</p>
+
+<h2>Your screen</h2>
+<figure><img src="screen.png" style="width:93%" alt="The review screen, with six numbered parts: the dataset menu at the top, the list of fields on the left, the AI draft, its citations and the decision buttons in the middle, and the source text with the quote highlighted on the right.">
+<figcaption>The numbers match the list below.</figcaption></figure>
+<ol>
+<li><strong>Dataset menu.</strong> Switch between bridges (NBI) and fatal crashes (FARS). Each has 23 fields.</li>
+<li><strong>Field list.</strong> Shows your progress. Choose any field to open it.</li>
+<li><strong>AI draft.</strong> The text you are checking. The question it answers is just above it.</li>
+<li><strong>Citations.</strong> The quotes the AI relied on. Choose one to see where it came from.</li>
+<li><strong>Source.</strong> The cited page or web record, with the quote highlighted. For PDF documents, a link opens the original page.</li>
+<li><strong>Decision buttons.</strong> To correct a field, scroll down to the boxes below the citations.</li>
+</ol>
+
+<h2 class="page">Review a field in four steps</h2>
+<ol>
+<li><strong>Read the question, then the draft.</strong> Does the draft answer that question?</li>
+<li><strong>Open every citation.</strong> Read the text around the highlight as well as the quote itself.</li>
+<li><strong>Compare.</strong> Check names, numbers, dates and web addresses one by one. Look for claims that no citation supports, and for important facts left out.</li>
+<li><strong>Decide.</strong> Use the table below. The tool saves your decision and opens the next field you have not reviewed.</li>
+</ol>
+
+<h2>Which button do I use?</h2>
+<table>
+<thead><tr><th scope="col">What you found</th><th scope="col">What to do</th><th scope="col">Recorded as</th></tr></thead>
+<tbody>
+<tr><th scope="row">The text and citations are right</th><td>Choose <strong>Correct as drafted</strong>.</td><td>Correct as drafted</td></tr>
+<tr><th scope="row">Any part of the text is wrong, unsupported or incomplete</th><td>Edit the text under <strong>Verified value</strong>, then choose <strong>Save my version</strong>. Enter your source if it differs from the citations.</td><td>Corrected</td></tr>
+<tr><th scope="row">The text is right but a citation is wrong</th><td>Leave the text alone, enter the right source, then choose <strong>Save my version</strong>.</td><td>Corrected</td></tr>
+<tr><th scope="row">The AI says “not found in source” and you agree</th><td>Choose <strong>Confirm: not in source</strong>.</td><td>Correct as drafted (also counted separately)</td></tr>
+<tr><th scope="row">The AI says “not found in source” but you know the answer</th><td>Enter the value and your source, then choose <strong>Save my version</strong>. The source is required.</td><td>Added by reviewer</td></tr>
+<tr><th scope="row">You are not sure yet</th><td>Choose <strong>Skip</strong> and come back later.</td><td>Not reviewed</td></tr>
+</tbody></table>
+
+<h2>A found quote is not a right answer</h2>
+<p>Before you see a draft, code checks that each quote appears where the AI said it does. That check cannot tell whether the draft read the quote correctly, or whether the quote is out of date. You can.</p>
+<p>When a quote fails the check, a warning appears under that citation:</p>
+<ul>
+<li><strong>Quote check: found in a different passage.</strong> The quote is real, but the page or section given is wrong or incomplete. Find the right place.</li>
+<li><strong>Quote check: not found.</strong> The words are not in the source as quoted. Read the cited page and check whether it supports the draft at all.</li>
+</ul>
+
+<section class="page side">
+<div>
+<h2 style="margin-top:0">When the AI found nothing</h2>
+<p>The AI is told to answer “not found in source” rather than guess. The screen then looks like the one shown here, with no citations.</p>
+<p>Before you confirm, check whether the answer is in the official documentation. If it is, add it.</p>
+<p>A useful source tells someone else exactly where to look. Give the document and page, or the full web address.</p>
+<h2>Marks in the field list</h2>
+<table>
+<thead><tr><th scope="col">Mark</th><th scope="col">Meaning</th></tr></thead>
+<tbody>
+<tr><th scope="row">○ circle</th><td>Not reviewed</td></tr>
+<tr><th scope="row">✓ check</th><td>Correct as drafted</td></tr>
+<tr><th scope="row">✎ pencil</th><td>Corrected</td></tr>
+<tr><th scope="row">+ plus</th><td>Added by reviewer</td></tr>
+</tbody></table>
+</div>
+<figure><img src="not_found.png" style="width:100%" alt="A field where the AI draft reads “not found in source”. Below it are a button to confirm, the words “Citations: none”, and empty boxes for the verified value, your source and an optional note."><figcaption>A field with no AI answer.</figcaption></figure>
+</section>
+
+<h2>Change your mind, stop and resume</h2>
+<ul>
+<li><strong>To undo a decision,</strong> open the field and choose <strong>Clear my decision</strong>, or save a new version over it.</li>
+<li><strong>To stop,</strong> close the page at any time. Each decision is saved as soon as you make it. Text you have typed but not saved is lost if you leave the field.</li>
+<li><strong>To resume,</strong> start the tool again. It opens at the first field you have not reviewed.</li>
+</ul>
+
+<h2>Keyboard shortcuts</h2>
+<table>
+<thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><th scope="row">A</th><td>Accepts the draft at once, with no second prompt</td></tr>
+<tr><th scope="row">← and →</th><td>Moves to the previous or next field</td></tr>
+<tr><th scope="row">⌘ or Ctrl + Enter</th><td>Saves your version</td></tr>
+</tbody></table>
+<p>A and the arrow keys do nothing while you are typing in a box.</p>
+
+<h2>When you finish</h2>
+<p>The counter at the top reads “23 of 23 reviewed” for each dataset. Then run <code>uv run python -m pipeline.accuracy</code> to count the results.</p>
+
+<h2 class="page">Start the tool</h2>
+<ol>
+<li>Open a terminal in the project folder.</li>
+<li>Run <code>uv run python -m verify.server</code></li>
+<li>Open <code>http://127.0.0.1:8765</code> in your browser.</li>
+<li>To stop the tool, press Ctrl+C in the terminal.</li>
+</ol>
+<p>The tool runs only on your computer. If you are not the default reviewer, David Prempeh, start it with your own name so that decisions are recorded correctly:</p>
+<p><code>REVIEWER="Your name, organization" uv run python -m verify.server</code></p>
+
+<h2>What gets saved</h2>
+<p>Both files are in the folder <code>datasheets/verified</code>, one pair for each dataset. They are part of the public project, so <strong>your name, edits and notes will be public</strong>. Do not enter personal or private information.</p>
+<ul>
+<li><strong>The verified datasheet</strong> (<code>nbi.json</code> or <code>fars.json</code>) holds the AI draft, your verified value, the status and the source for each field.</li>
+<li><strong>The log</strong> (<code>nbi_log.jsonl</code> or <code>fars_log.jsonl</code>) holds every decision with its time, including ones you later changed.</li>
+</ul>
+
+<h2>If something looks wrong</h2>
+<table>
+<thead><tr><th scope="col">What you see</th><th scope="col">What to do</th></tr></thead>
+<tbody>
+<tr><th scope="row">The source panel says “Loading…”</th><td>Wait. The first source for each dataset can take up to a minute.</td></tr>
+<tr><th scope="row">Nothing is highlighted</th><td>Open the original PDF from the link and find the passage there. For a web record, read the text shown.</td></tr>
+<tr><th scope="row">“The AI cited nothing for this field, so please enter your source”</th><td>Fill in <strong>Your source</strong>, then save again.</td></tr>
+<tr><th scope="row">“The text is the same as the draft”</th><td>Choose <strong>Correct as drafted</strong>, or enter the right source if the citation is wrong.</td></tr>
+<tr><th scope="row">“…draft changed after its review started”</th><td>Stop. Do not edit the draft files. Restore the original draft before you go on.</td></tr>
+<tr><th scope="row">The page does not load, or a decision does not save</th><td>Check that the tool is still running in the terminal. Start it again if needed.</td></tr>
+</tbody></table>
+
+</main>
+<footer>Prototype built by KANEA LLC, December 2026. Public data only. Not an official FHWA or NHTSA product.</footer>
+</body>
+</html>

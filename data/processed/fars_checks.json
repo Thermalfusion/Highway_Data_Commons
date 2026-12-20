@@ -1,0 +1,20 @@
+{
+  "source": "FARS2023NationalCSV.zip",
+  "crashes": 1486,
+  "vehicles": 2270,
+  "persons": 3561,
+  "fatalities_from_crash_file": 1610,
+  "fatalities_from_person_file": 1610,
+  "fatalities_agree": true,
+  "duplicate_crash_ids": 0,
+  "all_vehicles_match_a_crash": true,
+  "all_persons_match_a_crash": true,
+  "crashes_with_usable_location": 1485,
+  "crashes_without_usable_location": [
+    "130056"
+  ],
+  "crashes_by_area": {
+    "Urban": 977,
+    "Rural": 509
+  }
+}

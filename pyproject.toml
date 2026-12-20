@@ -1,0 +1,24 @@
+[project]
+name = "highway-data-commons"
+version = "0.1.0"
+description = "Prototype: AI-drafted, human-verified documentation for public highway datasets (Georgia)"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "pandas",
+    "pypdf",
+    "jsonschema",
+    "requests",
+    "python-dotenv",
+    "jinja2",
+    "anthropic",
+    "pyshp>=3.2.0",
+    "shapely>=2.2.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 110
