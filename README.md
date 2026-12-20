@@ -15,7 +15,7 @@ This prototype tests three methods for making public highway datasets research-r
 ## Results
 
 <!-- results: written by pipeline/build_site.py -->
-- **AI documentation:** Human review in progress: 7 of 46 fields reviewed.
+- **AI documentation:** 37 of 46 fields correct as drafted, 80%.
 - **Linkage:** 113 of 1,485 mapped fatal crashes (7.6%) are within 100 meters of a highway bridge point.
 - 64.2% of Georgia bridges over water, not counting culverts, have no scour evaluation (erosion at the foundations) on record.
 - Travel speed is not known for 94.4% of vehicles in Georgia's fatal crashes, against 60.2% in the rest of the country.

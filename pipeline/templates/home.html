@@ -6,7 +6,7 @@
 <p class="lead">Federal agencies publish rich data on roads, bridges and crashes. Before researchers can use them, they must learn what each field means, where values are missing, and how one dataset fits with another. This prototype tests three ways to do that work once and share it, using Georgia's bridge and fatal crash records.</p>
 
 <dl class="stats">
-<div><dt>Datasets documented</dt><dd>{{ sheets|length }}</dd><dd class="sub">{{ total.fields }} fields drafted by AI{{ " and checked by a person" if done else "" }}</dd></div>
+<div><dt>Datasets documented</dt><dd>{{ sheets|length }}</dd><dd class="sub">{{ total.fields }} fields drafted by AI{{ " and reviewed by a person" if done else "" }}</dd></div>
 {% if done %}<div><dt>AI drafts correct as written</dt><dd>{{ total.percent_correct_as_drafted }}%</dd><dd class="sub">{{ total.correct_as_drafted }} of {{ total.fields }} fields, judged by a human reviewer</dd></div>
 {% else %}<div><dt>Human review</dt><dd>{{ total.reviewed }} of {{ total.fields }}</dd><dd class="sub">fields reviewed so far. We will publish the accuracy figure when all are done.</dd></div>{% endif %}
 <div><dt>Crashes linked to a bridge</dt><dd>{{ link.linked }}</dd><dd class="sub">of {{ "{:,}".format(link.crashes_mapped) }} mapped fatal crashes, within {{ link.rule_meters }} meters</dd></div>

@@ -8,7 +8,7 @@
 {% if s.tally.reviewed < s.tally.fields %}
 <p class="notice"><strong>Review in progress.</strong> {{ s.tally.reviewed }} of {{ s.tally.fields }} fields have been checked by a person. Fields marked “Not reviewed yet” show raw AI text, which may be wrong.</p>
 {% else %}
-<p class="lead">A person checked all {{ s.tally.fields }} fields against the cited sources. The AI had {{ s.tally.correct_as_drafted }} of {{ s.tally.fields }} correct as drafted ({{ s.tally.percent_correct_as_drafted }}%).</p>
+<p class="lead">A person reviewed all {{ s.tally.fields }} fields. The AI had {{ s.tally.correct_as_drafted }} of {{ s.tally.fields }} correct as drafted ({{ s.tally.percent_correct_as_drafted }}%).</p>
 {% endif %}
 <dl class="facts row">
 <div><dt>Correct as drafted</dt><dd>{{ s.tally.correct_as_drafted }}</dd></div><div><dt>Corrected</dt><dd>{{ s.tally.corrected }}</dd></div><div><dt>Added by reviewer</dt><dd>{{ s.tally.added_by_reviewer }}</dd></div><div><dt>Not reviewed yet</dt><dd>{{ s.tally.fields - s.tally.reviewed }}</dd></div>

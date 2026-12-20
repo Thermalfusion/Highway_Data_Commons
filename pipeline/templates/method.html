@@ -23,6 +23,8 @@
 
 <h2>How we measure accuracy</h2>
 <p>A field counts as correct only if the reviewer accepted the AI's text and citations without any change. Fields where the AI said the guide has no answer count as correct if the reviewer agreed, and we report those separately. The reviewer's final decision on each field sets the score, and a log keeps every change with its time. We report counts with every percentage{% if not done %}, and we will publish the accuracy figure only when all {{ total.fields }} fields are reviewed{% endif %}.</p>
+{% if done and first.revisited %}<p>After the first full pass, {{ first.correct_as_drafted }} of {{ total.fields }} fields were marked correct as drafted. A second check, done with AI help, then compared doubtful answers with the sources. The reviewer revisited {{ first.revisited }} fields and made the final decision on each one. The score is now {{ total.correct_as_drafted }} of {{ total.fields }}.</p>
+{% endif %}
 <p>We ran the drafting twice. The first run had two faults in our setup: the AI was shown too few of the short web records, and one question conflicted with its instructions. We fixed both and redrafted every field before any review began. We then left the drafts unchanged. We kept the first run for comparison.</p>
 
 <h2>Profiles and linkage</h2>

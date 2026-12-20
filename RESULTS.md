@@ -10,7 +10,8 @@ Prototype built by KANEA LLC, December 2026. Public data only. Not an official F
 |---|---|---|---|
 | Datasets documented | 2 | `pipeline/draft.py` | `datasheets/drafts/` |
 | Datasheet fields drafted by AI | 46 | `pipeline/draft.py` | `datasheets/drafts/` |
-| Fields reviewed by a person so far | 7 of 46 | `pipeline/accuracy.py` | `datasheets/verified/` |
+| Fields reviewed by a person so far | 46 of 46 | `pipeline/accuracy.py` | `datasheets/verified/` |
+| Fields correct as drafted | 37 of 46 (80%) | `pipeline/accuracy.py` | `datasheets/verified/` |
 | AI quotes found in the passage they cite | 180 of 186 | `pipeline/draft.py` | `datasheets/drafts/` |
 | Georgia records profiled | 15,090 bridges: 10,115 rural and 4,975 urban; 1,486 fatal crashes: 509 rural and 977 urban | `pipeline/profile.py` | `data/processed/profile_*.json` |
 | Fatal crashes linked to a bridge | 113 of 1,485 (7.6%), within 100 meters | `pipeline/link.py` | `data/processed/linkage.json` |
@@ -25,7 +26,6 @@ Prototype built by KANEA LLC, December 2026. Public data only. Not an official F
 
 ## Use with care
 
-- The review is not finished, so there is no accuracy figure yet. Use "7 of 46 fields reviewed so far", with the date.
 - The quote check shows that a quote exists in the source. It does not show that the answer is right.
 - "Near a bridge" does not mean the bridge played a part in the crash.
 - We did not measure time saved and make no claim about it.

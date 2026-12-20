@@ -11,7 +11,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from markupsafe import Markup, escape
 
 from pipeline import dcat
-from pipeline.accuracy import tally
+from pipeline.accuracy import first_pass, tally
 from verify.server import load
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -191,6 +191,7 @@ def main() -> None:
         per_sheet=len(drafts[0]["fields"]),
         total=total,
         done=done,
+        first=first_pass(),
         link=link,
         quotes=quotes,
     )

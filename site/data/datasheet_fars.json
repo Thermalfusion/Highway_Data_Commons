@@ -56,15 +56,15 @@
   ],
   "datasheet": {
     "notice": "Prototype built by KANEA LLC, December 2026. Public data only. Not an official FHWA or NHTSA product.",
-    "review_complete": false,
+    "review_complete": true,
     "tally": {
       "fields": 23,
-      "reviewed": 2,
-      "correct_as_drafted": 2,
+      "reviewed": 23,
+      "correct_as_drafted": 17,
       "of_which_agreed_not_in_source": 0,
-      "corrected": 0,
-      "added_by_reviewer": 0,
-      "percent_correct_as_drafted": 100
+      "corrected": 4,
+      "added_by_reviewer": 2,
+      "percent_correct_as_drafted": 74
     },
     "drafted_by": {
       "backend": "ollama",
@@ -82,13 +82,13 @@
         "field": "title",
         "label": "Title",
         "question": "What is the official title of the dataset?",
-        "status": null,
-        "verified_value": null,
+        "status": "added by reviewer",
+        "verified_value": "Fatality Analysis Reporting System ( FARS )",
         "ai_draft": "not found in source",
         "ai_citations": [],
-        "reviewer_source": null,
+        "reviewer_source": "FARS Manual",
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:52:53+00:00"
       },
       {
         "field": "description",
@@ -152,8 +152,8 @@
         "field": "publisher",
         "label": "Publisher",
         "question": "Which agency publishes the dataset? Name the parent department or distributor if stated.",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "The dataset is published by the National Center for Statistics and Analysis (NCSA), which is a component of the National Highway Traffic Safety Administration (NHTSA). The publication is distributed by the U.S. Department of Transportation.",
         "ai_draft": "The dataset is published by the National Center for Statistics and Analysis (NCSA), which is a component of the National Highway Traffic Safety Administration (NHTSA). The publication is distributed by the U.S. Department of Transportation.",
         "ai_citations": [
           {
@@ -186,14 +186,14 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:30:56+00:00"
       },
       {
         "field": "contact",
         "label": "Contact",
         "question": "Who should users contact with questions about the data? Give name, email and phone if stated.",
-        "status": null,
-        "verified_value": null,
+        "status": "corrected",
+        "verified_value": "Users can contact the NHTSA-Data Team by phone at 202-366-2622.",
         "ai_draft": "Users can contact the NHTSA-Data Team via email at no-reply@data.transportation.gov or by phone at 202-366-2622.",
         "ai_citations": [
           {
@@ -215,28 +215,28 @@
             "quote_check": "found in cited passage"
           }
         ],
-        "reviewer_source": null,
+        "reviewer_source": "U.S. DOT data catalog",
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T14:18:56+00:00"
       },
       {
         "field": "access_url",
         "label": "Access URL",
         "question": "What web address leads to the dataset's page or access point?",
-        "status": null,
-        "verified_value": null,
+        "status": "added by reviewer",
+        "verified_value": "https://data.transportation.gov/d/mzrg-xkip",
         "ai_draft": "not found in source",
         "ai_citations": [],
-        "reviewer_source": null,
+        "reviewer_source": "https://data.transportation.gov/d/mzrg-xkip",
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T14:19:10+00:00"
       },
       {
         "field": "download_url",
         "label": "Download URL",
         "question": "What web address is given for downloading the data files?",
-        "status": null,
-        "verified_value": null,
+        "status": "corrected",
+        "verified_value": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2023/National/FARS2023NationalCSV.zip",
         "ai_draft": "The raw data can be downloaded via FTP at ftp://ftp.nhtsa.dot.gov/FARS.",
         "ai_citations": [
           {
@@ -249,16 +249,16 @@
             "quote_check": "found in cited passage"
           }
         ],
-        "reviewer_source": null,
+        "reviewer_source": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2023/National/FARS2023NationalCSV.zip",
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:53:52+00:00"
       },
       {
         "field": "format",
         "label": "Format",
         "question": "In what file formats is the data distributed?",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "The data is available in comma-separated values (CSV) files and Statistical Analysis System (SAS) data files.",
         "ai_draft": "The data is available in comma-separated values (CSV) files and Statistical Analysis System (SAS) data files.",
         "ai_citations": [
           {
@@ -273,14 +273,14 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:33:35+00:00"
       },
       {
         "field": "license",
         "label": "License and access rights",
         "question": "What license, copyright status, access rights or use restrictions apply?",
-        "status": null,
-        "verified_value": null,
+        "status": "corrected",
+        "verified_value": "Public. No License",
         "ai_draft": "The dataset is available to the public and its data files fully comply with the Privacy Act because they do not contain personal identifying information like names, addresses, or social security numbers.",
         "ai_citations": [
           {
@@ -311,9 +311,9 @@
             "quote_check": "found in cited passage"
           }
         ],
-        "reviewer_source": null,
+        "reviewer_source": "U.S. DOT data catalog",
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T14:17:36+00:00"
       },
       {
         "field": "temporal_coverage",
@@ -350,8 +350,8 @@
         "field": "spatial_coverage",
         "label": "Spatial coverage",
         "question": "What geographic area does the full national dataset cover? (We use only the Georgia part, but describe the full dataset here.)",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "The full FARS dataset provides a census of fatal traffic crashes across the 50 States, the District of Columbia, and Puerto Rico.",
         "ai_draft": "The full FARS dataset provides a census of fatal traffic crashes across the 50 States, the District of Columbia, and Puerto Rico.",
         "ai_citations": [
           {
@@ -366,14 +366,14 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:33:46+00:00"
       },
       {
         "field": "update_frequency",
         "label": "Update frequency",
         "question": "How often is the data updated or released, and on what schedule?",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "FARS releases two versions of annual data files for any given crash year. The first version, the Annual Report File (ARF), is released following the crash year. Approximately one year later, the ARF is replaced by a final file that includes updates or additional cases.",
         "ai_draft": "FARS releases two versions of annual data files for any given crash year. The first version, the Annual Report File (ARF), is released following the crash year. Approximately one year later, the ARF is replaced by a final file that includes updates or additional cases.",
         "ai_citations": [
           {
@@ -397,14 +397,14 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:33:53+00:00"
       },
       {
         "field": "record_unit",
         "label": "Record unit",
         "question": "What does one row (record) represent? If there are several files, say what one row is in the main ones.",
-        "status": null,
-        "verified_value": null,
+        "status": "corrected",
+        "verified_value": "It depends on the file. Accident has one record per crash, Vehicle has one per motor vehicle in transport, and Person has one per person involved. Other files hold more detail, such as one record per event.",
         "ai_draft": "The representation of a single record depends on the specific data file being used: \n\n* Cevent: one record per event.\n* Vevent and Vsoe: one record for each event for each motor vehicle in-transport.\n* Weather: one record per condition.\n* Crashrf: each factor is a separate record.\n* Vehiclesf and Pvehiclesf: one record per factor.\n* Driverrf: one record per factor.\n* Damage: one record per damaged area.\n* Distract: each distraction is a separate record.\n* Drimpair: one record per impairment.\n* Factor: each factor is a separate record.\n* Maneuver: each maneuver is a separate record.\n* Violatn: each violation is a separate record.\n* Vision: each visual obstruction is a separate record.\n* Personrf: each person-related factor is a separate record.\n* Drugs: one record per specimen tested and its drug result.\n* Race: each race of the fatal person is a separate record.\n* Nmcrash: one record per action.\n* Nmprior: each non-motorist action is a separate record.\n* Nmimpair: each non-motorist impairment is a separate record.\n* Drimpair: each driver impairment is a separate record.\n* Factor: each vehicle factor is a separate record.",
         "ai_citations": [
           {
@@ -606,16 +606,16 @@
             "quote_check": "found in cited passage"
           }
         ],
-        "reviewer_source": null,
+        "reviewer_source": "FARS Analytical User's Manual, 1975-2024, DOT HS 813 794 (2026)",
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T14:22:56+00:00"
       },
       {
         "field": "key_fields",
         "label": "Key fields and their meaning",
         "question": "Which fields identify a record, and which others are most important for analysis? List 5 to 8 fields with their names or item numbers and what each one means.",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "The unique identifier for each crash is the consecutive number, known as ST_CASE, which combines the state code and an assigned number. Other important data elements for analysis include: \n- C19: The first harmful event\n- C22: The type of intersection\n- C25: Light conditions\n- C26: Atmospheric conditions\n- C101: The number of fatalities\n- V9: The vehicle identification number (VIN)\n- V10: The vehicle model year",
         "ai_draft": "The unique identifier for each crash is the consecutive number, known as ST_CASE, which combines the state code and an assigned number. Other important data elements for analysis include: \n- C19: The first harmful event\n- C22: The type of intersection\n- C25: Light conditions\n- C26: Atmospheric conditions\n- C101: The number of fatalities\n- V9: The vehicle identification number (VIN)\n- V10: The vehicle model year",
         "ai_citations": [
           {
@@ -711,14 +711,14 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:34:35+00:00"
       },
       {
         "field": "location_method",
         "label": "Location referencing method",
         "question": "How are locations recorded? Cover coordinates, their format, and any route or milepoint reference.",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "Crash locations are recorded using global position coordinates (latitude and longitude) and milepoint data. For the 2018-later period, latitude and longitude are recorded as actual decimal degrees. Milepoints are recorded as five-digit numeric codes representing the distance to the nearest tenth of a mile. Additionally, locations can be identified via a trafficway identifier, which includes route signing designations such as Interstate (prefixed with \"I-\"), U.S. Highway (\"US-\"), or State Highway (\"SR-\").",
         "ai_draft": "Crash locations are recorded using global position coordinates (latitude and longitude) and milepoint data. For the 2018-later period, latitude and longitude are recorded as actual decimal degrees. Milepoints are recorded as five-digit numeric codes representing the distance to the nearest tenth of a mile. Additionally, locations can be identified via a trafficway identifier, which includes route signing designations such as Interstate (prefixed with \"I-\"), U.S. Highway (\"US-\"), or State Highway (\"SR-\").",
         "ai_citations": [
           {
@@ -778,14 +778,14 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:34:46+00:00"
       },
       {
         "field": "collection_method",
         "label": "Collection method",
         "question": "How is the data collected, and from what original sources?",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "Data is gathered by trained state employees known as FARS analysts, who translate information from various documents into an electronic data file. These analysts use a coding manual and receive annual training to ensure uniform practices. The original sources used to obtain this data include:\n* Police crash reports\n* Death certificates\n* State vehicle registration files\n* Coroner or medical examiner reports\n* State driver licensing files\n* State highway department data\n* Emergency medical service reports\n* Vital statistics and other state records",
         "ai_draft": "Data is gathered by trained state employees known as FARS analysts, who translate information from various documents into an electronic data file. These analysts use a coding manual and receive annual training to ensure uniform practices. The original sources used to obtain this data include:\n* Police crash reports\n* Death certificates\n* State vehicle registration files\n* Coroner or medical examiner reports\n* State driver licensing files\n* State highway department data\n* Emergency medical service reports\n* Vital statistics and other state records",
         "ai_citations": [
           {
@@ -827,14 +827,14 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:34:52+00:00"
       },
       {
         "field": "collector",
         "label": "Who collects it",
         "question": "Who collects and submits the data?",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "The National Center for Statistics and Analysis (NCSA), which is a part of the National Highway Traffic Safety Administration (NHTSA), directs FARS. Each state has a cooperative agreement with NHTSA to provide information on qualifying fatal crashes. Within these states, trained employees known as FARS analysts are responsible for the gathering, translation, and transmission of state data to the NCSA in a standard format.",
         "ai_draft": "The National Center for Statistics and Analysis (NCSA), which is a part of the National Highway Traffic Safety Administration (NHTSA), directs FARS. Each state has a cooperative agreement with NHTSA to provide information on qualifying fatal crashes. Within these states, trained employees known as FARS analysts are responsible for the gathering, translation, and transmission of state data to the NCSA in a standard format.",
         "ai_citations": [
           {
@@ -867,14 +867,14 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:34:57+00:00"
       },
       {
         "field": "limitations",
         "label": "Known limitations and biases",
         "question": "What limitations, gaps, changes over time or cautions does the documentation state?",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "The documentation notes several limitations, gaps, and changes regarding the FARS data:\n\n* **Bus Occupant Data**: Person-level records are only created for drivers and injured occupants in a bus; uninjured bus occupants are not included in elements like the number of persons in motor vehicles in-transport or not in motor vehicles in-transport. This occurs because some jurisdictions do not provide occupant-level information for uninjured bus occupants due to the high number of people involved in such crashes.\n* **Automated Driving Systems (ADS)**: While ADS data elements were added in 2019, collecting this data from police crash reports proved difficult in 2020.\n* **Data Element Changes**: Specific data elements may be modified annually to meet changing user needs, highway safety emphasis, or vehicle characteristics. For example, the ACC_TYPE Crash Type detail was restored to the Vehicle file in the 2023 version.\n* **Inclusion Criteria**: To be included in the dataset, a crash must involve a motor vehicle on a public traffic-way and result in a death within 30 days of the incident.",
         "ai_draft": "The documentation notes several limitations, gaps, and changes regarding the FARS data:\n\n* **Bus Occupant Data**: Person-level records are only created for drivers and injured occupants in a bus; uninjured bus occupants are not included in elements like the number of persons in motor vehicles in-transport or not in motor vehicles in-transport. This occurs because some jurisdictions do not provide occupant-level information for uninjured bus occupants due to the high number of people involved in such crashes.\n* **Automated Driving Systems (ADS)**: While ADS data elements were added in 2019, collecting this data from police crash reports proved difficult in 2020.\n* **Data Element Changes**: Specific data elements may be modified annually to meet changing user needs, highway safety emphasis, or vehicle characteristics. For example, the ACC_TYPE Crash Type detail was restored to the Vehicle file in the 2023 version.\n* **Inclusion Criteria**: To be included in the dataset, a crash must involve a motor vehicle on a public traffic-way and result in a death within 30 days of the incident.",
         "ai_citations": [
           {
@@ -925,14 +925,14 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:35:20+00:00"
       },
       {
         "field": "quality_checks",
         "label": "Quality checks applied",
         "question": "What quality control or validation is applied to the data?",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "Data quality is maintained through several methods. When analysts enter data into electronic files, the system automatically checks for consistency and acceptable range values. Additionally, several programs are used to monitor and improve the accuracy and completeness of the data. After the creation of the data file, specific quality checks are performed before the electronic data is released to the public. To support these processes, NHTSA provides coding manuals, annual training classes for coders, and system-wide meetings to ensure uniform coding practices.",
         "ai_draft": "Data quality is maintained through several methods. When analysts enter data into electronic files, the system automatically checks for consistency and acceptable range values. Additionally, several programs are used to monitor and improve the accuracy and completeness of the data. After the creation of the data file, specific quality checks are performed before the electronic data is released to the public. To support these processes, NHTSA provides coding manuals, annual training classes for coders, and system-wide meetings to ensure uniform coding practices.",
         "ai_citations": [
           {
@@ -974,14 +974,14 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:35:29+00:00"
       },
       {
         "field": "privacy",
         "label": "Privacy protections",
         "question": "What privacy protections apply, and does the data contain personal information?",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "The FARS dataset does not contain personal identifying information, such as social security numbers, addresses, or names. Because of this, the data files made available to the public are in full compliance with the Privacy Act.",
         "ai_draft": "The FARS dataset does not contain personal identifying information, such as social security numbers, addresses, or names. Because of this, the data files made available to the public are in full compliance with the Privacy Act.",
         "ai_citations": [
           {
@@ -996,14 +996,14 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:35:44+00:00"
       },
       {
         "field": "recommended_uses",
         "label": "Recommended uses",
         "question": "What uses does the documentation say the data is meant for?",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "The data is intended for several purposes, including:\n\n* Analyzing traffic safety crashes to identify problems and evaluating countermeasures to reduce property damage and injuries from motor vehicle crashes.\n* Identifying highway safety problem areas.\n* Providing a foundation for consumer information initiatives and regulatory initiatives.\n* Serving as a basis for cost and benefit analyses regarding highway safety initiatives.\n* Supporting the development, implementation, and assessment of highway safety programs.\n* Research and development related to crash avoidance and countermeasures (specifically for Automated Driving Systems data).\n* Responding to requests from various groups, such as the media, the public, research organizations, industry, Federal agencies, Congress, State and local governments, and the international and national highway safety communities.",
         "ai_draft": "The data is intended for several purposes, including:\n\n* Analyzing traffic safety crashes to identify problems and evaluating countermeasures to reduce property damage and injuries from motor vehicle crashes.\n* Identifying highway safety problem areas.\n* Providing a foundation for consumer information initiatives and regulatory initiatives.\n* Serving as a basis for cost and benefit analyses regarding highway safety initiatives.\n* Supporting the development, implementation, and assessment of highway safety programs.\n* Research and development related to crash avoidance and countermeasures (specifically for Automated Driving Systems data).\n* Responding to requests from various groups, such as the media, the public, research organizations, industry, Federal agencies, Congress, State and local governments, and the international and national highway safety communities.",
         "ai_citations": [
           {
@@ -1063,14 +1063,14 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:35:49+00:00"
       },
       {
         "field": "uses_to_avoid",
         "label": "Uses to avoid",
         "question": "What uses or interpretations does the documentation warn against or say the data is not suited for?",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "The documentation provides several warnings regarding data interpretation and use:\n\n* Automated Driving Systems (ADS) data elements were removed from FARS files starting in 2019 because inconsistencies in collection and identification could lead to misleading or varying results.\n* The data elements for the number of persons in motor vehicles in-transport and the number of persons not in motor vehicles in-transport should not be used to include uninjured bus occupants, as these are derived from person-level records that only include drivers and injured occupants.\n* When analyzing restraint use or helmet use, analysts must include the appropriate vehicle body types in their selection criteria to ensure accuracy.",
         "ai_draft": "The documentation provides several warnings regarding data interpretation and use:\n\n* Automated Driving Systems (ADS) data elements were removed from FARS files starting in 2019 because inconsistencies in collection and identification could lead to misleading or varying results.\n* The data elements for the number of persons in motor vehicles in-transport and the number of persons not in motor vehicles in-transport should not be used to include uninjured bus occupants, as these are derived from person-level records that only include drivers and injured occupants.\n* When analyzing restraint use or helmet use, analysts must include the appropriate vehicle body types in their selection criteria to ensure accuracy.",
         "ai_citations": [
           {
@@ -1112,14 +1112,14 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:35:54+00:00"
       },
       {
         "field": "related_datasets",
         "label": "Related datasets",
         "question": "What related datasets, companion files or systems are mentioned, and how do they relate?",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "Several related datasets, files, and systems are mentioned in connection with FARS:\n\n*   **Annual Report File (ARF):** This is the first version of the annual data files released following a crash year, which is later replaced by the final file containing updates or additional cases.\n*   **Auxiliary Data Files:** Created since 1982, these files include Accident (acc_aux), Vehicle (veh_aux), and Person (per_aux) level files that contain elements derived from FARS datasets to simplify the extraction of specific data classifications.\n*   **vPIC Decode and vPIC Trailer Decode Files:** These files are generated using NHTSA's vPIC tool and provide decode results for cleanly decoded VINs.\n*   **Pedestrian and Bicycle Crash Analysis Tool (PBCAT):** Parts of this stand-alone crash typing application were adopted into FARS to help describe pre-crash actions for certain non-motorist-related crashes.\n*   **National Automotive Sampling System (NASS) General Estimates System (GES):** This is a records-based data collection system that, like FARS, adopted parts of the PBCAT application.\n*   **Motor Vehicle Crash Data Systems Data-Book Application:** Starting with 2016 data, univariates for each derived data element can be obtained from this application.\n*   **External Data Sources:** FARS elements may depend on records from outside sources such as medical examiner reports, toxicology results, or driver licensing files.",
         "ai_draft": "Several related datasets, files, and systems are mentioned in connection with FARS:\n\n*   **Annual Report File (ARF):** This is the first version of the annual data files released following a crash year, which is later replaced by the final file containing updates or additional cases.\n*   **Auxiliary Data Files:** Created since 1982, these files include Accident (acc_aux), Vehicle (veh_aux), and Person (per_aux) level files that contain elements derived from FARS datasets to simplify the extraction of specific data classifications.\n*   **vPIC Decode and vPIC Trailer Decode Files:** These files are generated using NHTSA's vPIC tool and provide decode results for cleanly decoded VINs.\n*   **Pedestrian and Bicycle Crash Analysis Tool (PBCAT):** Parts of this stand-alone crash typing application were adopted into FARS to help describe pre-crash actions for certain non-motorist-related crashes.\n*   **National Automotive Sampling System (NASS) General Estimates System (GES):** This is a records-based data collection system that, like FARS, adopted parts of the PBCAT application.\n*   **Motor Vehicle Crash Data Systems Data-Book Application:** Starting with 2016 data, univariates for each derived data element can be obtained from this application.\n*   **External Data Sources:** FARS elements may depend on records from outside sources such as medical examiner reports, toxicology results, or driver licensing files.",
         "ai_citations": [
           {
@@ -1197,14 +1197,14 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:36:03+00:00"
       },
       {
         "field": "citation",
         "label": "Citation",
         "question": "How should the dataset or its documentation be cited or credited?",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "When using the data, users should refer to the Fatality Analysis Reporting System Analytical User's Manual, 1975-2024. The suggested APA format for citing this manual is: National Center for Statistics and Analysis. (2026, April). Fatality Analysis Reporting System analytical user’s manual, 1975-2024 (Report No. DOT HS 813 794). National Highway Traffic Safety Administration. https://doi.org/10.21949/dz60-ft73",
         "ai_draft": "When using the data, users should refer to the Fatality Analysis Reporting System Analytical User's Manual, 1975-2024. The suggested APA format for citing this manual is: National Center for Statistics and Analysis. (2026, April). Fatality Analysis Reporting System analytical user’s manual, 1975-2024 (Report No. DOT HS 813 794). National Highway Traffic Safety Administration. https://doi.org/10.21949/dz60-ft73",
         "ai_citations": [
           {
@@ -1228,7 +1228,7 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:36:07+00:00"
       }
     ]
   }

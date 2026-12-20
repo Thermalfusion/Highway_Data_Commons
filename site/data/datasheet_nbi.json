@@ -56,15 +56,15 @@
   ],
   "datasheet": {
     "notice": "Prototype built by KANEA LLC, December 2026. Public data only. Not an official FHWA or NHTSA product.",
-    "review_complete": false,
+    "review_complete": true,
     "tally": {
       "fields": 23,
-      "reviewed": 5,
-      "correct_as_drafted": 4,
+      "reviewed": 23,
+      "correct_as_drafted": 20,
       "of_which_agreed_not_in_source": 0,
-      "corrected": 1,
-      "added_by_reviewer": 0,
-      "percent_correct_as_drafted": 80
+      "corrected": 2,
+      "added_by_reviewer": 1,
+      "percent_correct_as_drafted": 87
     },
     "drafted_by": {
       "backend": "ollama",
@@ -98,14 +98,14 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": "2026-12-20T00:04:14+00:00"
+        "verified_at": "2026-12-20T12:12:24+00:00"
       },
       {
         "field": "description",
         "label": "Description",
         "question": "What does the dataset contain and why does it exist?",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "The dataset provides information regarding the location, classification, description, and general condition of bridges. It is used to fulfill legislative reporting requirements and to supply bridge owners, the general public, and the Federal Highway Administration with data on the quantity and condition of the nation's bridges.",
         "ai_draft": "The dataset provides information regarding the location, classification, description, and general condition of bridges. It is used to fulfill legislative reporting requirements and to supply bridge owners, the general public, and the Federal Highway Administration with data on the quantity and condition of the nation's bridges.",
         "ai_citations": [
           {
@@ -129,14 +129,14 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:12:56+00:00"
       },
       {
         "field": "publisher",
         "label": "Publisher",
         "question": "Which agency publishes the dataset? Name the parent department or distributor if stated.",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "The Federal Highway Administration (FHWA) publishes the dataset, and the Bureau of Transportation Statistics (BTS) serves as the distributor. The dataset is part of the U.S. Department of Transportation (USDOT) National Transportation Atlas Database (NTAD).",
         "ai_draft": "The Federal Highway Administration (FHWA) publishes the dataset, and the Bureau of Transportation Statistics (BTS) serves as the distributor. The dataset is part of the U.S. Department of Transportation (USDOT) National Transportation Atlas Database (NTAD).",
         "ai_citations": [
           {
@@ -160,14 +160,14 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:42:46+00:00"
       },
       {
         "field": "contact",
         "label": "Contact",
         "question": "Who should users contact with questions about the data? Give name, email and phone if stated.",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "Users with questions regarding regulations for the National Bridge Inventory or the Coding Guide should contact the National Bridge and Tunnel Inventory team at NBTIS_Support@dot.gov. For inquiries about the dataset's geospatial component, the NTAD team can be reached at NTAD@dot.gov. Additionally, the National Bridge and Tunnel Inventory Team at the Federal Highway Administration (FHWA) can be contacted via email at NBTIS_Support@dot.gov or by phone at 202-366-5658.",
         "ai_draft": "Users with questions regarding regulations for the National Bridge Inventory or the Coding Guide should contact the National Bridge and Tunnel Inventory team at NBTIS_Support@dot.gov. For inquiries about the dataset's geospatial component, the NTAD team can be reached at NTAD@dot.gov. Additionally, the National Bridge and Tunnel Inventory Team at the Federal Highway Administration (FHWA) can be contacted via email at NBTIS_Support@dot.gov or by phone at 202-366-5658.",
         "ai_citations": [
           {
@@ -218,14 +218,14 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:42:48+00:00"
       },
       {
         "field": "access_url",
         "label": "Access URL",
         "question": "What web address leads to the dataset's page or access point?",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "The dataset can be accessed through several links depending on the desired format: \n- An Open Data Catalog for downloading files such as ESRI Geodatabases, shapefiles, or spreadsheets: https://doi.org/10.21949/1522152\n- An ArcGIS REST Services Directory Feature Server (WFS): https://doi.org/10.21949/1522155\n- An ArcGIS Online Hosted Vector Tile Service: https://doi.org/10.21949/1522153",
         "ai_draft": "The dataset can be accessed through several links depending on the desired format: \n- An Open Data Catalog for downloading files such as ESRI Geodatabases, shapefiles, or spreadsheets: https://doi.org/10.21949/1522152\n- An ArcGIS REST Services Directory Feature Server (WFS): https://doi.org/10.21949/1522155\n- An ArcGIS Online Hosted Vector Tile Service: https://doi.org/10.21949/1522153",
         "ai_citations": [
           {
@@ -258,14 +258,14 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:42:53+00:00"
       },
       {
         "field": "download_url",
         "label": "Download URL",
         "question": "What web address is given for downloading the data files?",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "The data can be downloaded via the following links depending on the format:\n\n* Open Data Catalog: https://doi.org/10.21949/1522152\n* ArcGIS REST Services Directory Feature Server (WFS): https://doi.org/10.21949/1522155\n* ArcGIS Online Hosted Vector Tile Service: https://doi.org/10.21949/1522153",
         "ai_draft": "The data can be downloaded via the following links depending on the format:\n\n* Open Data Catalog: https://doi.org/10.21949/1522152\n* ArcGIS REST Services Directory Feature Server (WFS): https://doi.org/10.21949/1522155\n* ArcGIS Online Hosted Vector Tile Service: https://doi.org/10.21949/1522153",
         "ai_citations": [
           {
@@ -298,14 +298,14 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:45:55+00:00"
       },
       {
         "field": "format",
         "label": "Format",
         "question": "In what file formats is the data distributed?",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "The data is available through several distribution methods: \n- An Open Data Catalog providing ESRI geodatabases, ESRI shapefiles, or spreadsheets in ZIP format.\n- An ArcGIS REST Services Directory Feature Server (WFS) that follows OGC WFS Map Service standards for geospatial visualization.\n- An ArcGIS Online Hosted Esri ArcGIS Vector Tile Service for geospatial visualization.",
         "ai_draft": "The data is available through several distribution methods: \n- An Open Data Catalog providing ESRI geodatabases, ESRI shapefiles, or spreadsheets in ZIP format.\n- An ArcGIS REST Services Directory Feature Server (WFS) that follows OGC WFS Map Service standards for geospatial visualization.\n- An ArcGIS Online Hosted Esri ArcGIS Vector Tile Service for geospatial visualization.",
         "ai_citations": [
           {
@@ -347,14 +347,14 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:45:56+00:00"
       },
       {
         "field": "license",
         "label": "License and access rights",
         "question": "What license, copyright status, access rights or use restrictions apply?",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "This dataset is a work of the United States government and is not protected by U.S. copyrights, making it available for unrestricted public use. Additionally, there are no fees required to obtain the dataset.",
         "ai_draft": "This dataset is a work of the United States government and is not protected by U.S. copyrights, making it available for unrestricted public use. Additionally, there are no fees required to obtain the dataset.",
         "ai_citations": [
           {
@@ -378,7 +378,7 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:45:57+00:00"
       },
       {
         "field": "temporal_coverage",
@@ -415,8 +415,8 @@
         "field": "spatial_coverage",
         "label": "Spatial coverage",
         "question": "What geographic area does the full national dataset cover? (We use only the Georgia part, but describe the full dataset here.)",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "The full dataset describes more than 624,000 bridges across the nation, including those on Interstate Highways, U.S. highways, State and local roads, and bridges on Federal and Tribal lands.",
         "ai_draft": "The full dataset describes more than 624,000 bridges across the nation, including those on Interstate Highways, U.S. highways, State and local roads, and bridges on Federal and Tribal lands.",
         "ai_citations": [
           {
@@ -431,7 +431,7 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:36:25+00:00"
       },
       {
         "field": "update_frequency",
@@ -477,8 +477,8 @@
         "field": "record_unit",
         "label": "Record unit",
         "question": "What does one row (record) represent? If there are several files, say what one row is in the main ones.",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "There are two types of records in the National Bridge Inventory: \"on\" records, which represent a route carried on a structure, and \"under\" records, which represent a single or multiple routes passing under a structure.",
         "ai_draft": "There are two types of records in the National Bridge Inventory: \"on\" records, which represent a route carried on a structure, and \"under\" records, which represent a single or multiple routes passing under a structure.",
         "ai_citations": [
           {
@@ -520,7 +520,7 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:45:46+00:00"
       },
       {
         "field": "key_fields",
@@ -602,8 +602,8 @@
         "field": "location_method",
         "label": "Location referencing method",
         "question": "How are locations recorded? Cover coordinates, their format, and any route or milepoint reference.",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "Bridge locations are recorded using several methods: \n\n* Coordinates: Latitude is recorded as an 8-digit code, and longitude is recorded as a 9-digit code. For bridges on the NHS or STRAHNET highways, these are recorded in degrees, minutes, and seconds to the nearest hundredth of a second. The coordinate point can be the start of the bridge or another consistent reference point compatible with the Linear Referencing System (LRS).\n* Linear Referencing System (LRS): The LRS kilometerpoint is used to establish a bridge's location on the Base Highway Network. This is recorded as a 7-digit number representing the distance in kilometers to the nearest thousandth.\n* Narrative Description: Item 9 provides a 25-digit narrative description of the bridge location, which is recommended to be keyed to distinguishable features on official highway maps, such as topographical features or road junctions.\n* Route Information: The inventory route is identified using a route signing prefix, a route number, and a directional suffix.",
         "ai_draft": "Bridge locations are recorded using several methods: \n\n* Coordinates: Latitude is recorded as an 8-digit code, and longitude is recorded as a 9-digit code. For bridges on the NHS or STRAHNET highways, these are recorded in degrees, minutes, and seconds to the nearest hundredth of a second. The coordinate point can be the start of the bridge or another consistent reference point compatible with the Linear Referencing System (LRS).\n* Linear Referencing System (LRS): The LRS kilometerpoint is used to establish a bridge's location on the Base Highway Network. This is recorded as a 7-digit number representing the distance in kilometers to the nearest thousandth.\n* Narrative Description: Item 9 provides a 25-digit narrative description of the bridge location, which is recommended to be keyed to distinguishable features on official highway maps, such as topographical features or road junctions.\n* Route Information: The inventory route is identified using a route signing prefix, a route number, and a directional suffix.",
         "ai_citations": [
           {
@@ -708,7 +708,7 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:36:31+00:00"
       },
       {
         "field": "collection_method",
@@ -754,8 +754,8 @@
         "field": "collector",
         "label": "Who collects it",
         "question": "Who collects and submits the data?",
-        "status": null,
-        "verified_value": null,
+        "status": "corrected",
+        "verified_value": "States, federal agencies, and tribal governments are required to maintain an inventory of all public highway bridges within their jurisdiction and submit this data to the Federal Highway Administration (FHWA) annually or upon request. For bridges that are not owned by the federal or tribal governments, such as local or privately owned bridges, the State is responsible for submission.",
         "ai_draft": "States, federal agencies, and tribal governments are required to maintain an inventory of all public highway bridges within their jurisdiction and submit this data to the Federal Highway Administration (FHWA) annually or upon request. For bridges that are not owned by the federal or tribal governments, such as local or privately owned bridges, the State is responsible for submission.",
         "ai_citations": [
           {
@@ -777,16 +777,16 @@
             "quote_check": "found in cited passage"
           }
         ],
-        "reviewer_source": null,
+        "reviewer_source": "NTAD metadata",
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T14:23:17+00:00"
       },
       {
         "field": "limitations",
         "label": "Known limitations and biases",
         "question": "What limitations, gaps, changes over time or cautions does the documentation state?",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "The documentation notes several technical details and cautions regarding data coding and reporting: \n\n*   **Coding Options:** For several underclearance items (vertical and lateral), providing an exact measurement for clearances between 30 and 99.9 (or 99.99) meters is optional. \n*   **Data Completeness and Accuracy:** A sufficiency rating may be prefixed with an asterisk if it was calculated using missing or incorrectly coded essential data, in which case the Edit/Update Program substitutes a value for the unusable data. \n*   **Precision:** While increased precision for latitude is encouraged to facilitate GPS data use, it is not currently mandatory; if GPS readings are unavailable, existing measuring methods and precision levels may be used. \n*   **Reporting and Updates:** Regulations require data submission by March 15th annually, though updates may occur throughout the year. The dataset is archived on December 31st and typically published in January. \n*   **Specific Item Guidance:** Certain items, such as Item 69 (underclearances), are calculated by an Edit/Update program rather than being coded in the field. Additionally, for Item 55, the presence of turning lanes or ramps is not considered in the measurement.",
         "ai_draft": "The documentation notes several technical details and cautions regarding data coding and reporting: \n\n*   **Coding Options:** For several underclearance items (vertical and lateral), providing an exact measurement for clearances between 30 and 99.9 (or 99.99) meters is optional. \n*   **Data Completeness and Accuracy:** A sufficiency rating may be prefixed with an asterisk if it was calculated using missing or incorrectly coded essential data, in which case the Edit/Update Program substitutes a value for the unusable data. \n*   **Precision:** While increased precision for latitude is encouraged to facilitate GPS data use, it is not currently mandatory; if GPS readings are unavailable, existing measuring methods and precision levels may be used. \n*   **Reporting and Updates:** Regulations require data submission by March 15th annually, though updates may occur throughout the year. The dataset is archived on December 31st and typically published in January. \n*   **Specific Item Guidance:** Certain items, such as Item 69 (underclearances), are calculated by an Edit/Update program rather than being coded in the field. Additionally, for Item 55, the presence of turning lanes or ramps is not considered in the measurement.",
         "ai_citations": [
           {
@@ -918,14 +918,14 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:37:45+00:00"
       },
       {
         "field": "quality_checks",
         "label": "Quality checks applied",
         "question": "What quality control or validation is applied to the data?",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "The dataset is considered complete for the information provided. Additionally, an Edit/Update program is used to calculate certain values, such as the sufficiency rating, vertical and horizontal underclearances, and appraisal ratings for items 67, 68, and 69. This program can substitute values for unusable data when calculating sufficiency ratings, which is indicated by an asterisk prefix.",
         "ai_draft": "The dataset is considered complete for the information provided. Additionally, an Edit/Update program is used to calculate certain values, such as the sufficiency rating, vertical and horizontal underclearances, and appraisal ratings for items 67, 68, and 69. This program can substitute values for unusable data when calculating sufficiency ratings, which is indicated by an asterisk prefix.",
         "ai_citations": [
           {
@@ -985,26 +985,26 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:45:39+00:00"
       },
       {
         "field": "privacy",
         "label": "Privacy protections",
         "question": "What privacy protections apply, and does the data contain personal information?",
-        "status": null,
-        "verified_value": null,
+        "status": "added by reviewer",
+        "verified_value": "The data describe bridges, not people. FHWA's May 17, 2007 memo makes all NBI data elements available to the public, ending a 2001 policy that withheld some of them.",
         "ai_draft": "not found in source",
         "ai_citations": [],
-        "reviewer_source": null,
+        "reviewer_source": "FHWA Policy Memorandum (May 17, 2007): Public Disclosure of National Bridge Inventory (NBI) Data (also available as the official FHWA PDF memo)",
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T14:22:25+00:00"
       },
       {
         "field": "recommended_uses",
         "label": "Recommended uses",
         "question": "What uses does the documentation say the data is meant for?",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "The data is intended for several purposes: meeting legislative reporting requirements and providing information regarding the quantity and condition of bridges to the general public, bridge owners, and the Federal Highway Administration. Additionally, the data can be used to fulfill various Federal reporting requirements and the needs of individual States. It also provides the necessary information for the Federal Highway Administration and the Military Traffic Management Command to identify and classify connectors and the Strategic Highway Corridor Network for defense purposes.",
         "ai_draft": "The data is intended for several purposes: meeting legislative reporting requirements and providing information regarding the quantity and condition of bridges to the general public, bridge owners, and the Federal Highway Administration. Additionally, the data can be used to fulfill various Federal reporting requirements and the needs of individual States. It also provides the necessary information for the Federal Highway Administration and the Military Traffic Management Command to identify and classify connectors and the Strategic Highway Corridor Network for defense purposes.",
         "ai_citations": [
           {
@@ -1037,14 +1037,14 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:45:35+00:00"
       },
       {
         "field": "uses_to_avoid",
         "label": "Uses to avoid",
         "question": "What uses or interpretations does the documentation warn against or say the data is not suited for?",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "The documentation provides several warnings regarding improper data use and interpretation: \n\n* Condition codes should not be used to describe localized or minor instances of disrepair; they must reflect the widespread condition of the entire component. \n* Load-carrying capacity should not be used when evaluating condition items. \n* When evaluating the deck, the condition of the bridge rail, sidewalks, curbs, expansion devices, joints, parapets, fascias, scuppers, and the protective system or wearing surface should not be considered. \n* The condition of the paint system, bearings, and joints should not be included in the superstructure rating, except in extreme cases. \n* The values provided in the guide's tables are intended for rating purposes only and must not be used for structure design or rehabilitation, which requires current design standards. \n* The SI&A Sheet is a summary of bridge data for monitoring and management and is not intended to be used as an inspection form.",
         "ai_draft": "The documentation provides several warnings regarding improper data use and interpretation: \n\n* Condition codes should not be used to describe localized or minor instances of disrepair; they must reflect the widespread condition of the entire component. \n* Load-carrying capacity should not be used when evaluating condition items. \n* When evaluating the deck, the condition of the bridge rail, sidewalks, curbs, expansion devices, joints, parapets, fascias, scuppers, and the protective system or wearing surface should not be considered. \n* The condition of the paint system, bearings, and joints should not be included in the superstructure rating, except in extreme cases. \n* The values provided in the guide's tables are intended for rating purposes only and must not be used for structure design or rehabilitation, which requires current design standards. \n* The SI&A Sheet is a summary of bridge data for monitoring and management and is not intended to be used as an inspection form.",
         "ai_citations": [
           {
@@ -1104,14 +1104,14 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:42:43+00:00"
       },
       {
         "field": "related_datasets",
         "label": "Related datasets",
         "question": "What related datasets, companion files or systems are mentioned, and how do they relate?",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "Several related datasets, manuals, and systems are mentioned:\n\n* National Transportation Atlas Database (NTAD): The NBI is a part of this larger database.\n* Highway Performance Monitoring System (HPMS): A database describing the nation's public road mileage.\n* Bridge Management System (BMS): A system designed to optimize resources for bridge inspection, maintenance, rehabilitation, and replacement; CoRe element inspection ratings can serve as input for a BMS.\n* AASHTO Guide for Commonly Recognized (CoRe) Structural Elements: An alternative method for rating and coding certain bridge components.\n* AASHTO Manual for Condition Evaluation of Bridges and the Bridge Inspector's Training Manual/90: These manuals discuss inspection procedures and the preparation of detailed reports that serve as the basis for recording many NBI data elements.\n* Strategic Highway Corridor Network (STRAHNET): The Guide provides data necessary to identify and classify this network.",
         "ai_draft": "Several related datasets, manuals, and systems are mentioned:\n\n* National Transportation Atlas Database (NTAD): The NBI is a part of this larger database.\n* Highway Performance Monitoring System (HPMS): A database describing the nation's public road mileage.\n* Bridge Management System (BMS): A system designed to optimize resources for bridge inspection, maintenance, rehabilitation, and replacement; CoRe element inspection ratings can serve as input for a BMS.\n* AASHTO Guide for Commonly Recognized (CoRe) Structural Elements: An alternative method for rating and coding certain bridge components.\n* AASHTO Manual for Condition Evaluation of Bridges and the Bridge Inspector's Training Manual/90: These manuals discuss inspection procedures and the preparation of detailed reports that serve as the basis for recording many NBI data elements.\n* Strategic Highway Corridor Network (STRAHNET): The Guide provides data necessary to identify and classify this network.",
         "ai_citations": [
           {
@@ -1171,14 +1171,14 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:42:30+00:00"
       },
       {
         "field": "citation",
         "label": "Citation",
         "question": "How should the dataset or its documentation be cited or credited?",
-        "status": null,
-        "verified_value": null,
+        "status": "correct as drafted",
+        "verified_value": "Users should acknowledge the Federal Highway Administration (FHWA) and the Bureau of Transportation Statistics (BTS), which serves as the distributor.",
         "ai_draft": "Users should acknowledge the Federal Highway Administration (FHWA) and the Bureau of Transportation Statistics (BTS), which serves as the distributor.",
         "ai_citations": [
           {
@@ -1193,7 +1193,7 @@
         ],
         "reviewer_source": null,
         "note": null,
-        "verified_at": null
+        "verified_at": "2026-12-20T12:42:10+00:00"
       }
     ]
   }

@@ -1,29 +1,33 @@
 {
   "fars": {
     "fields": 23,
-    "reviewed": 2,
-    "correct_as_drafted": 2,
+    "reviewed": 23,
+    "correct_as_drafted": 17,
     "of_which_agreed_not_in_source": 0,
-    "corrected": 0,
-    "added_by_reviewer": 0,
-    "percent_correct_as_drafted": 100
+    "corrected": 4,
+    "added_by_reviewer": 2,
+    "percent_correct_as_drafted": 74
   },
   "nbi": {
     "fields": 23,
-    "reviewed": 5,
-    "correct_as_drafted": 4,
+    "reviewed": 23,
+    "correct_as_drafted": 20,
     "of_which_agreed_not_in_source": 0,
-    "corrected": 1,
-    "added_by_reviewer": 0,
-    "percent_correct_as_drafted": 80
+    "corrected": 2,
+    "added_by_reviewer": 1,
+    "percent_correct_as_drafted": 87
   },
   "all": {
     "fields": 46,
-    "reviewed": 7,
-    "correct_as_drafted": 6,
+    "reviewed": 46,
+    "correct_as_drafted": 37,
     "of_which_agreed_not_in_source": 0,
-    "corrected": 1,
-    "added_by_reviewer": 0,
-    "percent_correct_as_drafted": 86
+    "corrected": 6,
+    "added_by_reviewer": 3,
+    "percent_correct_as_drafted": 80
+  },
+  "first_pass": {
+    "correct_as_drafted": 42,
+    "revisited": 8
   }
 }

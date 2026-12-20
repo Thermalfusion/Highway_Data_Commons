@@ -12,6 +12,7 @@
   box-sizing: border-box;
 }
 body {
+  overflow-wrap: anywhere;
   margin: 0;
   font:
     1.0625rem/1.6 system-ui,
